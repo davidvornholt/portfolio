@@ -1,9 +1,16 @@
 import type { MetadataRoute } from 'next';
 
 import { siteUrl } from '@/config/site';
-import { posts } from '@/features/posts/content/posts-registry';
+import {
+  posts,
+  postsNewestFirst,
+} from '@/features/posts/content/posts-registry';
 import { works } from '@/features/works/content/works-registry';
 
+// Google uses lastModified only while it proves accurate, so a page gets a
+// date only when it really changed then: the home page with each build, which
+// refreshes its chart daily, the article list with its newest article, and the
+// legal pages not at all.
 const sitemap = (): MetadataRoute.Sitemap => {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -14,19 +21,17 @@ const sitemap = (): MetadataRoute.Sitemap => {
     },
     {
       url: `${siteUrl}/posts`,
-      lastModified: new Date(),
+      lastModified: postsNewestFirst[0]?.meta.date,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${siteUrl}/impressum`,
-      lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${siteUrl}/privacy`,
-      lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },

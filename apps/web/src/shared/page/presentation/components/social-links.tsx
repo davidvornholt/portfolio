@@ -1,17 +1,9 @@
 import type { ReactNode } from 'react';
-
-const socialLinks = [
-  { label: 'GitHub', href: 'https://github.com/davidvornholt' },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/david-vornholt-055239366',
-  },
-  { label: 'X', href: 'https://x.com/davidvornholt' },
-] as const;
+import { socialProfiles } from '@/config/site';
 
 export const SocialLinks = (): ReactNode => (
   <ul className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-    {socialLinks.map((link) => (
+    {socialProfiles.map((link) => (
       <li key={link.href}>
         <a
           href={link.href}

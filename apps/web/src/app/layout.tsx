@@ -8,6 +8,8 @@ import { AnalyticsScript } from '@/shared/analytics/presentation/components/anal
 import { Footer } from '@/shared/page/presentation/components/footer';
 import { Header } from '@/shared/page/presentation/components/header';
 import { HistoryScroll } from '@/shared/page/presentation/components/history-scroll';
+import { JsonLd } from '@/shared/seo/presentation/components/json-ld';
+import { siteGraph } from '@/shared/seo/services/structured-data';
 
 // Sofia Sans follows the proportions of DIN 1451, the lettering of German
 // standards. It sets everything but code.
@@ -22,8 +24,10 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ['400', '500'],
 });
 
+// It starts with the name because Google often shows it under the title in a
+// search for the name.
 const siteDescription =
-  'Co-founder and CTO of ProsaBridge and founder of Atrium. AI writes most of my code, and every change has to pass the same automated checks before it goes live.';
+  'I’m David Vornholt, co-founder and CTO of ProsaBridge and founder of Atrium. AI writes most of my code, and every change has to pass the same automated checks before it goes live.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -61,7 +65,10 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    type: 'website',
+    type: 'profile',
+    firstName: 'David',
+    lastName: 'Vornholt',
+    username: 'davidvornholt',
     locale: 'en_US',
     url: siteUrl,
     siteName: 'David Vornholt',
@@ -80,41 +87,6 @@ export const viewport: Viewport = {
   themeColor: themeAnchorColors.paper100,
 };
 
-const personJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'David Vornholt',
-  jobTitle: 'Co-founder and CTO',
-  url: siteUrl,
-  image: `${siteUrl}/portrait.png`,
-  sameAs: [
-    'https://www.linkedin.com/in/david-vornholt-055239366',
-    'https://github.com/davidvornholt',
-    'https://x.com/davidvornholt',
-  ],
-  knowsAbout: [
-    'TypeScript',
-    'Effect',
-    'Next.js',
-    'AI engineering',
-    'Software architecture',
-    'Functional programming',
-    'Web development',
-  ],
-} as const;
-
-const webSiteJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'David Vornholt',
-  url: siteUrl,
-  author: {
-    '@type': 'Person',
-    name: 'David Vornholt',
-    url: siteUrl,
-  },
-} as const;
-
 const RootLayout = ({
   children,
 }: Readonly<{
@@ -129,16 +101,7 @@ const RootLayout = ({
     data-scroll-behavior="smooth"
   >
     <head>
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: Next.js JSON-LD requires a serialized script payload from this static object.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: Next.js JSON-LD requires a serialized script payload from this static object.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
-      />
+      <JsonLd data={siteGraph} />
     </head>
     <body
       className={`${sofiaSans.variable} ${ibmPlexMono.variable} antialiased`}

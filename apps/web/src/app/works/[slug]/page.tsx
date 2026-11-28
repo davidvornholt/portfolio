@@ -8,6 +8,11 @@ import { getWorkBySlug, works } from '@/features/works/content/works-registry';
 import { BackNavigation } from '@/shared/content/presentation/components/back-navigation';
 import { CaseStudyLayout } from '@/shared/content/presentation/components/case-study-layout';
 import { PageTransition } from '@/shared/page/presentation/components/page-transitions';
+import { JsonLd } from '@/shared/seo/presentation/components/json-ld';
+import {
+  breadcrumbList,
+  personReference,
+} from '@/shared/seo/services/structured-data';
 
 type WorkPageProps = Readonly<{
   params: Promise<{ slug: string }>;
@@ -56,12 +61,10 @@ const createCreativeWorkJsonLd = (meta: WorkMeta): Record<string, unknown> => ({
   name: meta.title,
   description: meta.summary,
   url: `${siteUrl}/works/${meta.slug}`,
+  image: `${siteUrl}/works/${meta.slug}/opengraph-image`,
   dateCreated: meta.date,
-  author: {
-    '@type': 'Person',
-    name: 'David Vornholt',
-    url: siteUrl,
-  },
+  inLanguage: 'en',
+  author: personReference,
   keywords: meta.techStack.join(', '),
 });
 
@@ -78,10 +81,11 @@ const WorkPage = async ({ params }: WorkPageProps): Promise<ReactNode> => {
 
   return (
     <PageTransition>
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: correct way of injecting JSON-LD
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd data={jsonLd} />
+      <JsonLd
+        data={breadcrumbList([
+          { name: work.meta.title, path: `/works/${work.meta.slug}` },
+        ])}
       />
       <BackNavigation href="/#work" label="Home" />
       <CaseStudyLayout

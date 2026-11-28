@@ -13,9 +13,10 @@ const websiteId = `${siteUrl}/#website`;
 const name = 'David Vornholt';
 
 // Profiles that aren't linked from the page but belong to the same person. A
-// search for the name shows Crunchbase, so naming it here joins it to the site.
+// search for the name shows both, so naming them here joins them to the site.
 const unlinkedProfiles = [
   'https://www.crunchbase.com/person/david-vornholt-22fe',
+  'https://www.instagram.com/davidvornholt/',
 ] as const;
 
 /** Points at the site's person from any other node, with the fields Google's article author check reads. */

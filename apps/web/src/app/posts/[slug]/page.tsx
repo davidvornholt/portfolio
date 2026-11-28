@@ -13,6 +13,11 @@ import { BackNavigation } from '@/shared/content/presentation/components/back-na
 import { ObjectPicture } from '@/shared/content/presentation/components/object-picture';
 import { formatPostDate } from '@/shared/content/services/format-post-date';
 import { PageTransition } from '@/shared/page/presentation/components/page-transitions';
+import { JsonLd } from '@/shared/seo/presentation/components/json-ld';
+import {
+  breadcrumbList,
+  personReference,
+} from '@/shared/seo/services/structured-data';
 
 type PostPageProps = Readonly<{
   params: Promise<{ slug: string }>;
@@ -59,20 +64,24 @@ export const generateMetadata = async ({
   };
 };
 
-const createArticleJsonLd = (meta: PostMeta): Record<string, unknown> => ({
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: meta.title,
-  description: meta.excerpt,
-  url: `${siteUrl}/posts/${meta.slug}`,
-  datePublished: meta.date,
-  author: {
-    '@type': 'Person',
-    name: 'David Vornholt',
-    url: siteUrl,
-  },
-  articleSection: meta.category,
-});
+const createArticleJsonLd = (meta: PostMeta): Record<string, unknown> => {
+  const url = `${siteUrl}/posts/${meta.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: meta.title,
+    description: meta.excerpt,
+    url,
+    mainEntityOfPage: url,
+    // The Open Graph card is 1200 pixels wide, as Google asks of an article image.
+    image: `${url}/opengraph-image`,
+    datePublished: meta.date,
+    inLanguage: 'en',
+    author: personReference,
+    publisher: personReference,
+    articleSection: meta.category,
+  };
+};
 
 const PostPage = async ({ params }: PostPageProps): Promise<ReactNode> => {
   const { slug } = await params;
@@ -91,10 +100,12 @@ const PostPage = async ({ params }: PostPageProps): Promise<ReactNode> => {
 
   return (
     <PageTransition>
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: correct way of injecting JSON-LD
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd data={jsonLd} />
+      <JsonLd
+        data={breadcrumbList([
+          { name: 'Articles', path: '/posts' },
+          { name: post.meta.title, path: `/posts/${post.meta.slug}` },
+        ])}
       />
       <BackNavigation href="/posts" label="All articles" />
       <article className="page-column pt-8 pb-24 md:pt-12">

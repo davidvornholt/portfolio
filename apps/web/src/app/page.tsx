@@ -16,6 +16,8 @@ import { postsNewestFirst } from '@/features/posts/content/posts-registry';
 import { works } from '@/features/works/content/works-registry';
 import type { PostListEntry } from '@/shared/content/presentation/components/post-list';
 import { PageTransition } from '@/shared/page/presentation/components/page-transitions';
+import { JsonLd } from '@/shared/seo/presentation/components/json-ld';
+import { profilePage } from '@/shared/seo/services/structured-data';
 
 // The legend describes the chart, for sighted visitors and as the chart's
 // description for assistive technology.
@@ -49,6 +51,7 @@ const postSummaries: ReadonlyArray<PostListEntry> = postsNewestFirst
 
 const HomePage = (): ReactNode => (
   <PageTransition>
+    <JsonLd data={profilePage} />
     <PortfolioScreen
       field={<ChangeField model={model} describedBy={legendId} />}
       legend={

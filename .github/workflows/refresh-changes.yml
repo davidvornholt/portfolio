@@ -189,7 +189,17 @@ jobs:
             test ! -L "$file"
             test "$(stat --format %s "$file")" -le 16777216
             jq -se 'length == 1 and (.[0] | type == "object")' "$file" >/dev/null
-            cp "$file" "apps/web/src/features/changes/data/$name"
+          done
+          # No one reviews the pull request, and a recorded verdict can't be
+          # judged again once GitHub deletes its checks, so the refresh may
+          # only add verdicts.
+          committed=apps/web/src/features/changes/data/site-verdicts.json
+          jq -e --slurpfile committed "$committed" '
+            (.changes | map({key: (.number | tostring), value: .verdict}) | from_entries) as $refreshed
+            | all($committed[0].changes[]; $refreshed[.number | tostring] == .verdict)
+          ' "$SOURCE/site-verdicts.json" >/dev/null
+          for name in changes.json site-verdicts.json; do
+            cp "$SOURCE/$name" "apps/web/src/features/changes/data/$name"
           done
           if git diff --quiet; then
             echo "The committed data is already current; nothing to propose."

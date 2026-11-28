@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -108,14 +109,15 @@ const runWithStubs = (
   script: string,
   failing: string,
   env: ReadonlyArray<readonly [string, string]> = [],
+  committedVerdicts = '{"changes": []}\n',
 ) => {
   const root = mkdtempSync(join(tmpdir(), 'portfolio-refresh-test-'));
   try {
     const bin = join(root, 'bin');
     mkdirSync(bin);
-    mkdirSync(join(root, 'apps/web/src/features/changes/data'), {
-      recursive: true,
-    });
+    const data = join(root, 'apps/web/src/features/changes/data');
+    mkdirSync(data, { recursive: true });
+    writeFileSync(join(data, 'site-verdicts.json'), committedVerdicts);
     for (const tool of ['gh', 'git']) {
       writeFileSync(
         join(bin, tool),
@@ -138,6 +140,9 @@ const runWithStubs = (
     return {
       exitCode: result.exitCode,
       calls: readFileSync(log, 'utf8'),
+      placedChanges: existsSync(join(data, 'changes.json'))
+        ? readFileSync(join(data, 'changes.json'), 'utf8')
+        : '',
     };
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -160,30 +165,49 @@ describe('the scripts of the refresh', () => {
     expect(run.calls).not.toMatch(gitPush);
   });
 
-  const placeData = (changes: string) => {
+  const committedVerdicts =
+    '{"changes": [{"number": 2, "verdict": "unchecked"}, {"number": 10, "verdict": "failed"}]}\n';
+
+  const placeData = (changes: string, verdicts: string) => {
     const source = mkdtempSync(join(tmpdir(), 'portfolio-refresh-data-'));
     try {
       writeFileSync(join(source, 'changes.json'), changes);
-      writeFileSync(join(source, 'site-verdicts.json'), '{"changes": []}\n');
+      writeFileSync(join(source, 'site-verdicts.json'), verdicts);
       return runWithStubs(
         runScript('propose', 'Put the refreshed data in place'),
         "'git diff --quiet'",
         [['SOURCE', source]],
+        committedVerdicts,
       );
     } finally {
       rmSync(source, { recursive: true, force: true });
     }
   };
 
-  it('places data files that each hold one JSON object', () => {
-    const run = placeData('{"days": []}\n');
+  it('places data that adds verdicts', () => {
+    const run = placeData(
+      '{"days": []}\n',
+      '{"changes": [{"number": 2, "verdict": "unchecked"}, {"number": 10, "verdict": "failed"}, {"number": 11, "verdict": "passed"}]}\n',
+    );
     expect(run.exitCode).toBe(0);
+    expect(run.placedChanges).toBe('{"days": []}\n');
     expect(run.calls).toContain('git diff --quiet');
   });
 
   it('refuses a data file that holds more than one JSON value', () => {
-    const run = placeData('[]\n{}\n');
+    const run = placeData('[]\n{}\n', committedVerdicts);
     expect(run.exitCode).not.toBe(0);
     expect(run.calls).not.toContain('git diff');
+  });
+
+  it('refuses to change or drop a recorded verdict', () => {
+    for (const verdicts of [
+      '{"changes": [{"number": 2, "verdict": "unchecked"}, {"number": 10, "verdict": "passed"}]}\n',
+      '{"changes": [{"number": 10, "verdict": "failed"}]}\n',
+    ]) {
+      const run = placeData('{"days": []}\n', verdicts);
+      expect(run.exitCode).not.toBe(0);
+      expect(run.calls).not.toContain('git diff');
+    }
   });
 });

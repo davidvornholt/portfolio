@@ -1,13 +1,8 @@
 name: Refresh changes
 
-# The daily publish only reads site-verdicts.json, and fails once a change of
-# this site that merged more than 300 days ago has no verdict there. Once a
-# month this workflow runs the refresh the README describes, which records the
-# verdicts of the site's new changes while GitHub still keeps their checks, and
-# opens a pull request with both data files. The pull request merges itself
-# once `check` passes. One that main has moved past before then stays open
-# until the next run replaces it, which leaves months of margin before GitHub
-# deletes the checks, about 410 days after they ran.
+# Runs the refresh of the chart data that the README describes, which keeps
+# site-verdicts.json complete, and proposes the result as a pull request that
+# merges itself once `check` passes.
 on:
   schedule:
     - cron: "23 3 9 * *"
@@ -193,7 +188,7 @@ jobs:
             test -f "$file"
             test ! -L "$file"
             test "$(stat --format %s "$file")" -le 16777216
-            jq -e 'type == "object"' "$file" >/dev/null
+            jq -se 'length == 1 and (.[0] | type == "object")' "$file" >/dev/null
             cp "$file" "apps/web/src/features/changes/data/$name"
           done
           if git diff --quiet; then
@@ -259,8 +254,12 @@ jobs:
             exit 1
           fi
 
-          for number in $(gh pr list --repo "$REPOSITORY" --state open --head "$branch" --json number,isCrossRepository \
-            --jq '.[] | select(.isCrossRepository | not) | .number'); do
+          # Assigned first, because a failed command in the list of a `for`
+          # doesn't stop the step, and the push below would then replace the
+          # head of a pull request that is still open.
+          open=$(gh pr list --repo "$REPOSITORY" --state open --head "$branch" --json number,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | .number')
+          for number in $open; do
             gh pr close "$number" --repo "$REPOSITORY" --comment "Replaced by a newer refresh from $RUN_URL."
           done
 
@@ -276,9 +275,9 @@ jobs:
 
           {
             cat <<'BODY'
-          **Before.** The daily publish reads the verdicts of this site's changes only from `site-verdicts.json` and fails once a change that merged more than 300 days ago has no entry there.
+          **Before.** The daily publish reads the verdicts of this site's older changes from `site-verdicts.json` and fails once a change that merged more than 300 days ago has no entry there.
 
-          **Now.** `site-verdicts.json` records the verdicts of the changes merged since the last refresh, and `changes.json`, the snapshot that development and pull request previews show, is current. The live site is unchanged until its next daily publish, which fetches its own data.
+          **Now.** `site-verdicts.json` records the verdicts of the changes merged since the last refresh, and `changes.json`, the snapshot that development and pull request previews show, is current. Merging it starts a production publish, which fetches its own data, as every push to main does.
 
           ## Verification
 

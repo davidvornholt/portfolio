@@ -1,10 +1,17 @@
 import { describe, expect, it } from 'bun:test';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import process from 'node:process';
 import { siteVerdictsVariable } from '../pr-preview/publish-workflow-parts';
 import { readWorkflow } from '../pr-preview/workflow-test-helpers';
 import { at, isTree, stepsOf, type Tree } from '../pr-preview/workflow-tree';
-
-// The monthly refresh reads the changes the way the daily publish does, but
-// records the site's new verdicts, and a separate job proposes the result.
 
 const parse = async (name: string): Promise<Tree> => {
   const parsed: unknown = globalThis.Bun.YAML.parse(await readWorkflow(name));
@@ -15,6 +22,8 @@ const parse = async (name: string): Promise<Tree> => {
 };
 
 const runsBun = /\bbun\b/u;
+// The script calls git with options before the subcommand.
+const gitPush = /^git .*\bpush\b/mu;
 
 const refresh = await parse('refresh-changes.yml');
 const publish = await parse('publish-container.yml');
@@ -82,5 +91,99 @@ describe('monthly refresh of the chart data', () => {
       "github.repository == 'davidvornholt/portfolio' && github.ref == 'refs/heads/main'",
     );
     expect(at(refresh, 'jobs', 'propose', 'needs')).toBe('fetch');
+  });
+});
+
+const runScript = (job: string, name: string): string => {
+  const step = stepsIn(refresh, job).find((entry) => entry.name === name);
+  if (typeof step?.run !== 'string') {
+    throw new Error(`No script "${name}" in ${job}`);
+  }
+  return step.run;
+};
+
+// Runs a step's script with `gh` and `git` replaced by stubs that log each
+// call and fail where `failing` matches the call's arguments.
+const runWithStubs = (
+  script: string,
+  failing: string,
+  env: ReadonlyArray<readonly [string, string]> = [],
+) => {
+  const root = mkdtempSync(join(tmpdir(), 'portfolio-refresh-test-'));
+  try {
+    const bin = join(root, 'bin');
+    mkdirSync(bin);
+    mkdirSync(join(root, 'apps/web/src/features/changes/data'), {
+      recursive: true,
+    });
+    for (const tool of ['gh', 'git']) {
+      writeFileSync(
+        join(bin, tool),
+        `#!/usr/bin/env bash\necho "${tool} $*" >>"$STUB_LOG"\ncase "${tool} $*" in ${failing}) exit 1 ;; esac\n[ "${tool} $1" = "gh api" ] && echo check\nexit 0\n`,
+        { mode: 0o755 },
+      );
+    }
+    const log = join(root, 'calls.log');
+    writeFileSync(log, '');
+    const result = globalThis.Bun.spawnSync(['bash', '-c', script], {
+      cwd: root,
+      env: Object.fromEntries([
+        ...env,
+        ['PATH', `${bin}:${process.env.PATH ?? ''}`],
+        ['STUB_LOG', log],
+        ['GITHUB_OUTPUT', join(root, 'outputs')],
+        ['RUNNER_TEMP', root],
+      ]),
+    });
+    return {
+      exitCode: result.exitCode,
+      calls: readFileSync(log, 'utf8'),
+    };
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+};
+
+describe('the scripts of the refresh', () => {
+  it('pushes nothing when it cannot list the open refresh pull requests', () => {
+    const run = runWithStubs(
+      runScript('propose', 'Open the pull request and let it merge itself'),
+      "'gh pr list'*",
+      [
+        ['REPOSITORY', 'davidvornholt/portfolio'],
+        ['RUN_URL', 'https://run'],
+        ['GITHUB_SHA', 'abc'],
+      ],
+    );
+    expect(run.exitCode).not.toBe(0);
+    expect(run.calls).toContain('gh pr list');
+    expect(run.calls).not.toMatch(gitPush);
+  });
+
+  const placeData = (changes: string) => {
+    const source = mkdtempSync(join(tmpdir(), 'portfolio-refresh-data-'));
+    try {
+      writeFileSync(join(source, 'changes.json'), changes);
+      writeFileSync(join(source, 'site-verdicts.json'), '{"changes": []}\n');
+      return runWithStubs(
+        runScript('propose', 'Put the refreshed data in place'),
+        "'git diff --quiet'",
+        [['SOURCE', source]],
+      );
+    } finally {
+      rmSync(source, { recursive: true, force: true });
+    }
+  };
+
+  it('places data files that each hold one JSON object', () => {
+    const run = placeData('{"days": []}\n');
+    expect(run.exitCode).toBe(0);
+    expect(run.calls).toContain('git diff --quiet');
+  });
+
+  it('refuses a data file that holds more than one JSON value', () => {
+    const run = placeData('[]\n{}\n');
+    expect(run.exitCode).not.toBe(0);
+    expect(run.calls).not.toContain('git diff');
   });
 });

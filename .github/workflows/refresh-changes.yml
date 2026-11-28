@@ -1,0 +1,298 @@
+name: Refresh changes
+
+# The daily publish only reads site-verdicts.json, and fails once a change of
+# this site that merged more than 300 days ago has no verdict there. Once a
+# month this workflow runs the refresh the README describes, which records the
+# verdicts of the site's new changes while GitHub still keeps their checks, and
+# opens a pull request with both data files. The pull request merges itself
+# once `check` passes. One that main has moved past before then stays open
+# until the next run replaces it, which leaves months of margin before GitHub
+# deletes the checks, about 410 days after they ran.
+on:
+  schedule:
+    - cron: "23 3 9 * *"
+  # A refresh by hand. Only a run on main fetches or opens a pull request.
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: refresh-changes
+  cancel-in-progress: false
+
+jobs:
+  # Runs the repository's dependencies, so it holds only the read-only tokens
+  # of the App that reads the changes, the same ones the daily publish mints.
+  fetch:
+    if: >-
+      github.repository == 'davidvornholt/portfolio' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      # An `if` compares strings without regard to case.
+      - name: Require the main branch exactly
+        run: test "$GITHUB_REF" = refs/heads/main
+
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Resolve the client ID of the App that reads the changes
+        id: changes-app-client-id
+        uses: ./.github/actions/sops-secret
+        with:
+          age-key: ${{ secrets.SOPS_AGE_KEY }}
+          secret-file: secrets/ci.yaml
+          secret-key: changes_app.client_id
+
+      - name: Resolve the private key of the App that reads the changes
+        id: changes-app-private-key
+        uses: ./.github/actions/sops-secret
+        with:
+          age-key: ${{ secrets.SOPS_AGE_KEY }}
+          secret-file: secrets/ci.yaml
+          secret-key: changes_app.private_key
+
+      # The same owners, in the same order, as the build job of
+      # publish-container.yml mints tokens for and passes as CHANGES_OWNERS.
+      - name: Mint the token that reads davidvornholt
+        id: changes-token-davidvornholt
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ steps.changes-app-client-id.outputs.value }}
+          private-key: ${{ steps.changes-app-private-key.outputs.value }}
+          owner: davidvornholt
+          permission-actions: read
+          permission-checks: read
+          permission-metadata: read
+          permission-pull-requests: read
+          permission-statuses: read
+
+      - name: Mint the token that reads prosabridge
+        id: changes-token-prosabridge
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ steps.changes-app-client-id.outputs.value }}
+          private-key: ${{ steps.changes-app-private-key.outputs.value }}
+          owner: prosabridge
+          permission-actions: read
+          permission-checks: read
+          permission-metadata: read
+          permission-pull-requests: read
+          permission-statuses: read
+
+      - name: Mint the token that reads atrium-schule
+        id: changes-token-atrium-schule
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ steps.changes-app-client-id.outputs.value }}
+          private-key: ${{ steps.changes-app-private-key.outputs.value }}
+          owner: atrium-schule
+          permission-actions: read
+          permission-checks: read
+          permission-metadata: read
+          permission-pull-requests: read
+          permission-statuses: read
+
+      - name: Mint the token that reads fes-kirchheim
+        id: changes-token-fes-kirchheim
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ steps.changes-app-client-id.outputs.value }}
+          private-key: ${{ steps.changes-app-private-key.outputs.value }}
+          owner: fes-kirchheim
+          permission-actions: read
+          permission-checks: read
+          permission-metadata: read
+          permission-pull-requests: read
+          permission-statuses: read
+
+      - name: Mint the token that reads cg-bibi
+        id: changes-token-cg-bibi
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ steps.changes-app-client-id.outputs.value }}
+          private-key: ${{ steps.changes-app-private-key.outputs.value }}
+          owner: cg-bibi
+          permission-actions: read
+          permission-checks: read
+          permission-metadata: read
+          permission-pull-requests: read
+          permission-statuses: read
+
+      - name: Set up Bun for the data fetch
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Install the dependencies of the data fetch
+        run: bun install --frozen-lockfile
+
+      - name: Fetch the changes and record the site's new verdicts
+        env:
+          CHANGES_GITHUB_TOKENS: >-
+            ${{ steps.changes-token-davidvornholt.outputs.token }},
+            ${{ steps.changes-token-prosabridge.outputs.token }},
+            ${{ steps.changes-token-atrium-schule.outputs.token }},
+            ${{ steps.changes-token-fes-kirchheim.outputs.token }},
+            ${{ steps.changes-token-cg-bibi.outputs.token }}
+          CHANGES_OWNERS: davidvornholt,prosabridge,atrium-schule,fes-kirchheim,cg-bibi
+          CHANGES_SITE_VERDICTS: record
+        run: bun run --cwd apps/web changes:fetch
+
+      - name: Upload the refreshed data
+        uses: actions/upload-artifact@v7
+        with:
+          name: refreshed-changes
+          path: |
+            apps/web/src/features/changes/data/changes.json
+            apps/web/src/features/changes/data/site-verdicts.json
+          if-no-files-found: error
+          retention-days: 1
+
+  # Holds the broker App token that can push and open pull requests, so it
+  # installs and runs nothing from the repository's dependencies. It only
+  # checks that the artifact holds the two data files and commits them.
+  propose:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Require the main branch exactly
+        run: test "$GITHUB_REF" = refs/heads/main
+
+      # The same commit the fetch ran on, so the pull request changes only
+      # the data on top of it.
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+
+      - name: Download the refreshed data
+        uses: actions/download-artifact@v8
+        with:
+          name: refreshed-changes
+          path: ${{ runner.temp }}/refreshed-changes
+
+      - name: Put the refreshed data in place
+        id: data
+        env:
+          SOURCE: ${{ runner.temp }}/refreshed-changes
+        run: |
+          set -euo pipefail
+          test "$(find "$SOURCE" -mindepth 1 -printf '%P\n' | sort)" = $'changes.json\nsite-verdicts.json'
+          for name in changes.json site-verdicts.json; do
+            file="$SOURCE/$name"
+            test -f "$file"
+            test ! -L "$file"
+            test "$(stat --format %s "$file")" -le 16777216
+            jq -e 'type == "object"' "$file" >/dev/null
+            cp "$file" "apps/web/src/features/changes/data/$name"
+          done
+          if git diff --quiet; then
+            echo "The committed data is already current; nothing to propose."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Resolve broker App client ID
+        id: broker-app-client-id
+        if: steps.data.outputs.changed == 'true'
+        uses: ./.github/actions/sops-secret
+        with:
+          age-key: ${{ secrets.SOPS_AGE_KEY }}
+          secret-file: secrets/ci.yaml
+          secret-key: broker_app.client_id
+
+      - name: Resolve broker App private key
+        id: broker-app-private-key
+        if: steps.data.outputs.changed == 'true'
+        uses: ./.github/actions/sops-secret
+        with:
+          age-key: ${{ secrets.SOPS_AGE_KEY }}
+          secret-file: secrets/ci.yaml
+          secret-key: broker_app.private_key
+
+      # Not the workflow token: GitHub starts no workflow for its pushes and
+      # merges, so `check` would never run on the pull request, and its merge
+      # would start no publish on main.
+      - name: Mint the token that proposes the refresh
+        id: propose-token
+        if: steps.data.outputs.changed == 'true'
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ steps.broker-app-client-id.outputs.value }}
+          private-key: ${{ steps.broker-app-private-key.outputs.value }}
+          # Omitting owner and repositories is the action's exact
+          # current-repository scope.
+          permission-contents: write
+          permission-pull-requests: write
+
+      # Each run closes the pull request an earlier run left open and opens a
+      # new one from main, so a pull request that main moved past can't block
+      # the refresh. The pull request merges itself only once `check` passes,
+      # so auto-merge starts only while a rule on main requires `check`:
+      # without one, gh would merge it at once.
+      - name: Open the pull request and let it merge itself
+        if: steps.data.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.propose-token.outputs.token }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git() { command git -c core.hooksPath=/dev/null -c commit.gpgsign=false "$@"; }
+          branch=changes-refresh/update
+
+          required=$(gh api "repos/$REPOSITORY/rules/branches/main" --paginate \
+            --jq '.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context')
+          if ! grep -qx check <<<"$required"; then
+            echo "::error::No active rule on main requires check, so the refresh would merge unchecked"
+            exit 1
+          fi
+
+          for number in $(gh pr list --repo "$REPOSITORY" --state open --head "$branch" --json number,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | .number'); do
+            gh pr close "$number" --repo "$REPOSITORY" --comment "Replaced by a newer refresh from $RUN_URL."
+          done
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --create "$branch"
+          git add apps/web/src/features/changes/data/changes.json apps/web/src/features/changes/data/site-verdicts.json
+          git commit --quiet -m "chore(changes): record the verdicts of the site's new changes"
+          head=$(git rev-parse HEAD)
+          git config --local credential.helper "!f() { echo username=x-access-token; echo \"password=\$GH_TOKEN\"; }; f"
+          git push --force origin "$branch"
+          git config --local --unset credential.helper
+
+          {
+            cat <<'BODY'
+          **Before.** The daily publish reads the verdicts of this site's changes only from `site-verdicts.json` and fails once a change that merged more than 300 days ago has no entry there.
+
+          **Now.** `site-verdicts.json` records the verdicts of the changes merged since the last refresh, and `changes.json`, the snapshot that development and pull request previews show, is current. The live site is unchanged until its next daily publish, which fetches its own data.
+
+          ## Verification
+
+          ### Completed checks
+
+          BODY
+            printf -- '- The [Refresh changes run](%s) fetched the data in record mode on %s and ran no other checks. The required checks on this pull request test the refreshed files.\n\n' "$RUN_URL" "$GITHUB_SHA"
+            cat <<'BODY'
+          Opened by the Refresh changes workflow, which runs once a month. This pull request merges itself once `check` passes.
+          BODY
+          } >"$RUNNER_TEMP/refresh-body.md"
+
+          url=$(gh pr create --repo "$REPOSITORY" --base main --head "$branch" \
+            --title "chore(changes): record the verdicts of the site's new changes" \
+            --body-file "$RUNNER_TEMP/refresh-body.md")
+          gh pr merge "$url" --auto --squash --match-head-commit "$head"
+          echo "::notice::Opened $url, which merges itself once check passes"

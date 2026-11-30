@@ -3,7 +3,7 @@ import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const smokeScript = new URL('smoke.sh', import.meta.url).pathname;
+const smokeScript = join(import.meta.dir, 'smoke.sh');
 
 // Stands in for Docker: the container publishes the app on FAKE_PORT and runs
 // while FAKE_RUNNING is true.
@@ -90,6 +90,7 @@ describe('the preview smoke hook', () => {
     try {
       const result = await runSmoke(Number(server.port));
       expect(result.exitCode).not.toBe(0);
+      expect(result.output).toContain('did not answer on / in time');
       expect(result.seconds).toBeLessThan(4);
     } finally {
       await server.stop(true);

@@ -33,22 +33,8 @@ const mainRef = "github.ref == 'refs/heads/main'";
 const pushOrDispatch =
   "(github.event_name == 'push' || github.event_name == 'workflow_dispatch')";
 
-const triggers = ['pull_request', 'push', 'schedule', 'workflow_dispatch'];
-const pullRequestTypes = [
-  'opened',
-  'synchronize',
-  'reopened',
-  'ready_for_review',
-  'labeled',
-  'edited',
-];
-const jobNames = [
-  'container-smoke',
-  'daily-dispatch',
-  'gate',
-  'build',
-  'release',
-];
+const triggers = ['push', 'schedule', 'workflow_dispatch'];
+const jobNames = ['daily-dispatch', 'gate', 'build', 'release'];
 
 // The whole job the schedule runs. It starts this workflow again on main and
 // does nothing else.
@@ -79,28 +65,9 @@ export const mainBranchCheck = {
   run: 'test "$GITHUB_REF" = refs/heads/main',
 };
 
-// The pull request job runs code from a pull request, so it runs only for a
-// labelled pull request of this repository into main and may only read.
-const pullRequestCondition = [
-  "github.event_name == 'pull_request'",
-  "github.event.pull_request.state == 'open'",
-  '!github.event.pull_request.draft',
-  'github.event.pull_request.base.repo.full_name == github.repository',
-  "github.event.pull_request.base.ref == 'main'",
-  'github.event.pull_request.head.repo.full_name == github.repository',
-  "contains(github.event.pull_request.labels.*.name, 'pr-preview')",
-  "(github.event.action != 'labeled' || github.event.label.name == 'pr-preview')",
-].join(' && ');
-
 const guardedJobs = ['gate', 'build', 'release'];
 
 const jobRules = [
-  {
-    name: 'container-smoke',
-    if: pullRequestCondition,
-    needs: undefined,
-    permissions: { contents: 'read' },
-  },
   {
     name: 'gate',
     if: `${pushOrDispatch} && ${canonicalRepository} && ${mainRef}`,
@@ -142,9 +109,6 @@ const releaseInputs = {
 
 const triggerViolations = (workflow: unknown): ReadonlyArray<string> => [
   ...same('the list of triggers', keysOf(at(workflow, 'on')), sorted(triggers)),
-  ...same('on.pull_request', at(workflow, 'on', 'pull_request'), {
-    types: pullRequestTypes,
-  }),
   ...same('on.push', at(workflow, 'on', 'push'), { branches: ['main'] }),
   ...same('on.schedule', at(workflow, 'on', 'schedule'), [
     { cron: '17 4 * * *' },

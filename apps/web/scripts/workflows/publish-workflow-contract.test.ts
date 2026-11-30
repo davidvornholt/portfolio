@@ -85,21 +85,6 @@ const furtherEdits: ReadonlyArray<Edit> = [
     },
   },
   {
-    name: 'the pull request job reads the private key of the App',
-    reports: 'the steps that read a SOPS secret is',
-    apply: (workflow) => {
-      stepsOf(workflow, 'container-smoke').push(
-        structuredClone(
-          stepOf(
-            workflow,
-            'build',
-            'Resolve the private key of the App that reads the changes',
-          ),
-        ),
-      );
-    },
-  },
-  {
     name: 'a sixth token is minted, with write access',
     reports: 'the owners the build mints a token for is',
     apply: (workflow) => {

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { mainBranchCheck } from './publish-workflow-contract';
 import {
-  alsoOn,
   type Edit,
   parsedPublishWorkflow,
   stepOf,
@@ -145,21 +144,6 @@ const releaseStepEdits: ReadonlyArray<Edit> = [
   },
 ];
 
-const pullRequestJobEdits: ReadonlyArray<Edit> = [
-  {
-    name: 'the pull request job also runs on the schedule',
-    reports: 'jobs.container-smoke.if is',
-    apply: (workflow) => alsoOn(workflow, 'container-smoke', 'schedule'),
-  },
-  {
-    name: 'the pull request job may write checks',
-    reports: 'jobs.container-smoke.permissions is',
-    apply: (workflow) => {
-      tree(workflow, 'jobs', 'container-smoke', 'permissions').checks = 'write';
-    },
-  },
-];
-
 const buildLine = (workflow: Tree): Tree =>
   tree(stepOf(workflow, 'build', 'Write the build line of the release'), 'env');
 
@@ -202,12 +186,7 @@ const mixedCaseEdits: ReadonlyArray<Edit> = [
 ];
 
 describe('publish workflow contract for the guards of a job', () => {
-  for (const edit of [
-    ...guardEdits,
-    ...releaseStepEdits,
-    ...pullRequestJobEdits,
-    ...mixedCaseEdits,
-  ]) {
+  for (const edit of [...guardEdits, ...releaseStepEdits, ...mixedCaseEdits]) {
     it(`reports when ${edit.name}`, () => {
       expect(violationsAfter(edit).join('\n')).toContain(edit.reports);
     });

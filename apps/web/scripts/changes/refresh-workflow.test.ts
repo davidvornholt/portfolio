@@ -10,9 +10,9 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import process from 'node:process';
-import { siteVerdictsVariable } from '../pr-preview/publish-workflow-parts';
-import { readWorkflow } from '../pr-preview/workflow-test-helpers';
-import { at, isTree, stepsOf, type Tree } from '../pr-preview/workflow-tree';
+import { siteVerdictsVariable } from '../workflows/publish-workflow-parts';
+import { readWorkflow } from '../workflows/workflow-test-helpers';
+import { at, isTree, stepsOf, type Tree } from '../workflows/workflow-tree';
 
 const parse = async (name: string): Promise<Tree> => {
   const parsed: unknown = globalThis.Bun.YAML.parse(await readWorkflow(name));

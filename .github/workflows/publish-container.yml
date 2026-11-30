@@ -1,23 +1,14 @@
 name: Publish container
 
-# Labeled pull requests produce only a bounded credential-free artifact for the
-# trusted preview follow-up, which binds runs by workflow path and id. A push
-# to main builds the commit image while Standards runs, then releases that
-# exact digest once Standards has passed on the exact squash commit, instead
-# of relying on the pull request's checks. Once a day the schedule starts this
-# workflow again on main as a `workflow_dispatch`, which rebuilds and releases
-# the newest commit of main the same way, with the day's data. The scheduled
-# run itself builds nothing: the production host accepts a release only from a
-# `push` or a `workflow_dispatch`.
+# A push to main builds the commit image while Standards runs, then releases
+# that exact digest once Standards has passed on the exact squash commit,
+# instead of relying on the pull request's checks. Once a day the schedule
+# starts this workflow again on main as a `workflow_dispatch`, which rebuilds
+# and releases the newest commit of main the same way, with the day's data.
+# The scheduled run itself builds nothing: the production host accepts a
+# release only from a `push` or a `workflow_dispatch`. Pull request previews
+# build in pr-preview-build.yml.
 on:
-  pull_request:
-    types:
-      - opened
-      - synchronize
-      - reopened
-      - ready_for_review
-      - labeled
-      - edited
   push:
     branches:
       - main
@@ -32,200 +23,6 @@ on:
 permissions: {}
 
 jobs:
-  container-smoke:
-    if: >-
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.state == 'open' &&
-      !github.event.pull_request.draft &&
-      github.event.pull_request.base.repo.full_name == github.repository &&
-      github.event.pull_request.base.ref == 'main' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      contains(github.event.pull_request.labels.*.name, 'pr-preview') &&
-      (github.event.action != 'labeled' || github.event.label.name == 'pr-preview')
-    concurrency:
-      group: ${{ github.workflow }}-pr-${{ github.event.pull_request.number }}
-      cancel-in-progress: false
-      queue: max
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout the pull request head
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha }}
-
-      - name: Require the exact pull request head before build
-        env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
-          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
-
-      - name: Set up Bun for the exact-head gate
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.5
-
-      - name: Install just for the exact-head gate
-        uses: extractions/setup-just@v4
-        with:
-          just-version: "1.57.0"
-
-      - name: Install exact-head dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Install exact-head Playwright Chromium
-        run: |
-          set -euo pipefail
-          playwright=$(find . -path '*/node_modules/.bin/playwright' -print -quit)
-          test -n "$playwright"
-          "$playwright" install --with-deps chromium
-
-      - name: Run the full exact-head repository gate
-        id: exact_head_gate
-        env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          STANDARDS_SKIP_GITHUB_CHECK: "true"
-        run: |
-          set -euo pipefail
-          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
-          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
-          bun run check
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Write the build line of the preview
-        env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          jq -n \
-            --arg sha "$HEAD_SHA" \
-            --arg title "$(git log -1 --format=%s)" \
-            --arg committedOn "$(TZ=Europe/Berlin git log -1 --format=%cd --date=format-local:%Y-%m-%d)" \
-            '{commit: {sha: $sha, title: $title, committedOn: $committedOn, released: false}}' \
-            >apps/web/src/shared/build-info/data/build-info.json
-
-      - name: Build the runtime image without credentials
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: ./Dockerfile
-          load: true
-          tags: portfolio:pull-request
-          labels: |
-            org.opencontainers.image.revision=${{ github.event.pull_request.head.sha }}
-            org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            io.personal-infra.portfolio-preview=true
-          cache-from: type=registry,ref=ghcr.io/davidvornholt/portfolio:buildcache
-
-      - name: Verify the container health without app credentials
-        run: |
-          set -euo pipefail
-          container=portfolio-pull-request-smoke
-          trap 'docker rm --force "$container" >/dev/null 2>&1 || true' EXIT
-          docker run --detach --rm --name "$container" --network host \
-            --read-only --tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m \
-            --cap-drop ALL --security-opt no-new-privileges \
-            portfolio:pull-request
-
-          response="$RUNNER_TEMP/portfolio-preview-response"
-          for _ in $(seq 1 40); do
-            if curl --fail --silent --show-error \
-              --output "$response" http://127.0.0.1:3000/; then
-              break
-            fi
-            sleep 0.25
-          done
-          test -s "$response"
-          test "$(docker inspect "$container" --format '{{.Config.User}}')" = app
-
-      - name: Package the eligible exact-head preview artifact
-        id: preview
-        env:
-          EXACT_HEAD_GATE_OUTCOME: ${{ steps.exact_head_gate.outcome }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          REPOSITORY: ${{ github.repository }}
-          RUN_ATTEMPT: ${{ github.run_attempt }}
-          RUN_ID: ${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ && "$PR_NUMBER" =~ ^[1-9][0-9]{0,5}$ ]]
-          [[ "$RUN_ID" =~ ^[1-9][0-9]*$ && "$RUN_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
-          test "$REPOSITORY" = davidvornholt/portfolio
-          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
-          test "$EXACT_HEAD_GATE_OUTCOME" = success
-
-          revision=$(docker image inspect portfolio:pull-request \
-            --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')
-          source=$(docker image inspect portfolio:pull-request \
-            --format '{{ index .Config.Labels "org.opencontainers.image.source" }}')
-          preview_owner=$(docker image inspect portfolio:pull-request \
-            --format '{{ index .Config.Labels "io.personal-infra.portfolio-preview" }}')
-          test "$revision" = "$HEAD_SHA"
-          test "$source" = "https://github.com/$REPOSITORY"
-          test "$preview_owner" = true
-          image_size=$(docker image inspect portfolio:pull-request --format '{{.Size}}')
-          [[ "$image_size" =~ ^[1-9][0-9]*$ ]]
-          test "$image_size" -le 2147483648
-
-          artifact_root="$RUNNER_TEMP/portfolio-pr-preview"
-          mkdir -p "$artifact_root"
-          docker image save portfolio:pull-request | gzip -6 >"$artifact_root/portfolio-image.tar.gz"
-          archive_size=$(stat --format '%s' "$artifact_root/portfolio-image.tar.gz")
-          test "$archive_size" -gt 0
-          test "$archive_size" -le 1610612736
-          gzip --test "$artifact_root/portfolio-image.tar.gz"
-          jq -nS \
-            --arg archive portfolio-image.tar.gz \
-            --arg headSha "$HEAD_SHA" \
-            --arg imageRepository ghcr.io/davidvornholt/portfolio \
-            --arg imageTag portfolio:pull-request \
-            --arg job container-smoke \
-            --arg path .github/workflows/publish-container.yml \
-            --arg repository "$REPOSITORY" \
-            --argjson pullRequest "$PR_NUMBER" \
-            --argjson runAttempt "$RUN_ATTEMPT" \
-            --argjson runId "$RUN_ID" \
-            --argjson version 1 \
-            --argjson workflowId 316903523 \
-            '{
-              version: $version,
-              repository: $repository,
-              pullRequest: $pullRequest,
-              headSha: $headSha,
-              workflow: {
-                id: $workflowId,
-                path: $path,
-                runId: $runId,
-                runAttempt: $runAttempt,
-                job: $job
-              },
-              image: {
-                repository: $imageRepository,
-                archive: $archive,
-                tag: $imageTag
-              }
-            }' >"$artifact_root/metadata.json"
-
-      - name: Upload the immutable preview artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: portfolio-pr-preview-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/portfolio-pr-preview/metadata.json
-            ${{ runner.temp }}/portfolio-pr-preview/portfolio-image.tar.gz
-          if-no-files-found: error
-          retention-days: 3
-          compression-level: 0
-          overwrite: false
-
   # The scheduled run is only this job. It holds no secret, and its token can
   # write nothing but Actions. A dispatch is one of the two events through
   # which a workflow's own token can start a run.
@@ -468,8 +265,8 @@ jobs:
 
       # Only the build a push starts writes the layer cache, to a GHCR tag
       # rather than the shared Actions cache quota. The daily build and the
-      # pull request build read it but never write it. Nothing deploys the
-      # cache tag; the host pulls the released digest.
+      # pull request preview build read it but never write it. Nothing deploys
+      # the cache tag; the host pulls the released digest.
       - name: Build and publish the commit image
         id: build
         uses: docker/build-push-action@v7

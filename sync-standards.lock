@@ -1,6 +1,6 @@
 {
   "upstream": "github:davidvornholt/standards",
-  "sha": "905697edce89904c4bd476c4514ec1facfee1741",
+  "sha": "2f19696d89b3810996916202ce5877df2910694b",
   "files": {
     ".agents/skills/ci-pipelines/SKILL.md": "749a5d50c43e67ffd11ffb85da874df6accab0e8559fa15abd769170f0426c17",
     ".agents/skills/database/agents/openai.yaml": "4c9f47df24219d5b195c88eef374431f64b453ed1ba057f50d4c11e4549343c1",
@@ -8,7 +8,7 @@
     ".agents/skills/declarative-infra/agents/openai.yaml": "7732c5756d4d9dc276ed218b94a09b7c952cab3ef8a3d2a1b62fd1c0e4da2d6e",
     ".agents/skills/declarative-infra/references/app-release.md": "e1d031fb8fc387b0e03fcbeb68cbb135ae5f53abc7644d6543fa511ae2092be8",
     ".agents/skills/declarative-infra/references/bootstrap.md": "91b141292cd72db4d8c04f1b1b5bc2658447c1efd8ddca80c67419c27791f8f8",
-    ".agents/skills/declarative-infra/references/pr-previews.md": "3fa7b4ef9128f18bb6f1ba03944338d5304e1327c0617550af93d2f38609518d",
+    ".agents/skills/declarative-infra/references/pr-previews.md": "6c0664f9914c7ab1c6af06d5710de1acc37d4799aeacbbc452f5a1097ef40bce",
     ".agents/skills/declarative-infra/references/secrets.md": "90e9c90eb9ec47c63987a82b0fdd3cd7f2164d01bad88f647441985555595f4c",
     ".agents/skills/declarative-infra/references/vendor-images.md": "3e4b649c76e2950b640b6b680f73597ca770937c6c708251329c64b7030e309a",
     ".agents/skills/declarative-infra/SKILL.md": "fc586e2856dd278652d69f53833aff5c41f7af38c8490b4dfe2a9d8247d0bbb5",
@@ -36,8 +36,8 @@
     ".github/actions/sops-secret/action.yml": "c7eaf24946b47f3c5185bc9635739419754423a4d2662c8574197d0888daef7c",
     ".github/dependabot.yml": "83899af3e80af443c6f7405229836ee77810fa6cab0640051413c23b9ea246ae",
     ".github/settings.json": "2863bfd705fbe5d0a97dd85552cfbe6fe5d3e06cea4d38d29b8830e044b72841",
-    ".github/workflows/pr-preview-build.yml": "3753f07544ce6b14f2a03776df1cc5d894b5319c9a903f14707f516043cf6540",
-    ".github/workflows/pr-preview-deploy.yml": "45e9b741cb7a45e222358447e91825e1ad9489685df8103a040fd0eb8d65a790",
+    ".github/workflows/pr-preview-build.yml": "5a04d20e4e5a2218b6798befc3d009eca803b4eada56ee0f3751a36488507bf4",
+    ".github/workflows/pr-preview-deploy.yml": "6a157f352f1339b14dbc4ec0cffae51ac8d94ab7e82c8cbd75760c308ee8d0f1",
     ".github/workflows/standards-auto-merge.yml": "62d26e4a2df34fbb530d849fd9028f7280a64c2193712d84f677438447392af1",
     ".github/workflows/standards-sync.yml": "9753204b00b2465e882e6153f3d450c9cfbf125e7b14c599e9f52f8effea97c1",
     ".github/workflows/standards.yml": "376db8f34d022b7b3cfda3f3579db1fa5da47a741e276f6fcadbfc8b958ee722",

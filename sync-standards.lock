@@ -1,6 +1,6 @@
 {
   "upstream": "github:davidvornholt/standards",
-  "sha": "2f19696d89b3810996916202ce5877df2910694b",
+  "sha": "346592883c903556d3821000f33d6c735f015648",
   "files": {
     ".agents/skills/ci-pipelines/SKILL.md": "749a5d50c43e67ffd11ffb85da874df6accab0e8559fa15abd769170f0426c17",
     ".agents/skills/database/agents/openai.yaml": "4c9f47df24219d5b195c88eef374431f64b453ed1ba057f50d4c11e4549343c1",
@@ -8,7 +8,7 @@
     ".agents/skills/declarative-infra/agents/openai.yaml": "7732c5756d4d9dc276ed218b94a09b7c952cab3ef8a3d2a1b62fd1c0e4da2d6e",
     ".agents/skills/declarative-infra/references/app-release.md": "e1d031fb8fc387b0e03fcbeb68cbb135ae5f53abc7644d6543fa511ae2092be8",
     ".agents/skills/declarative-infra/references/bootstrap.md": "91b141292cd72db4d8c04f1b1b5bc2658447c1efd8ddca80c67419c27791f8f8",
-    ".agents/skills/declarative-infra/references/pr-previews.md": "6c0664f9914c7ab1c6af06d5710de1acc37d4799aeacbbc452f5a1097ef40bce",
+    ".agents/skills/declarative-infra/references/pr-previews.md": "bb73d5846d0f284666219228582b86b06b57b2c1571ecb3f912452370ca88071",
     ".agents/skills/declarative-infra/references/secrets.md": "90e9c90eb9ec47c63987a82b0fdd3cd7f2164d01bad88f647441985555595f4c",
     ".agents/skills/declarative-infra/references/vendor-images.md": "3e4b649c76e2950b640b6b680f73597ca770937c6c708251329c64b7030e309a",
     ".agents/skills/declarative-infra/SKILL.md": "fc586e2856dd278652d69f53833aff5c41f7af38c8490b4dfe2a9d8247d0bbb5",
@@ -35,14 +35,15 @@
     ".github/actions/pr-preview-ssh/action.yml": "a0b1b203a277b7a8cab98a57fb75dfb49a0ccf785ec9a21bc6e06f2e4c3afe52",
     ".github/actions/sops-secret/action.yml": "c7eaf24946b47f3c5185bc9635739419754423a4d2662c8574197d0888daef7c",
     ".github/dependabot.yml": "83899af3e80af443c6f7405229836ee77810fa6cab0640051413c23b9ea246ae",
+    ".github/pr-preview-buildkit/Dockerfile": "bbd6549bf6c89e5faa582ef5f5c05cdb61565b9a32361b961edde513b671bcaf",
     ".github/settings.json": "2863bfd705fbe5d0a97dd85552cfbe6fe5d3e06cea4d38d29b8830e044b72841",
-    ".github/workflows/pr-preview-build.yml": "5a04d20e4e5a2218b6798befc3d009eca803b4eada56ee0f3751a36488507bf4",
-    ".github/workflows/pr-preview-deploy.yml": "6a157f352f1339b14dbc4ec0cffae51ac8d94ab7e82c8cbd75760c308ee8d0f1",
+    ".github/workflows/pr-preview-build.yml": "5b548a8bca79b504cd5fb676c0cce334a4775c6a784979f2497788bbb6167599",
+    ".github/workflows/pr-preview-deploy.yml": "03e97eb45cc27aa2577acf001ece35b9518221bead962929dd0bc2318dfe5375",
     ".github/workflows/standards-auto-merge.yml": "62d26e4a2df34fbb530d849fd9028f7280a64c2193712d84f677438447392af1",
     ".github/workflows/standards-sync.yml": "9753204b00b2465e882e6153f3d450c9cfbf125e7b14c599e9f52f8effea97c1",
     ".github/workflows/standards.yml": "376db8f34d022b7b3cfda3f3579db1fa5da47a741e276f6fcadbfc8b958ee722",
     ".mise/config.toml": "650a919aa3f06f5dfe20a047250c84f7afbfcc8886862c4421c61e815d2fd3f6",
-    "AGENTS.md": "badf061fdd8d70ff780a7fb6cda0204164699291d5096a8c36abad5d35a5350b",
+    "AGENTS.md": "6ead8acbbb9529886940093c2ead9a192ca45c5de9f1dcf02ecddd667a1b3ed1",
     "biome.base.jsonc": "c24f3ccf736b691fe91ceb3bef2d029bf14b3c7169a0ca6d799b554548fcfece",
     "justfile": "4c1ed79da29027c477ae0cb6474c6e58cfa5e95ddedeb6b6ced684fec08dfef0",
     "nix/bun-archives.json": "ca3b3cfba7050d4edf70242dc1e12f86534fec6421586e0936310c78885ed446",
@@ -71,6 +72,6 @@
     "packages/typescript-config/tanstack-start.json": "8a9102e47af6a72daab2b9f0baaa53dea98da19651fb01002dfe380ab9056cc5",
     "packages/typescript-config/tsconfig.json": "a7ad2417a335f31b5ce66273618ce64bf365a10a58cb06c598487a68ead7391c",
     "secrets.just": "c1d4d6557df5d96702179717839cee435b63df4f36fe38581a32a6359c6fd548",
-    "sync-standards.json": "37a20c2b8fefaa6b71c8b7d191385e9b1c5992b0b00f2640acf051e5c71dfb6c"
+    "sync-standards.json": "4dab5c2f5df44dea35a3986644f80b5ba4e80384944e7f12d7657ce04855b4bb"
   }
 }

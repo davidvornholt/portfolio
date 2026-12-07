@@ -135,7 +135,6 @@ export const logOutput: ReadonlyArray<OutputLine> = [
 
 /** What `ls` lists in the repository's folder. */
 export const rootEntries = [
-  'AGENTS.local.md',
   'AGENTS.md',
   'apps',
   'biome.base.jsonc',

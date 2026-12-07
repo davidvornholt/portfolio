@@ -26,7 +26,7 @@ const owners = [
   },
   {
     kind: 'The project’s own',
-    example: 'AGENTS.local.md',
+    example: 'biome.jsonc',
     rule: 'Belongs to the project. This is where its own rules go.',
   },
   {

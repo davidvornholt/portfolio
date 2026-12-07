@@ -103,8 +103,8 @@ describe("the terminal's commands", () => {
   it('lists the folder in columns, down each column first', () => {
     const rows = textOf('ls');
 
-    expect(rows[0]?.startsWith('AGENTS.local.md')).toBe(true);
-    expect(rows[1]?.startsWith('AGENTS.md')).toBe(true);
+    expect(rows[0]?.startsWith('AGENTS.md')).toBe(true);
+    expect(rows[1]?.startsWith('apps')).toBe(true);
     expect(rows.join(' ')).toContain('turbo.json');
   });
 

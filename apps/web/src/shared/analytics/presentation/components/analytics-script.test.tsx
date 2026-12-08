@@ -5,7 +5,7 @@ import { AnalyticsScript } from './analytics-script';
 // `data-website-id` leaves Umami answering normally while discarding the events;
 // a missing `data-domains` re-enables reporting from development servers and
 // preview builds, which corrupts production's numbers rather than emptying them.
-// Neither shows up in the a11y sweep, so the rendered attributes are pinned here.
+// Neither shows up in the browser suite, so the rendered attributes are pinned here.
 describe('analytics script', () => {
   const rendered = AnalyticsScript();
 

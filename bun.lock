@@ -6,7 +6,7 @@
       "name": "portfolio",
       "devDependencies": {
         "@biomejs/biome": "2.5.15",
-        "@davidvornholt/standards": "0.51.0",
+        "@davidvornholt/standards": "0.52.0",
         "turbo": "^2.11.13",
         "typescript": "7.0.2",
       },
@@ -121,7 +121,7 @@
 
     "@davidvornholt/browser-testing": ["@davidvornholt/browser-testing@workspace:packages/browser-testing"],
 
-    "@davidvornholt/standards": ["@davidvornholt/standards@0.51.0", "", { "dependencies": { "yaml": "^2.9.1" }, "bin": { "standards": "src/cli.ts" } }, "sha512-K5BDYhCjJG8Z16TJxHsDXDHEsL8RQN6J1fj4/p3lKOw5Lx81dLIHi0ZqSK4IwkuMOkixu+QRyT6HAL3yA+RWXg=="],
+    "@davidvornholt/standards": ["@davidvornholt/standards@0.52.0", "", { "dependencies": { "yaml": "^2.9.1" }, "bin": { "standards": "src/cli.ts" } }, "sha512-Jmo26zBR8jHx/NBqshK57AbY3iPc0XS5Vg8tic+axSPEc5a4gbFIh0YD/FqyIVmZHDq8MniWdextnez895CaJw=="],
 
     "@davidvornholt/typescript-config": ["@davidvornholt/typescript-config@workspace:packages/typescript-config"],
 

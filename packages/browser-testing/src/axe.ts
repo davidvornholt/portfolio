@@ -2,6 +2,7 @@ import process from 'node:process';
 import AxeBuilder from '@axe-core/playwright';
 import type * as playwright from '@playwright/test';
 import { animationsSettled } from './animation-settle';
+import { failOnPageErrors } from './page-errors';
 import { scanAtPhoneWidthToo } from './phone-width-scan';
 import { mobileDevice } from './playwright-config';
 
@@ -32,10 +33,17 @@ export type AccessibilityViolation = {
 // states (for example a `div` standing in for a list item). Wait until every
 // placeholder is gone and the DOM structure has stopped changing before
 // running Axe.
+//
+// The structure counts as stopped once it goes this long without a mutation.
+// Nearly every scan finds a page that is already still and still pays the
+// whole window, three times: before each of its two passes and after it
+// restores the viewport. A 250 ms window kept wordhold's suite idle for 40 %
+// of its worker time. 50 ms saved little more than 100 ms and made two of its
+// tests flaky in one run.
 const reactStreamingPlaceholders = ['P:', 'B:']
   .map((idPrefix) => `template[id^="${idPrefix}"]`)
   .join(', ');
-const structuralSettleMilliseconds = 250;
+const structuralSettleMilliseconds = 100;
 const structuralSettleDeadlineMilliseconds = 10_000;
 
 const waitForStreamedDom = async (page: playwright.Page): Promise<void> => {
@@ -180,10 +188,15 @@ const keepFocus = async (
   };
 };
 
-export const scanWcag22AaViolations = (
+// Every scan also fails when the page has thrown an uncaught error, so a page
+// that renders but broke while it hydrated fails the suite. It checks before
+// scanning, because such a page can stall the scan's waits, and again after,
+// for errors thrown while the scan resized the page.
+export const scanWcag22AaViolations = async (
   page: playwright.Page,
-): Promise<ReadonlyArray<AccessibilityViolation>> =>
-  scanAtPhoneWidthToo(page, mobileDevice.viewport, {
+): Promise<ReadonlyArray<AccessibilityViolation>> => {
+  await failOnPageErrors(page);
+  const violations = await scanAtPhoneWidthToo(page, mobileDevice.viewport, {
     scan: (viewport) => scanCurrentViewport(page, viewport),
     keepFocus: () => keepFocus(page),
     // Layout-driven re-renders, such as a navigation rail replacing a drawer,
@@ -192,3 +205,6 @@ export const scanWcag22AaViolations = (
     inFullscreen: () =>
       page.evaluate(() => document.fullscreenElement !== null),
   });
+  await failOnPageErrors(page);
+  return violations;
+};

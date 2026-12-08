@@ -71,7 +71,7 @@ describe('production release boundary', () => {
       'cache-from: type=registry,ref=ghcr.io/davidvornholt/portfolio:buildcache\n',
     );
     expect(buildJob).toContain(
-      `cache-to: ${githubExpression("github.event_name == 'push' && 'type=registry,ref=ghcr.io/davidvornholt/portfolio:buildcache,mode=max,image-manifest=true,oci-mediatypes=true' || ''")}\n`,
+      `cache-to: ${githubExpression("github.event_name == 'push' && 'type=registry,ref=ghcr.io/davidvornholt/portfolio:buildcache,mode=max,image-manifest=true,oci-mediatypes=true,compression=zstd' || ''")}\n`,
     );
   });
 

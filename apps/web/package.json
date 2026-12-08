@@ -9,7 +9,7 @@
     "start": "bun --bun next start",
     "check-types": "tsc --noEmit",
     "test": "bun test",
-    "test:a11y": "playwright test --config playwright.config.ts",
+    "test:browser": "isolated-playwright",
     "changes:fetch": "bun scripts/changes/fetch-changes.ts"
   },
   "dependencies": {
@@ -21,8 +21,8 @@
     "shiki": "^4.6.0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.13.0",
-    "@davidvornholt/a11y-testing": "workspace:*",
+    "@axe-core/playwright": "^4.14.0",
+    "@davidvornholt/browser-testing": "workspace:*",
     "@davidvornholt/typescript-config": "workspace:*",
     "@jridgewell/trace-mapping": "^0.3.31",
     "@playwright/test": "1.65.0",

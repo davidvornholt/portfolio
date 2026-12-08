@@ -15,11 +15,11 @@
   "private": true,
   "scripts": {
     "standards": "standards",
-    "check": "standards check && turbo run lint check-types test build test:a11y --output-logs=errors-only",
-    "check:fix": "standards check && turbo run lint:fix check-types test build test:a11y --output-logs=errors-only",
+    "check": "standards check && turbo run lint check-types test build test:browser --output-logs=errors-only",
+    "check:fix": "standards check && turbo run lint:fix check-types test build test:browser --output-logs=errors-only",
     "lint": "biome check --error-on-warnings .",
     "lint:fix": "biome check --write --error-on-warnings .",
-    "test:a11y": "turbo run test:a11y",
+    "test:browser": "turbo run test:browser",
     "dev": "turbo run dev --filter=@portfolio/web",
     "build": "turbo run build --filter=@portfolio/web",
     "start": "turbo run start --filter=@portfolio/web"

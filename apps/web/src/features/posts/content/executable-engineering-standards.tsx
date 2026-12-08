@@ -21,7 +21,7 @@ const standards = 'https://github.com/davidvornholt/standards';
 const owners = [
   {
     kind: 'Shared',
-    example: 'AGENTS.md',
+    example: 'biome.base.jsonc',
     rule: 'Belongs to the rulebook. A local edit makes the check fail.',
   },
   {
@@ -146,9 +146,11 @@ const ExecutableEngineeringStandardsBody = (): ReactNode => (
       </PostFigure>
       <MDXParagraph>
         A project that needs something different doesn’t edit a shared file. It
-        adds to it in a file of its own: its own instructions next to the shared
-        ones, its own lint settings on top of the shared ones. Once a week a
-        workflow proposes the newest rules to each project as an ordinary
+        puts its own lint settings in a file that builds on the shared ones. Its
+        own instructions for agents are the one exception: they go at the end of
+        AGENTS.md, below the heading where the shared part stops, because agents
+        read that file and don’t reliably follow a link to another. Once a week
+        a workflow proposes the newest rules to each project as an ordinary
         change, which has to pass that project’s checks like any other.
       </MDXParagraph>
     </MDXSection>

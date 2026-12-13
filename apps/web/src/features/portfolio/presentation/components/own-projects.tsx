@@ -217,7 +217,7 @@ export const OwnProjects = ({
           <h4 className="mt-8 font-semibold text-muted-foreground text-sm">
             Also open to read
           </h4>
-          <ul className="mt-3 grid gap-x-14 gap-y-4 sm:grid-cols-2">
+          <ul className="mt-3 grid gap-x-10 gap-y-4 md:grid-cols-3">
             {others.map((row) => (
               <li key={row.name}>
                 <a

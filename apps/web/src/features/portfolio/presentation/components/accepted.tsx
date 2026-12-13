@@ -18,6 +18,12 @@ const featured = {
 const described: Readonly<
   Record<string, Readonly<{ name: string; about: string; href: string }>>
 > = {
+  'robocode13/lib-fints': {
+    name: 'Lib-FinTS',
+    about:
+      'A library for online banking in Germany. I added SEPA transfers with a check that the recipient’s name matches the IBAN.',
+    href: 'https://github.com/robocode13/lib-fints/pull/50',
+  },
   'storaged-project/libblockdev': {
     name: 'libblockdev',
     about:
@@ -124,31 +130,28 @@ export const Accepted = ({
             packaged={changesOf(featured.packaging)}
           />
         )}
-        <ul className="grid gap-x-14 border-border border-t md:grid-cols-2">
+        <ul className="border-border border-t">
           {others.map((project) => {
             const known = described[project.repository];
             return (
-              <li
-                key={project.repository}
-                className="border-border border-b py-6"
-              >
+              <li key={project.repository} className="border-border border-b">
                 <a
                   href={known?.href ?? mergedBy(project.repository)}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-umami-event="accepted-open"
                   data-umami-event-project={known?.name ?? project.repository}
-                  className="group block"
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 lg:grid-cols-[10rem_minmax(0,1fr)_9rem] lg:items-center lg:gap-x-10"
                 >
-                  <strong className="font-bold text-xl tracking-tight underline decoration-2 decoration-transparent underline-offset-4 group-hover:decoration-current">
+                  <strong className="wrap-anywhere font-bold text-xl tracking-tight underline decoration-2 decoration-transparent underline-offset-4 group-hover:decoration-current">
                     {known?.name ?? project.repository}
                   </strong>
                   {known === undefined ? null : (
-                    <span className="mt-1 block max-w-lg text-muted-foreground leading-relaxed">
+                    <span className="col-span-full text-balance text-muted-foreground leading-snug lg:col-span-1">
                       {known.about}
                     </span>
                   )}
-                  <span className="mt-2 block font-semibold text-sm">
+                  <span className="col-start-2 row-start-1 text-right font-semibold text-sm tabular-nums lg:col-start-3">
                     {merged(project.changes)}
                   </span>
                 </a>

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { githubArchiveOwner } from '@/config/site';
 import { HoppingLink } from './hopping-link';
 import './own-projects.css';
 import { textLinkClassName } from './text-link';
@@ -52,6 +53,7 @@ const projects = [
   },
   {
     name: 'klarfunk-box',
+    owner: githubArchiveOwner,
     about: 'An internet radio for seniors: five buttons on a Raspberry Pi.',
   },
 ] as const;
@@ -161,11 +163,11 @@ export const OwnProjects = ({
   const idle = Array.from({ length: weekCount }, (): Array<Verdict> => []);
   const rows = projects
     .map((project) => {
-      const found = activity.find(
-        (entry) => entry.repository === `${owner}/${project.name}`,
-      );
+      const repository = `${'owner' in project ? project.owner : owner}/${project.name}`;
+      const found = activity.find((entry) => entry.repository === repository);
       return {
         ...project,
+        href: `https://github.com/${repository}`,
         weeks: found?.weeks ?? idle,
         total: found?.total ?? 0,
       };
@@ -187,7 +189,7 @@ export const OwnProjects = ({
         {charted.map((row) => (
           <li key={row.name} className="border-border border-b">
             <HoppingLink
-              href={`https://github.com/${owner}/${row.name}`}
+              href={row.href}
               target="_blank"
               rel="noopener noreferrer"
               data-umami-event="open-source-open"
@@ -219,7 +221,7 @@ export const OwnProjects = ({
             {others.map((row) => (
               <li key={row.name}>
                 <a
-                  href={`https://github.com/${owner}/${row.name}`}
+                  href={row.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-umami-event="open-source-open"

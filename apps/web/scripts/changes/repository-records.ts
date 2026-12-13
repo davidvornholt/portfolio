@@ -1,4 +1,5 @@
 import { DateTime, Effect, Order } from 'effect';
+import { githubArchiveOwner } from '@/config/site';
 import {
   IncompleteDataError,
   SearchWindowTooLargeError,
@@ -165,14 +166,15 @@ const byChangesThenName = Order.combine(
 
 /**
  * The public repositories of other owners that merged a change by `login`,
- * with how many each merged, the most first. `ownOwners` are the accounts and
- * organisations whose repositories are `login`'s own. The search leaves them
- * out, so the answer doesn't depend on whose token asks.
+ * with how many each merged, the most first. David's archive also belongs
+ * to him, even though the fetch has no installation token for it.
  */
 export const fetchAcceptedElsewhere = Effect.fn('fetchAcceptedElsewhere')(
-  function* (login: string, ownOwners: ReadonlyArray<string>) {
+  function* (login: string, tokenOwners: ReadonlyArray<string>) {
     const github = yield* GitHubGraphQL;
-    const own = ownOwners.map((owner) => `-user:${owner}`).join(' ');
+    const own = [...tokenOwners, githubArchiveOwner]
+      .map((owner) => `-user:${owner}`)
+      .join(' ');
     const query = `is:pr is:merged is:public author:${login} ${own}`;
     yield* withinOneSearch(query);
     const nodes = yield* allPages('the changes merged elsewhere', (after) =>

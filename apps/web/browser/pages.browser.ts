@@ -94,6 +94,11 @@ test.describe('without JavaScript', () => {
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
+    // A transfer to David's archive must not create a second link among
+    // contributions to other people's projects.
+    await expect(
+      page.locator('#accepted').getByRole('link', { name: 'klarfunk-box' }),
+    ).toHaveAttribute('href', 'https://github.com/archive-david/klarfunk-box');
     const squares = page.locator('[data-row="above"] > [data-date] i');
     expect(await squares.count()).toBeGreaterThan(0);
     await expect(squares.last()).toBeVisible();

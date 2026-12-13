@@ -42,9 +42,7 @@ const snapshotUrl = new URL(
 // the private repositories of one owner.
 const rawTokens = Config.Redacted('CHANGES_GITHUB_TOKENS');
 
-// The accounts and organisations whose repositories are David's own,
-// separated like the tokens. A public repository of any other owner counts
-// as someone else's project that accepted a change.
+// The owners whose private activity the tokens cover, in the same order.
 const rawOwners = Config.String('CHANGES_OWNERS');
 
 // By default the fetch adds the verdicts of the site's new changes to the

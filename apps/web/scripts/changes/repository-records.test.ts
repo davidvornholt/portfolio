@@ -7,7 +7,7 @@ const lastPage = { hasNextPage: false, endCursor: null };
 const merged = (nameWithOwner: string) => ({ repository: { nameWithOwner } });
 
 describe('fetchAcceptedElsewhere', () => {
-  it('leaves the own owners out of the search and counts each repository', async () => {
+  it('excludes David’s archive and token owners from both searches', async () => {
     const queries: Array<string> = [];
     const exit = await Effect.runPromiseExit(
       fetchAcceptedElsewhere('davidvornholt', [
@@ -47,7 +47,7 @@ describe('fetchAcceptedElsewhere', () => {
     );
     expect(new Set(queries)).toEqual(
       new Set([
-        'is:pr is:merged is:public author:davidvornholt -user:davidvornholt -user:prosabridge',
+        'is:pr is:merged is:public author:davidvornholt -user:davidvornholt -user:prosabridge -user:archive-david',
       ]),
     );
   });

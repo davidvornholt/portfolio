@@ -6,7 +6,7 @@
       "name": "portfolio",
       "devDependencies": {
         "@biomejs/biome": "2.5.15",
-        "@davidvornholt/standards": "0.52.0",
+        "@davidvornholt/standards": "0.53.0",
         "turbo": "^2.11.14",
         "typescript": "7.0.2",
       },
@@ -35,21 +35,6 @@
         "@types/react-dom": "^19.3.0",
         "babel-plugin-react-compiler": "1.0.0",
         "tailwindcss": "^4.3.3",
-        "typescript": "7.0.2",
-      },
-    },
-    "packages/a11y-testing": {
-      "name": "@davidvornholt/a11y-testing",
-      "version": "0.0.0",
-      "bin": {
-        "a11y-playwright": "./src/a11y-playwright.ts",
-      },
-      "dependencies": {
-        "@davidvornholt/browser-testing": "workspace:*",
-      },
-      "devDependencies": {
-        "@davidvornholt/typescript-config": "workspace:*",
-        "@types/bun": "^1.4.3",
         "typescript": "7.0.2",
       },
     },
@@ -117,11 +102,9 @@
 
     "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.5.15", "", { "os": "win32", "cpu": "x64" }, "sha512-yAzh4UqEImV6Hcy0zjUqNfJAsUhoD64FBQCdTG8Md/Z2wQeVP/ZmJ3XRYAs1g8J9fjTFyl2fCtc5FB5til47+g=="],
 
-    "@davidvornholt/a11y-testing": ["@davidvornholt/a11y-testing@workspace:packages/a11y-testing"],
-
     "@davidvornholt/browser-testing": ["@davidvornholt/browser-testing@workspace:packages/browser-testing"],
 
-    "@davidvornholt/standards": ["@davidvornholt/standards@0.52.0", "", { "dependencies": { "yaml": "^2.9.1" }, "bin": { "standards": "src/cli.ts" } }, "sha512-Jmo26zBR8jHx/NBqshK57AbY3iPc0XS5Vg8tic+axSPEc5a4gbFIh0YD/FqyIVmZHDq8MniWdextnez895CaJw=="],
+    "@davidvornholt/standards": ["@davidvornholt/standards@0.53.0", "", { "dependencies": { "yaml": "^2.9.1" }, "bin": { "standards": "src/cli.ts" } }, "sha512-aA4bj9AtA8s10zVmG73/HwlIK12S1VIUFp23wOhMKjyPy7C/q/lIhmfH0vhtP7c5EoBiasPIz5VmgTtA1KjIwQ=="],
 
     "@davidvornholt/typescript-config": ["@davidvornholt/typescript-config@workspace:packages/typescript-config"],
 

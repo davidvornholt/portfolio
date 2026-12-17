@@ -46,7 +46,6 @@ ENV HOSTNAME=0.0.0.0
 # Minimal HTTP client for HEALTHCHECK probes
 RUN apk add --no-cache curl
 
-# Create a non-root user
 RUN addgroup -S app && adduser -S app -G app
 
 COPY --chown=app:app --from=prod-deps /app/node_modules /app/node_modules

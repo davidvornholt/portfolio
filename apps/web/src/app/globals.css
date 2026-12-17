@@ -37,7 +37,6 @@
     outline-offset: 3px;
   }
 
-  /* Links and buttons change their look over a moment instead of at once. */
   a,
   button {
     transition-property:

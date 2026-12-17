@@ -1,8 +1,5 @@
 name: Refresh changes
 
-# Runs the refresh of the chart data that the README describes, which keeps
-# site-verdicts.json complete, and proposes the result as a pull request that
-# merges itself once `check` passes.
 on:
   schedule:
     - cron: "23 3 9 * *"

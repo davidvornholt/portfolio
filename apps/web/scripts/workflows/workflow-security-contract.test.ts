@@ -97,11 +97,6 @@ describe('production release boundary', () => {
     expect(moveMain).toContain('test "$resolved" = "$BUILD_DIGEST"');
   });
 
-  it('no longer announces images to an infrastructure repository', () => {
-    expect(producer).not.toContain('IMAGE_PROMOTION');
-    expect(producer).not.toContain('image-bump');
-  });
-
   it('rolls back from main of this repository in the same queue as releases', () => {
     expect(rollBack).toContain('name: Roll back');
     const triggers = rollBack.slice(

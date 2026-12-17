@@ -1,7 +1,6 @@
 name: Roll back
 
-# Swap production back to the release before the current one. A second run
-# returns to the newer release. Shares the release queue of Publish container.
+# Shares the release queue of Publish container.
 on:
   workflow_dispatch:
     inputs:

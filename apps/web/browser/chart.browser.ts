@@ -2,8 +2,6 @@ import { scanWcag22AaViolations } from '@davidvornholt/browser-testing/axe';
 import { mobileDeviceTag } from '@davidvornholt/browser-testing/playwright-config';
 import { expect, test } from './test';
 
-// The chart of merged changes on the home page.
-
 // The key under the chart dims every mark but its own. The dimming is drawn by
 // the stylesheet, which reads `aria-pressed` from the key that is held.
 test('the chart opens its numbers as a table, and a key under it is held by a press and released by the next', async ({

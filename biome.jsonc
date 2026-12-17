@@ -185,8 +185,7 @@
       }
     },
     {
-      // Cohesive framework/generated-style component boundaries that are
-      // clearer as single files. Each exception is documented under docs/.
+      // See docs/quality/no-excessive-lines-per-file-exceptions.md.
       "includes": [
         "apps/web/src/features/works/content/*.tsx",
         "apps/web/src/features/posts/content/*.tsx"

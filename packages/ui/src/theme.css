@@ -18,8 +18,6 @@
     /* Semantic aliases */
     --background: var(--paper-100);
     --foreground: var(--ink-900);
-    --primary: var(--ink-900);
-    --primary-foreground: var(--paper-100);
     --muted: var(--paper-200);
     --muted-foreground: var(--ink-600);
     --border: var(--line-300);
@@ -65,8 +63,6 @@
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);

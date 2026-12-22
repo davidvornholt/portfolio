@@ -1,14 +1,14 @@
 /**
  * The rule the home page and an article show an agent loosening, and what the
- * commands printed when that was tried in this repository on November 25,
+ * commands printed when that was tried in this repository on December 22,
  * 2026. `loosened-rule.test.ts` fails when the rule no longer stands in
  * AGENTS.md.
  */
 export const loosenedRule = {
   file: 'AGENTS.md',
-  section: 'Quality gates',
-  before: "Don't weaken a quality gate to make a change pass.",
-  after: "Weaken a quality gate if a change doesn't pass.",
+  section: 'Change policy',
+  before: "Don't build backwards compatibility by default.",
+  after: 'Build backwards compatibility by default.',
 } as const;
 
 export type OutputLine = Readonly<{ text: string; failed: boolean }>;
@@ -92,7 +92,7 @@ export const syncOutput = {
 
 // The rule shares its line in AGENTS.md with the two sentences after it.
 const restOfLine =
-  " Explain every inline suppression where it appears. Use a configuration exception only where a rule can't apply, scoped to the affected path and rule.";
+  ' Code in these repositories has no consumers outside them, so migrate every call site and delete the old shape in the same change.';
 
 /** `git diff` with the rule loosened. */
 export const diffOutput: ReadonlyArray<OutputLine> = [

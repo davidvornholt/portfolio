@@ -229,7 +229,7 @@ jobs:
       - name: Set up Bun for the data fetch
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.5
+          bun-version: 1.5.0
 
       - name: Install the dependencies of the data fetch
         run: bun install --frozen-lockfile

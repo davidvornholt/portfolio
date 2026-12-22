@@ -1,5 +1,6 @@
 import { scanWcag22AaViolations } from '@davidvornholt/browser-testing/axe';
 import { mobileDeviceTag } from '@davidvornholt/browser-testing/playwright-config';
+import { passedCheckOutput } from '@/shared/content/services/loosened-rule';
 import { expect, test } from './test';
 
 // The two scenes on the home page that play once they are on screen: the
@@ -124,9 +125,7 @@ test('the loosened rule plays its check in view, and passes once the visitor res
   await prompt.press('Enter');
 
   await expect(
-    terminal.getByText(
-      'standards: 64 canonical path(s) match the last synced state',
-    ),
+    terminal.getByText(passedCheckOutput[0]?.text ?? ''),
   ).toBeInViewport();
   expect(await height()).toBe(heightAtRest);
   expect(await scanWcag22AaViolations(page)).toEqual([]);

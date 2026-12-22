@@ -172,20 +172,6 @@
       }
     },
     {
-      // See docs/quality/no-excessive-lines-per-file-exceptions.md.
-      "includes": [
-        "apps/web/src/features/works/content/*.tsx",
-        "apps/web/src/features/posts/content/*.tsx"
-      ],
-      "linter": {
-        "rules": {
-          "style": {
-            "noExcessiveLinesPerFile": "off"
-          }
-        }
-      }
-    },
-    {
       // Content entries pair one document component with its typed metadata
       // export, mirroring the Next.js page/opengraph-image convention.
       "includes": [

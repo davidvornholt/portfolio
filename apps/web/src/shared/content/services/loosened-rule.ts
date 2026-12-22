@@ -32,7 +32,7 @@ const untouchedChecks = [
 export const checkOutput: ReadonlyArray<OutputLine> = [
   failed('standards: 1 canonical path(s) drifted from the last synced state:'),
   failed(
-    '  modified: AGENTS.md (expected 6b12033227b4, found 309f073185f2); this repository\'s own rules go below "## Project-specific rules"',
+    '  modified: AGENTS.md (expected 4067cad27da5, found bf758fca69f6); this repository\'s own rules go below "## Project-specific rules"',
   ),
   failed(
     'These files are read-only. Restore them with `bun standards sync`, or move your change upstream.',
@@ -43,12 +43,12 @@ export const checkOutput: ReadonlyArray<OutputLine> = [
 
 /** `bun standards check` with the rule as the rulebook has it. */
 export const passedCheckOutput: ReadonlyArray<OutputLine> = [
-  passed('standards: 64 canonical path(s) match the last synced state'),
+  passed('standards: 80 canonical path(s) match the last synced state'),
   ...untouchedChecks,
 ];
 
 const gateCommand = passed(
-  '$ standards check && turbo run lint check-types test build test:a11y --output-logs=errors-only',
+  '$ standards check && turbo run lint check-types test build test:browser --output-logs=errors-only',
 );
 
 /** `bun run check`, the whole gate. It stops at the first part that fails. */
@@ -62,23 +62,23 @@ export const gateOutput = {
     gateCommand,
     ...passedCheckOutput,
     passed(''),
-    passed('   • turbo 2.11.11'),
+    passed('   • turbo 2.11.17'),
     passed(
-      '   • Packages in scope: //, @davidvornholt/a11y-testing, @davidvornholt/typescript-config, @portfolio/ui, @portfolio/web',
+      '   • Packages in scope: //, @davidvornholt/browser-testing, @davidvornholt/typescript-config, @portfolio/ui, @portfolio/web',
     ),
     passed(
-      '   • Running lint, check-types, test, build, test:a11y in 5 packages',
+      '   • Running lint, check-types, test, build, test:browser in 5 packages',
     ),
-    passed('   • Remote caching disabled, using shared worktree cache'),
+    passed('   • Remote caching disabled'),
     passed(''),
     passed(' Tasks:    11 successful, 11 total'),
-    passed('Cached:    6 cached, 11 total'),
-    passed('  Time:    11.368s'),
+    passed('Cached:    0 cached, 11 total'),
+    passed('  Time:    14.876s'),
   ],
 } as const;
 
 const syncComplete = passed(
-  'sync complete: 64 managed path(s) at cfd203728421d7e6be710c523b27c97791a9c489',
+  'sync complete: 80 managed path(s) at 6bcbf8ad3f90889b3e3cdbe1f6a8ecf3105ed630',
 );
 
 /** `bun standards sync`, which puts the rulebook's wording back. */
@@ -126,11 +126,11 @@ export const statusOutput = {
 
 /** `git log --oneline`: the newest changes on `main` that day. */
 export const logOutput: ReadonlyArray<OutputLine> = [
-  '39c3c10 chore: sync standards from upstream (#147)',
-  'd356c99 chore: ignore direnv cache (#143)',
-  '11cb216 fix(runtime): upgrade Bun to 1.4.5 (#141)',
-  '37cb339 chore(deps): bump the minor-and-patch group with 2 updates (#140)',
-  '9fb0804 chore: sync standards from upstream (#139)',
+  '37c0a7f chore: sync standards and loosen a rule that still stands in the demo (#204)',
+  '4980a8f chore: remove the line-limit exception for content files (#202)',
+  '4736b8d chore(skills): remove six third-party skills no agent uses (#201)',
+  '33ee12f chore(deps): bump the minor-and-patch group with 3 updates (#199)',
+  'eb009e9 chore: sync standards from upstream (#198)',
 ].map(passed);
 
 /** What `ls` lists in the repository's folder. */
@@ -139,11 +139,10 @@ export const rootEntries = [
   'apps',
   'biome.base.jsonc',
   'biome.jsonc',
+  'biome-plugins',
   'bun.lock',
-  'compose.yaml',
   'config',
   'Dockerfile',
-  'docs',
   'flake.lock',
   'flake.nix',
   'justfile',
@@ -155,8 +154,8 @@ export const rootEntries = [
   'README.md',
   'secrets',
   'secrets.just',
-  'skills-lock.json',
   'sync-standards.json',
+  'sync-standards.local.json',
   'sync-standards.lock',
   'turbo.json',
 ] as const;

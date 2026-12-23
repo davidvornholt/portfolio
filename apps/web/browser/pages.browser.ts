@@ -154,19 +154,27 @@ test('the review benchmark shows each serious bug by pointer, keyboard and butto
   page,
 }) => {
   await page.goto('/posts/review-fix-versus-greptile');
-  const slider = page.getByRole('slider', { name: 'Serious bug' });
-  const next = page.getByRole('button', { name: 'Next' });
+  const figure = page.getByRole('figure').filter({
+    hasText: 'Every serious bug, and who fixed it',
+  });
+  const slider = figure.getByRole('slider', { name: 'Serious bug' });
+  const next = figure.getByRole('button', { name: 'Next' });
 
   await slider.focus();
   await page.keyboard.press('End');
-  await expect(page.getByText('Bug 31 of 31')).toBeVisible();
-  await expect(page.getByText('Fixed by: none.')).toBeVisible();
+  await expect(figure.getByText('Bug 31 of 31')).toBeVisible();
+  await expect(figure.getByText('Fixed by: none.')).toBeVisible();
   await expect(next).toBeDisabled();
 
   await slider.click({ position: { x: 2, y: 20 } });
-  await expect(page.getByText('Bug 1 of 31')).toBeVisible();
+  await expect(figure.getByText('Bug 1 of 31')).toBeVisible();
   await next.click();
-  await expect(page.getByText('Bug 2 of 31')).toBeVisible();
+  await expect(figure.getByText('Bug 2 of 31')).toBeVisible();
+
+  const reviewers = page.getByRole('figure').filter({
+    hasText: 'Every serious bug, and which reviews found it',
+  });
+  await expect(reviewers.getByText('Found by: GPT + Claude.')).toBeVisible();
   expect(await scanWcag22AaViolations(page)).toEqual([]);
 });
 

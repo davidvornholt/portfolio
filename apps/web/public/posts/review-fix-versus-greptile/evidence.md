@@ -8,7 +8,7 @@ Every bug, with what each run did about it, is in [bugs.json](/posts/review-fix-
 
 The first round tested the version of review-fix from before December 23, called "old review-fix" here and "review-fix" in the files. [Later runs](#later-runs-low-effort-and-the-new-review-fix) tested the new version, which the article calls review-fix.
 
-[raw-results.zip](/posts/review-fix-versus-greptile/raw-results.zip) (2.9 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
+[raw-results.zip](/posts/review-fix-versus-greptile/raw-results.zip) (3.0 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
 
 ## The changes
 
@@ -267,6 +267,24 @@ Claude Opus 5.6 at medium effort reviewed all 18 changes as they were opened, wi
 | Cost per change | $1.15 | $1.70 |
 
 The list comes from the first round, in which GPT-6.3 Astra and Greptile did most of the reviewing. Together, the two reviews found 26 of the 31 serious bugs. The three reviews of the medium run also found 26. The new serious bug is [in keepsake #61](https://github.com/davidvornholt/keepsake/pull/61): a change handed over while another is being edited pays for that one.
+
+## Claude Opus 5.6 as the second reviewer
+
+Claude Opus 5.6 at medium effort also reviewed each medium run's state after its first fixes, with the instructions that GPT-6.3 Astra had got for its second review of that state. Another Claude Opus 5.6 session compared the two reviews without being told who wrote which.
+
+| | GPT-6.3 Astra | Claude Opus 5.6 |
+| --- | ---: | ---: |
+| Serious bugs found that the first review had missed | 1 | 4 |
+| Serious bugs found by the first and this review, of 31 | 24 | 27 |
+| Minor bugs found that the first review had missed | 39 | 40 |
+| Serious bugs not in the list | 1 | 1 |
+| Minor bugs not in the list | 9 | 15 |
+| New findings not worth changing | 40 | 43 |
+| New findings that weren't real | 6 | 7 |
+| Minutes per change | 1.9 | 4.3 |
+| Cost per change | about $0.95 | $1.82 |
+
+The serious bug that isn't in the list is the same one in both reviews, [keepsake #133](https://github.com/davidvornholt/keepsake/issues/133). In the list of bugs, `foundBy` says which of the four reviews found each bug.
 
 ## Which model should review the security
 

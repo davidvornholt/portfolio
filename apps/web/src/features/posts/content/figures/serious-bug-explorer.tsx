@@ -9,7 +9,7 @@ export type SeriousBug = Readonly<{
   /** It got past the review at the time and was fixed later. */
   reachedMain: boolean;
   /** In the order of the rows. */
-  outcomes: ReadonlyArray<'fixed' | 'partly' | 'open'>;
+  outcomes: ReadonlyArray<'done' | 'partly' | 'open'>;
 }>;
 
 // The size of a cell, and its distance from the edge of its place in the grid.
@@ -51,7 +51,7 @@ const Cells = ({
       className="fill-border/60"
     />
     <path
-      d={`${cellPath(bugs, 'fixed', cell)}${cellPath(bugs, 'partly', cell / 2)}`}
+      d={`${cellPath(bugs, 'done', cell)}${cellPath(bugs, 'partly', cell / 2)}`}
       className="fill-foreground"
     />
     <rect
@@ -88,7 +88,12 @@ const waysWith = (
 const Details = ({
   bug,
   ways,
-}: Readonly<{ bug: SeriousBug; ways: ReadonlyArray<string> }>): ReactNode => {
+  done,
+}: Readonly<{
+  bug: SeriousBug;
+  ways: ReadonlyArray<string>;
+  done: string;
+}>): ReactNode => {
   const partly = waysWith(bug, ways, 'partly');
   return (
     <>
@@ -99,7 +104,7 @@ const Details = ({
         <WithCode text={bug.whatHappens} />
       </p>
       <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-        {bug.pullRequest}. Fixed by: {waysWith(bug, ways, 'fixed') || 'none'}.
+        {bug.pullRequest}. {done} by: {waysWith(bug, ways, 'done') || 'none'}.
         {partly === '' ? null : ` Partly: ${partly}.`}
         {bug.reachedMain ? ' Back then, it got past the review.' : null}
       </p>
@@ -114,10 +119,13 @@ const stepButton =
 export const SeriousBugExplorer = ({
   bugs,
   ways,
+  done,
   startAt,
 }: Readonly<{
   bugs: ReadonlyArray<SeriousBug>;
   ways: ReadonlyArray<string>;
+  /** What a black cell says the way of reviewing did with the bug. */
+  done: 'Fixed' | 'Found';
   startAt: number;
 }>): ReactNode => {
   const [selected, setSelected] = useState(startAt);
@@ -180,7 +188,9 @@ export const SeriousBugExplorer = ({
         </p>
       </div>
       <div aria-live="polite" className="mt-4 min-h-80 sm:min-h-56 md:min-h-42">
-        {bug === undefined ? null : <Details bug={bug} ways={ways} />}
+        {bug === undefined ? null : (
+          <Details bug={bug} ways={ways} done={done} />
+        )}
       </div>
     </div>
   );

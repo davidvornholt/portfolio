@@ -4,23 +4,49 @@ import bugs from '../../../../../public/posts/review-fix-versus-greptile/bugs.js
 };
 import { type SeriousBug, SeriousBugExplorer } from './serious-bug-explorer';
 
-// A bug that shows the difference and needs no knowledge of the project.
-const firstShown = 'The unwrapped cookie holds only the year, not the person';
+type Bug = (typeof bugs)[number];
+type Outcome = SeriousBug['outcomes'][number];
+type Row = Readonly<{ name: string; outcomeOf: (bug: Bug) => Outcome }>;
 
-const ways = [
-  { name: 'review-fix', key: 'new-review-fix' },
-  { name: 'Short prompt', key: 'medium' },
-  { name: 'Old review-fix', key: 'review-fix' },
-  { name: 'Greptile', key: 'greptile-base' },
-] as const;
+const outcomes = { fixed: 'done', partly: 'partly' } as const;
 
-const outcomes = { fixed: 'fixed', partly: 'partly', open: 'open' } as const;
-
-const outcomeOf = (result: string): SeriousBug['outcomes'][number] =>
+const fixedAs = (result: string): Outcome =>
   result in outcomes ? outcomes[result as keyof typeof outcomes] : 'open';
 
-const fixes = (bug: SeriousBug): number =>
-  bug.outcomes.filter((outcome) => outcome === 'fixed').length;
+const foundIf = (isFound: boolean): Outcome => (isFound ? 'done' : 'open');
+
+const waysThatFixed: ReadonlyArray<Row> = [
+  {
+    name: 'review-fix',
+    outcomeOf: (bug) => fixedAs(bug.laterResult['new-review-fix']),
+  },
+  { name: 'Short prompt', outcomeOf: (bug) => fixedAs(bug.result.medium) },
+  {
+    name: 'Old review-fix',
+    outcomeOf: (bug) => fixedAs(bug.result['review-fix']),
+  },
+  {
+    name: 'Greptile',
+    outcomeOf: (bug) => fixedAs(bug.result['greptile-base']),
+  },
+];
+
+const reviewersThatFound: ReadonlyArray<Row> = [
+  { name: 'GPT', outcomeOf: ({ foundBy }) => foundIf(foundBy.gptFirst) },
+  { name: 'Claude', outcomeOf: ({ foundBy }) => foundIf(foundBy.claudeFirst) },
+  {
+    name: 'GPT + GPT',
+    outcomeOf: ({ foundBy }) => foundIf(foundBy.gptFirst || foundBy.gptSecond),
+  },
+  {
+    name: 'GPT + Claude',
+    outcomeOf: ({ foundBy }) =>
+      foundIf(foundBy.gptFirst || foundBy.claudeSecond),
+  },
+];
+
+const timesDone = (bug: SeriousBug): number =>
+  bug.outcomes.filter((outcome) => outcome === 'done').length;
 
 const pullRequestName = (url: string): string => {
   const [repository, number] = new URL(url).pathname
@@ -29,34 +55,61 @@ const pullRequestName = (url: string): string => {
   return `${repository} #${number}`;
 };
 
-/** From the bug most ways of reviewing fixed to the one that none did. */
-const seriousBugs: ReadonlyArray<SeriousBug> = bugs
-  .filter((bug) => bug.severity === 'serious')
-  .map((bug) => ({
-    title: bug.title,
-    whatHappens: bug.whatHappens,
-    pullRequest: pullRequestName(bug.pullRequest),
-    reachedMain: Array.isArray(bug.origin),
-    outcomes: ways.map(({ key }) =>
-      outcomeOf(
-        key === 'new-review-fix' ? bug.laterResult[key] : bug.result[key],
-      ),
-    ),
-  }))
-  .sort(
-    (one, other) =>
-      fixes(other) - fixes(one) ||
-      one.outcomes.join().localeCompare(other.outcomes.join()),
+/** From the bug with the most black cells to the one with the fewest. */
+const inColumns = (rows: ReadonlyArray<Row>): ReadonlyArray<SeriousBug> =>
+  bugs
+    .filter((bug) => bug.severity === 'serious')
+    .map((bug) => ({
+      title: bug.title,
+      whatHappens: bug.whatHappens,
+      pullRequest: pullRequestName(bug.pullRequest),
+      reachedMain: Array.isArray(bug.origin),
+      outcomes: rows.map(({ outcomeOf }) => outcomeOf(bug)),
+    }))
+    .sort(
+      (one, other) =>
+        timesDone(other) - timesDone(one) ||
+        one.outcomes.join().localeCompare(other.outcomes.join()),
+    );
+
+const Grid = ({
+  rows,
+  done,
+  firstShown,
+}: Readonly<{
+  rows: ReadonlyArray<Row>;
+  done: 'Fixed' | 'Found';
+  /** The title of a bug that shows the difference between the rows. */
+  firstShown: string;
+}>): ReactNode => {
+  const columns = inColumns(rows);
+  return (
+    <SeriousBugExplorer
+      bugs={columns}
+      ways={rows.map(({ name }) => name)}
+      done={done}
+      startAt={Math.max(
+        0,
+        columns.findIndex((bug) => bug.title === firstShown),
+      )}
+    />
   );
+};
 
 /** Every serious bug as a column, with what each way of reviewing did. */
 export const SeriousBugGrid = (): ReactNode => (
-  <SeriousBugExplorer
-    bugs={seriousBugs}
-    ways={ways.map((way) => way.name)}
-    startAt={Math.max(
-      0,
-      seriousBugs.findIndex((bug) => bug.title === firstShown),
-    )}
+  <Grid
+    rows={waysThatFixed}
+    done="Fixed"
+    firstShown="The unwrapped cookie holds only the year, not the person"
+  />
+);
+
+/** The same bugs, with the reviews by GPT and Claude that found them. */
+export const ReviewersBugGrid = (): ReactNode => (
+  <Grid
+    rows={reviewersThatFound}
+    done="Found"
+    firstShown="Pressing the shutter before the camera is ready crashes the app"
   />
 );

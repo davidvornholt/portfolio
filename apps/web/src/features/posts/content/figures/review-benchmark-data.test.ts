@@ -65,4 +65,25 @@ describe('the review benchmark', () => {
       );
     }
   });
+
+  it('is right about how many serious bugs GPT and Claude found', () => {
+    const found = (
+      isFound: (by: (typeof bugs)[number]['foundBy']) => boolean,
+    ): number => serious.filter((bug) => isFound(bug.foundBy)).length;
+    expect({
+      gpt: found((by) => by.gptFirst),
+      claude: found((by) => by.claudeFirst),
+      onlyGpt: found((by) => by.gptFirst && !by.claudeFirst),
+      onlyClaude: found((by) => by.claudeFirst && !by.gptFirst),
+      gptTwice: found((by) => by.gptFirst || by.gptSecond),
+      gptThenClaude: found((by) => by.gptFirst || by.claudeSecond),
+    }).toEqual({
+      gpt: 23,
+      claude: 23,
+      onlyGpt: 3,
+      onlyClaude: 3,
+      gptTwice: 24,
+      gptThenClaude: 27,
+    });
+  });
 });

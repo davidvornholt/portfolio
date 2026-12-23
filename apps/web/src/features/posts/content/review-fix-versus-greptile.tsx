@@ -16,7 +16,7 @@ import { InstructionWordsFigure } from './figures/instruction-words-figure';
 import { PostFigure } from './figures/post-figure';
 import { ReviewComparisonChart } from './figures/review-comparison-chart';
 import { ReviewRoundsChart } from './figures/review-rounds-chart';
-import { SeriousBugGrid } from './figures/serious-bug-grid';
+import { ReviewersBugGrid, SeriousBugGrid } from './figures/serious-bug-grid';
 import pencilPicture from './images/review-fix-versus-greptile-object.jpg';
 import type { Post } from './post-meta';
 
@@ -232,8 +232,19 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
       </MDXParagraph>
       <MDXParagraph>
         But they didn’t find the same 23. Each found three serious bugs that the
-        other had missed. One review by each found 26 together, as many as three
-        reviews by GPT.
+        other had missed. So I also gave Claude the second review, which
+        followed GPT’s first one and its fixes. When GPT did that second review
+        itself, it found one more serious bug. Claude found four.
+      </MDXParagraph>
+      <PostFigure
+        title="Every serious bug, and which reviews found it"
+        caption="Each column is a bug. Point at one to read about it. Black is found, and grey is missed. The last two rows count two reviews, the second one after the first fixes."
+      >
+        <ReviewersBugGrid />
+      </PostFigure>
+      <MDXParagraph>
+        GPT and then Claude found 27 of the 31 serious bugs in two reviews. GPT
+        alone found 26 in three.
       </MDXParagraph>
     </MDXSection>
 

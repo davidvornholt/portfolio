@@ -1435,6 +1435,7 @@
       "greptile-plus": "fixed"
     },
     "reportedInReview": {
+      "review-fix": 1,
       "medium": 1,
       "medium-fixes-only": 1,
       "high": 2,
@@ -1483,6 +1484,7 @@
       "greptile-plus": "fixed"
     },
     "reportedInReview": {
+      "review-fix": 1,
       "medium": 3,
       "xhigh": 3,
       "greptile-base": 1,
@@ -1660,7 +1662,9 @@
       "greptile-base": "open",
       "greptile-plus": "open"
     },
-    "reportedInReview": {}
+    "reportedInReview": {
+      "review-fix": 1
+    }
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/2",
@@ -1678,7 +1682,9 @@
       "greptile-base": "open",
       "greptile-plus": "open"
     },
-    "reportedInReview": {}
+    "reportedInReview": {
+      "review-fix": 1
+    }
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/2",
@@ -1696,7 +1702,9 @@
       "greptile-base": "open",
       "greptile-plus": "open"
     },
-    "reportedInReview": {}
+    "reportedInReview": {
+      "review-fix": 1
+    }
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/2",
@@ -2086,7 +2094,9 @@
       "greptile-base": "open",
       "greptile-plus": "open"
     },
-    "reportedInReview": {}
+    "reportedInReview": {
+      "review-fix": 1
+    }
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/2",
@@ -2104,7 +2114,9 @@
       "greptile-base": "open",
       "greptile-plus": "open"
     },
-    "reportedInReview": {}
+    "reportedInReview": {
+      "review-fix": 1
+    }
   },
   {
     "pullRequest": "https://github.com/davidvornholt/keepsake/pull/120",
@@ -5346,6 +5358,7 @@
       "greptile-base": "open"
     },
     "reportedInReview": {
+      "review-fix": 1,
       "medium": 3,
       "xhigh": 2
     }

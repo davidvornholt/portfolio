@@ -77,7 +77,7 @@ export const seriousBugs = 31;
 
 /** The serious and small bugs that the first, second and third review found. */
 export const foundByReview = [
-  { key: 'review-fix', name: 'review-fix', first: 118, second: 5, third: 0 },
+  { key: 'review-fix', name: 'review-fix', first: 126, second: 5, third: 0 },
   { key: 'medium', name: 'Short prompt', first: 106, second: 40, third: 22 },
   {
     key: 'medium-fixes-only',

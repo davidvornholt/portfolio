@@ -98,7 +98,7 @@ Serious + minor bugs that a review reported and no earlier review of the same ru
 
 | Approach | First review | Second | Third | Never reported |
 | --- | ---: | ---: | ---: | ---: |
-| review-fix | 19 + 99 | 1 + 4 | 0 + 0 | 11 + 158 |
+| review-fix | 22 + 104 | 1 + 4 | 0 + 0 | 8 + 153 |
 | medium | 23 + 83 | 1 + 39 | 2 + 20 | 5 + 119 |
 | medium-fixes-only | 23 + 83 | 0 + 3 | 0 + 1 | 8 + 174 |
 | high | 23 + 116 | 2 + 45 | 0 + 25 | 6 + 75 |

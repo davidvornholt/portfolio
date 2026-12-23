@@ -113,16 +113,15 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
       <MDXHeadingOne>Where my workflow lost</MDXHeadingOne>
       <MDXUnorderedList>
         <MDXListItem>
-          <MDXStrong>It saw less.</MDXStrong> Its reviewers reported 20 of the
-          31 serious bugs. The single reviewer of the short prompt reported 26.
-          Small bugs weren’t the problem: in the first review, mine found more
-          of those. I give each of my reviewers one kind of failure to look for
-          and tell it to report nothing else. I can’t prove that this is the
-          reason, but it is my first suspect.
+          <MDXStrong>Its specialists were no better.</MDXStrong> It starts about
+          three reviewers, and each looks for one kind of failure. In the first
+          review, they found 22 serious bugs together. The single reviewer of
+          the short prompt found 23. The specialists did find more small bugs,
+          104 against 83.
         </MDXListItem>
         <MDXListItem>
           <MDXStrong>It put real bugs aside.</MDXStrong> My workflow sorts each
-          finding: fix it now, or open an issue for later. It reported five
+          finding: fix it now, or open an issue for later. It reported six
           serious bugs that it then didn’t fix, or fixed only in part.
         </MDXListItem>
         <MDXListItem>

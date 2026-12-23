@@ -14,6 +14,15 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -31,6 +40,15 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -48,6 +66,12 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -65,6 +89,14 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -82,6 +114,12 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -99,6 +137,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 1
     }
   },
   {
@@ -116,6 +158,14 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -133,6 +183,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 2,
+      "xhigh": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -150,6 +207,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -167,6 +229,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -184,6 +253,15 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -201,7 +279,8 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/1",
@@ -218,6 +297,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -235,6 +319,9 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "xhigh": 1
     }
   },
   {
@@ -252,6 +339,10 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "xhigh": 1
     }
   },
   {
@@ -269,6 +360,14 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 3
     }
   },
   {
@@ -286,6 +385,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -303,6 +409,15 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -320,6 +435,10 @@
       "xhigh": "fixed",
       "greptile-base": "partly",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -337,6 +456,11 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 2,
+      "greptile-base": 3
     }
   },
   {
@@ -354,6 +478,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -371,6 +500,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 3,
+      "xhigh": 2
     }
   },
   {
@@ -388,6 +522,12 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "xhigh": 1,
+      "greptile-base": 2
     }
   },
   {
@@ -405,6 +545,11 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "high": 3,
+      "xhigh": 1
     }
   },
   {
@@ -422,6 +567,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 3
     }
   },
   {
@@ -439,6 +587,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -456,6 +611,12 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 3,
+      "high": 2,
+      "xhigh": 1
     }
   },
   {
@@ -473,7 +634,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/1",
@@ -490,6 +652,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 2
     }
   },
   {
@@ -507,7 +672,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/1",
@@ -524,7 +690,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/1",
@@ -541,7 +708,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/1",
@@ -558,7 +726,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/1",
@@ -575,6 +744,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -592,6 +766,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "xhigh": 1
     }
   },
   {
@@ -609,6 +787,14 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -626,6 +812,14 @@
       "xhigh": "fixed",
       "greptile-base": "partly",
       "greptile-plus": "partly"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -643,6 +837,12 @@
       "xhigh": "partly",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "xhigh": 1
     }
   },
   {
@@ -660,6 +860,13 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 2,
+      "xhigh": 1,
+      "greptile-base": 3,
+      "greptile-plus": 1
     }
   },
   {
@@ -677,6 +884,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1
     }
   },
   {
@@ -694,6 +904,14 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "medium-fixes-only": 2,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 2,
+      "greptile-plus": 1
     }
   },
   {
@@ -711,6 +929,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -728,6 +951,13 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -745,6 +975,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -762,7 +999,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/1",
@@ -779,6 +1017,12 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -796,6 +1040,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 1
     }
   },
   {
@@ -813,6 +1060,10 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 1,
+      "greptile-base": 3
     }
   },
   {
@@ -830,6 +1081,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 2,
+      "xhigh": 2
     }
   },
   {
@@ -847,6 +1102,13 @@
       "xhigh": "open",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 3,
+      "xhigh": 1,
+      "greptile-base": 3,
+      "greptile-plus": 1
     }
   },
   {
@@ -864,6 +1126,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "medium-fixes-only": 2
     }
   },
   {
@@ -881,6 +1147,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 1
     }
   },
   {
@@ -898,6 +1168,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 3,
+      "xhigh": 1
     }
   },
   {
@@ -915,6 +1190,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 1
     }
   },
   {
@@ -932,6 +1211,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "xhigh": 3
     }
   },
   {
@@ -949,6 +1232,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 1
     }
   },
   {
@@ -966,6 +1252,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 3,
+      "xhigh": 2
     }
   },
   {
@@ -983,6 +1273,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 1
     }
   },
   {
@@ -1000,6 +1293,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -1017,6 +1315,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 1
     }
   },
   {
@@ -1034,6 +1335,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 2
     }
   },
   {
@@ -1051,6 +1355,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 3
     }
   },
   {
@@ -1068,6 +1375,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 2
     }
   },
   {
@@ -1085,7 +1395,8 @@
       "xhigh": "partly",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/1",
@@ -1102,6 +1413,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 3
     }
   },
   {
@@ -1119,6 +1433,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 2,
+      "xhigh": 3,
+      "greptile-plus": 1
     }
   },
   {
@@ -1136,6 +1457,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1153,6 +1481,12 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "xhigh": 3,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -1170,6 +1504,12 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1187,6 +1527,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 1
     }
   },
   {
@@ -1204,6 +1547,15 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -1221,6 +1573,12 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "xhigh": 3,
+      "greptile-plus": 1
     }
   },
   {
@@ -1238,6 +1596,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "high": 3,
+      "xhigh": 1
     }
   },
   {
@@ -1255,6 +1618,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 3
     }
   },
   {
@@ -1272,6 +1638,10 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2
     }
   },
   {
@@ -1289,7 +1659,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/2",
@@ -1306,7 +1677,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/2",
@@ -1323,7 +1695,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/2",
@@ -1340,6 +1713,15 @@
       "xhigh": "open",
       "greptile-base": "fixed",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 2,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -1357,6 +1739,12 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 3,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1374,6 +1762,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 3,
+      "high": 2
     }
   },
   {
@@ -1391,6 +1784,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1408,6 +1805,11 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 2,
+      "greptile-base": 3
     }
   },
   {
@@ -1425,6 +1827,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1442,6 +1851,10 @@
       "xhigh": "fixed",
       "greptile-base": "partly",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "xhigh": 2
     }
   },
   {
@@ -1459,6 +1872,15 @@
       "xhigh": "open",
       "greptile-base": "fixed",
       "greptile-plus": "partly"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 2,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -1476,6 +1898,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 3,
+      "xhigh": 3
     }
   },
   {
@@ -1493,6 +1919,11 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "high": 2,
+      "xhigh": 1
     }
   },
   {
@@ -1510,6 +1941,10 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 2
     }
   },
   {
@@ -1527,6 +1962,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 2
     }
   },
   {
@@ -1544,6 +1982,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1561,6 +2003,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 1
     }
   },
   {
@@ -1578,6 +2023,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 2
     }
   },
   {
@@ -1595,6 +2044,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1612,6 +2065,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 2
     }
   },
   {
@@ -1629,7 +2085,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/glimpse/pull/2",
@@ -1646,7 +2103,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/keepsake/pull/120",
@@ -1662,6 +2120,9 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 1
     }
   },
   {
@@ -1678,6 +2139,10 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1694,6 +2159,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -1710,6 +2181,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1726,6 +2203,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 2,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -1742,6 +2227,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 3,
+      "high": 3,
+      "xhigh": 2
     }
   },
   {
@@ -1758,6 +2249,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1774,6 +2271,10 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "xhigh": 1
     }
   },
   {
@@ -1790,6 +2291,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1806,6 +2313,12 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1822,6 +2335,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1838,6 +2358,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1854,6 +2381,12 @@
       "high": "fixed",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1870,6 +2403,10 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1886,6 +2423,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -1902,6 +2447,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1918,6 +2470,12 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1934,6 +2492,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -1950,6 +2514,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 3
     }
   },
   {
@@ -1966,6 +2534,9 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 2
     }
   },
   {
@@ -1982,6 +2553,10 @@
       "high": "fixed",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 3
     }
   },
   {
@@ -1998,6 +2573,10 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2014,6 +2593,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -2030,6 +2617,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -2046,6 +2641,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "partly"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 3
     }
   },
   {
@@ -2062,6 +2661,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2078,6 +2684,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 3
     }
   },
   {
@@ -2094,6 +2704,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -2110,6 +2728,10 @@
       "high": "partly",
       "xhigh": "partly",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2126,6 +2748,13 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2142,6 +2771,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2158,6 +2793,13 @@
       "high": "fixed",
       "xhigh": "partly",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2174,6 +2816,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 3,
+      "xhigh": 2
     }
   },
   {
@@ -2190,6 +2836,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "greptile-base": 2
     }
   },
   {
@@ -2206,6 +2856,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -2222,6 +2877,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2238,6 +2898,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 3
     }
   },
   {
@@ -2254,6 +2918,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 3
     }
   },
   {
@@ -2270,6 +2942,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2286,6 +2965,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2302,6 +2986,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 3
     }
   },
   {
@@ -2318,6 +3010,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2334,6 +3031,9 @@
       "high": "open",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 3
     }
   },
   {
@@ -2350,6 +3050,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 2,
+      "xhigh": 1
     }
   },
   {
@@ -2366,7 +3071,8 @@
       "high": "open",
       "xhigh": "open",
       "greptile-base": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/keepsake/pull/61",
@@ -2382,6 +3088,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 3
     }
   },
   {
@@ -2398,6 +3108,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 1,
+      "xhigh": 2
     }
   },
   {
@@ -2414,7 +3129,8 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/keepsake/pull/61",
@@ -2430,6 +3146,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -2446,6 +3166,10 @@
       "high": "fixed",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "high": 3
     }
   },
   {
@@ -2462,6 +3186,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 1,
+      "xhigh": 2
     }
   },
   {
@@ -2478,6 +3208,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 3,
+      "xhigh": 2
     }
   },
   {
@@ -2494,6 +3228,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 3,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2510,6 +3250,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2526,6 +3270,9 @@
       "high": "fixed",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 1
     }
   },
   {
@@ -2542,6 +3289,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 3
     }
   },
   {
@@ -2558,6 +3309,10 @@
       "high": "open",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2574,6 +3329,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2590,6 +3352,12 @@
       "high": "fixed",
       "xhigh": "partly",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -2606,6 +3374,13 @@
       "high": "partly",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 2,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2622,6 +3397,10 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -2638,6 +3417,9 @@
       "high": "partly",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 2
     }
   },
   {
@@ -2654,6 +3436,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -2670,6 +3460,12 @@
       "high": "fixed",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2686,6 +3482,11 @@
       "high": "fixed",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 3,
+      "xhigh": 2
     }
   },
   {
@@ -2702,6 +3503,11 @@
       "high": "fixed",
       "xhigh": "partly",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 2,
+      "xhigh": 3
     }
   },
   {
@@ -2718,6 +3524,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 2,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2734,6 +3547,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -2750,6 +3571,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2766,6 +3593,9 @@
       "high": "partly",
       "xhigh": "partly",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2
     }
   },
   {
@@ -2782,6 +3612,14 @@
       "high": "fixed",
       "xhigh": "partly",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -2798,6 +3636,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -2814,6 +3660,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2830,6 +3682,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 1
     }
   },
   {
@@ -2846,6 +3702,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2862,6 +3725,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2878,6 +3745,9 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 2
     }
   },
   {
@@ -2894,6 +3764,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "medium-fixes-only": 3,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2910,6 +3786,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2926,7 +3809,8 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/rota/pull/217",
@@ -2942,6 +3826,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -2958,6 +3850,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -2974,6 +3872,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -2990,6 +3894,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -3006,6 +3914,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -3022,6 +3934,9 @@
       "high": "fixed",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 3
     }
   },
   {
@@ -3038,6 +3953,9 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 3
     }
   },
   {
@@ -3054,7 +3972,8 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/rota/pull/217",
@@ -3070,6 +3989,9 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 2
     }
   },
   {
@@ -3086,7 +4008,8 @@
       "high": "open",
       "xhigh": "open",
       "greptile-base": "fixed"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/rota/pull/217",
@@ -3102,6 +4025,9 @@
       "high": "fixed",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 2
     }
   },
   {
@@ -3118,6 +4044,9 @@
       "high": "fixed",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 2
     }
   },
   {
@@ -3134,6 +4063,10 @@
       "high": "fixed",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 1
     }
   },
   {
@@ -3150,6 +4083,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 3
     }
   },
   {
@@ -3166,6 +4105,13 @@
       "high": "partly",
       "xhigh": "partly",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3182,6 +4128,13 @@
       "high": "partly",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3198,6 +4151,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3214,6 +4174,10 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "xhigh": 2
     }
   },
   {
@@ -3230,6 +4194,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3246,6 +4216,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 2
     }
   },
   {
@@ -3262,6 +4236,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 2,
+      "xhigh": 3
     }
   },
   {
@@ -3278,6 +4257,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3294,6 +4280,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3310,6 +4301,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "high": 2,
+      "xhigh": 1
     }
   },
   {
@@ -3326,6 +4322,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 1,
+      "xhigh": 2
     }
   },
   {
@@ -3342,6 +4344,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3358,6 +4366,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3374,6 +4387,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3390,6 +4408,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3407,6 +4429,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3424,6 +4453,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 3
     }
   },
   {
@@ -3441,6 +4473,10 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 3
     }
   },
   {
@@ -3458,6 +4494,9 @@
       "xhigh": "partly",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 3
     }
   },
   {
@@ -3475,6 +4514,12 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3492,6 +4537,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 1
     }
   },
   {
@@ -3509,6 +4557,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 2
     }
   },
   {
@@ -3526,6 +4577,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -3543,7 +4599,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/standards/pull/508",
@@ -3560,7 +4617,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/standards/pull/508",
@@ -3577,6 +4635,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1
     }
   },
   {
@@ -3594,6 +4655,15 @@
       "xhigh": "partly",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -3611,6 +4681,9 @@
       "xhigh": "partly",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1
     }
   },
   {
@@ -3628,6 +4701,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 1
     }
   },
   {
@@ -3645,6 +4722,14 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 2,
+      "greptile-base": 1
     }
   },
   {
@@ -3662,6 +4747,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 3
     }
   },
   {
@@ -3679,6 +4767,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3696,6 +4791,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "high": 2,
+      "xhigh": 1
     }
   },
   {
@@ -3713,6 +4813,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 3,
+      "xhigh": 3
     }
   },
   {
@@ -3730,6 +4834,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3747,6 +4855,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 2
     }
   },
   {
@@ -3764,6 +4875,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 3
     }
   },
   {
@@ -3781,6 +4895,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "greptile-plus": 1
     }
   },
   {
@@ -3798,6 +4915,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 2
     }
   },
   {
@@ -3815,6 +4939,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 3,
+      "xhigh": 2
     }
   },
   {
@@ -3831,6 +4960,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3847,6 +4983,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3863,6 +5006,13 @@
       "high": "partly",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3879,6 +5029,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -3895,7 +5053,8 @@
       "high": "open",
       "xhigh": "open",
       "greptile-base": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/standards/pull/613",
@@ -3911,6 +5070,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3927,6 +5090,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 1,
+      "xhigh": 2
     }
   },
   {
@@ -3943,6 +5111,11 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3959,7 +5132,8 @@
       "high": "open",
       "xhigh": "open",
       "greptile-base": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/standards/pull/628",
@@ -3975,6 +5149,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -3991,6 +5172,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4007,6 +5195,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4023,6 +5218,11 @@
       "high": "partly",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 3,
+      "xhigh": 1
     }
   },
   {
@@ -4039,6 +5239,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4055,6 +5260,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "high": 2,
+      "xhigh": 3
     }
   },
   {
@@ -4071,6 +5281,12 @@
       "high": "open",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 3,
+      "xhigh": 1
     }
   },
   {
@@ -4087,6 +5303,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 3,
+      "xhigh": 2
     }
   },
   {
@@ -4103,6 +5323,11 @@
       "high": "fixed",
       "xhigh": "partly",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "xhigh": 3
     }
   },
   {
@@ -4119,6 +5344,10 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "xhigh": 2
     }
   },
   {
@@ -4135,6 +5364,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4151,6 +5386,13 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -4167,6 +5409,13 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4183,6 +5432,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4199,6 +5454,9 @@
       "high": "partly",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 2
     }
   },
   {
@@ -4215,6 +5473,9 @@
       "high": "open",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 1
     }
   },
   {
@@ -4231,7 +5492,8 @@
       "high": "open",
       "xhigh": "open",
       "greptile-base": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/standards/pull/628",
@@ -4247,6 +5509,11 @@
       "high": "fixed",
       "xhigh": "partly",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4263,7 +5530,8 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/standards/pull/673",
@@ -4279,6 +5547,12 @@
       "high": "open",
       "xhigh": "open",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4295,6 +5569,13 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4311,6 +5592,10 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4327,6 +5612,9 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 2
     }
   },
   {
@@ -4343,6 +5631,14 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -4359,6 +5655,13 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4375,6 +5678,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "xhigh": 1,
+      "greptile-base": 1
     }
   },
   {
@@ -4391,6 +5700,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4407,6 +5722,12 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 2
     }
   },
   {
@@ -4423,6 +5744,10 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "xhigh": 1
     }
   },
   {
@@ -4439,6 +5764,13 @@
       "high": "open",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 2,
+      "xhigh": 1
     }
   },
   {
@@ -4455,6 +5787,11 @@
       "high": "fixed",
       "xhigh": "fixed",
       "greptile-base": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4472,6 +5809,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4489,6 +5833,12 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "xhigh": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -4506,6 +5856,15 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -4523,7 +5882,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/wichteln/pull/2",
@@ -4540,6 +5900,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 3
     }
   },
   {
@@ -4557,6 +5920,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4574,6 +5944,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 3,
+      "xhigh": 2
     }
   },
   {
@@ -4591,6 +5965,13 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4608,6 +5989,15 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -4625,6 +6015,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4642,6 +6037,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 1
     }
   },
   {
@@ -4659,7 +6057,8 @@
       "xhigh": "partly",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/wichteln/pull/2",
@@ -4676,6 +6075,13 @@
       "xhigh": "fixed",
       "greptile-base": "partly",
       "greptile-plus": "partly"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4693,6 +6099,10 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -4710,6 +6120,11 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 3,
+      "greptile-plus": 1
     }
   },
   {
@@ -4727,6 +6142,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -4744,6 +6163,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium-fixes-only": 3
     }
   },
   {
@@ -4761,6 +6183,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4778,6 +6207,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4795,6 +6231,11 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 2
     }
   },
   {
@@ -4812,6 +6253,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1
     }
   },
   {
@@ -4829,6 +6273,11 @@
       "xhigh": "partly",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 2,
+      "high": 3,
+      "xhigh": 3
     }
   },
   {
@@ -4846,6 +6295,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4863,6 +6317,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 2,
+      "xhigh": 1
     }
   },
   {
@@ -4880,6 +6339,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 2
     }
   },
   {
@@ -4897,6 +6359,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 3
     }
   },
   {
@@ -4914,6 +6379,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -4931,6 +6400,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "high": 1,
+      "xhigh": 2
     }
   },
   {
@@ -4948,6 +6422,12 @@
       "xhigh": "partly",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 1,
+      "xhigh": 3
     }
   },
   {
@@ -4965,6 +6445,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "xhigh": 2
     }
   },
   {
@@ -4982,6 +6466,12 @@
       "xhigh": "partly",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 2,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -4999,6 +6489,10 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 2
     }
   },
   {
@@ -5016,6 +6510,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 3
     }
   },
   {
@@ -5033,6 +6530,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 2
     }
   },
   {
@@ -5050,6 +6550,9 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "greptile-plus": 1
     }
   },
   {
@@ -5067,6 +6570,12 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -5084,6 +6593,12 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -5101,6 +6616,15 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -5118,6 +6642,15 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -5135,6 +6668,15 @@
       "xhigh": "open",
       "greptile-base": "fixed",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -5152,6 +6694,14 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -5169,6 +6719,13 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1
     }
   },
   {
@@ -5186,6 +6743,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -5203,6 +6765,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "xhigh": 2
     }
   },
   {
@@ -5220,6 +6787,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 2,
+      "xhigh": 1
     }
   },
   {
@@ -5237,6 +6809,15 @@
       "xhigh": "fixed",
       "greptile-base": "fixed",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-base": 1,
+      "greptile-plus": 2
     }
   },
   {
@@ -5254,6 +6835,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 3,
+      "high": 2
     }
   },
   {
@@ -5271,6 +6856,12 @@
       "xhigh": "partly",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "medium-fixes-only": 2,
+      "high": 2,
+      "xhigh": 2
     }
   },
   {
@@ -5288,6 +6879,14 @@
       "xhigh": "fixed",
       "greptile-base": "partly",
       "greptile-plus": "fixed"
+    },
+    "reportedInReview": {
+      "review-fix": 1,
+      "medium": 1,
+      "medium-fixes-only": 1,
+      "high": 1,
+      "xhigh": 1,
+      "greptile-plus": 1
     }
   },
   {
@@ -5305,6 +6904,11 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "high": 3,
+      "xhigh": 1
     }
   },
   {
@@ -5322,6 +6926,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "xhigh": 2
     }
   },
   {
@@ -5339,7 +6947,8 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   },
   {
     "pullRequest": "https://github.com/davidvornholt/wordhold/pull/266",
@@ -5356,6 +6965,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 3
     }
   },
   {
@@ -5373,6 +6985,9 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "xhigh": 3
     }
   },
   {
@@ -5390,6 +7005,10 @@
       "xhigh": "fixed",
       "greptile-base": "open",
       "greptile-plus": "open"
+    },
+    "reportedInReview": {
+      "medium": 2,
+      "xhigh": 1
     }
   },
   {
@@ -5407,6 +7026,7 @@
       "xhigh": "open",
       "greptile-base": "open",
       "greptile-plus": "open"
-    }
+    },
+    "reportedInReview": {}
   }
 ]

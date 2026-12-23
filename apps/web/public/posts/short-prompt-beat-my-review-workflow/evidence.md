@@ -92,6 +92,19 @@ Nine of the 31 had reached the main branch and were fixed later. Of those, revie
 
 review-fix opens issues for smaller findings instead of fixing them. It opened 32 in the 18 runs. The table counts only what was fixed.
 
+## In which review the bugs were found
+
+Serious + minor bugs that a review reported and no earlier review of the same run had. Bugs caused by a fix are not counted. A run can also fix a bug that no review reported, so more can be fixed than was found.
+
+| Approach | First review | Second | Third | Never reported |
+| --- | ---: | ---: | ---: | ---: |
+| review-fix | 19 + 99 | 1 + 4 | 0 + 0 | 11 + 158 |
+| medium | 23 + 83 | 1 + 39 | 2 + 20 | 5 + 119 |
+| medium-fixes-only | 23 + 83 | 0 + 3 | 0 + 1 | 8 + 174 |
+| high | 23 + 116 | 2 + 45 | 0 + 25 | 6 + 75 |
+| xhigh | 25 + 140 | 1 + 51 | 3 + 18 | 2 + 52 |
+| greptile-base | 9 + 27 | 0 + 3 | 0 + 8 | 22 + 223 |
+
 ## What the runs broke
 
 | Approach | New minor bugs | Changes not worth making | Claimed problems that weren't real |

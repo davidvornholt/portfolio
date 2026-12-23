@@ -111,6 +111,26 @@ test.describe('without JavaScript', () => {
   });
 });
 
+test('the review benchmark shows each serious bug by pointer, keyboard and button', async ({
+  page,
+}) => {
+  await page.goto('/posts/short-prompt-beat-my-review-workflow');
+  const slider = page.getByRole('slider', { name: 'Serious bug' });
+  const next = page.getByRole('button', { name: 'Next' });
+
+  await slider.focus();
+  await page.keyboard.press('End');
+  await expect(page.getByText('Bug 31 of 31')).toBeVisible();
+  await expect(page.getByText('Fixed by: none.')).toBeVisible();
+  await expect(next).toBeDisabled();
+
+  await slider.click({ position: { x: 2, y: 20 } });
+  await expect(page.getByText('Bug 1 of 31')).toBeVisible();
+  await next.click();
+  await expect(page.getByText('Bug 2 of 31')).toBeVisible();
+  expect(await scanWcag22AaViolations(page)).toEqual([]);
+});
+
 const scrollTop = (): number => Math.round(globalThis.scrollY);
 const articleAddress = /\/posts\/[\w-]+$/u;
 

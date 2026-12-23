@@ -12,8 +12,13 @@ import {
   MDXStrong,
   MDXUnorderedList,
 } from '@/shared/content/presentation/components/mdx-markdown-elements';
+import { InstructionWordsFigure } from './figures/instruction-words-figure';
 import { PostFigure } from './figures/post-figure';
 import { ReviewBenchmarkChart } from './figures/review-benchmark-chart';
+import { ReviewNoiseChart } from './figures/review-noise-chart';
+import { ReviewPriceChart } from './figures/review-price-chart';
+import { ReviewRoundsChart } from './figures/review-rounds-chart';
+import { SeriousBugGrid } from './figures/serious-bug-grid';
 import pencilPicture from './images/short-prompt-beat-my-review-workflow-object.jpg';
 import type { Post } from './post-meta';
 
@@ -36,7 +41,7 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         .
       </MDXParagraph>
       <MDXParagraph>
-        This week I compared it with something I should have tried first: just
+        In December I compared it with something I should have tried first: just
         asking.
       </MDXParagraph>
       <MDXCallout>
@@ -45,6 +50,12 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         pull request again, not just the fixes. Stop once a review finds nothing
         worth fixing, or after three reviews. Don’t land it.
       </MDXCallout>
+      <PostFigure
+        title="What the AI has to read, one square per word"
+        caption="My workflow includes the instructions that each reviewer gets."
+      >
+        <InstructionWordsFigure />
+      </PostFigure>
       <MDXParagraph>
         Those 46 words fixed 26 of 31 serious bugs. My workflow fixed 17, in
         about the same time and for about the same money. On no change did it
@@ -86,6 +97,16 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
       >
         <ReviewBenchmarkChart />
       </PostFigure>
+      <MDXParagraph>
+        Here is every one of those bugs. Seven were fixed by all six. One was
+        fixed by none.
+      </MDXParagraph>
+      <PostFigure
+        title="Every serious bug, and who fixed it"
+        caption="Each column is a bug. Point at one to read about it. Black is fixed, half black is partly fixed, and grey is not fixed. Medium, High and Extra-high are the short prompt at that effort. Fixes only is medium effort, but later reviews read only the fixes."
+      >
+        <SeriousBugGrid />
+      </PostFigure>
     </MDXSection>
 
     <MDXSection>
@@ -94,9 +115,10 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         <MDXListItem>
           <MDXStrong>It saw less.</MDXStrong> Its reviewers reported 20 of the
           31 serious bugs. The single reviewer of the short prompt reported 26.
-          I give each of my reviewers one kind of failure to look for and tell
-          it to report nothing else. I can’t prove that this is the reason, but
-          it is my first suspect.
+          Small bugs weren’t the problem: in the first review, mine found more
+          of those. I give each of my reviewers one kind of failure to look for
+          and tell it to report nothing else. I can’t prove that this is the
+          reason, but it is my first suspect.
         </MDXListItem>
         <MDXListItem>
           <MDXStrong>It put real bugs aside.</MDXStrong> My workflow sorts each
@@ -107,7 +129,8 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
           <MDXStrong>It never looked twice.</MDXStrong> After the first review
           it reads only its own fixes. I tested that rule by itself: the short
           prompt with this one change dropped from 26 bugs to 22. A second look
-          at the whole change finds things the first one missed.
+          at the whole change finds things the first one missed. The chart below
+          shows how many.
         </MDXListItem>
         <MDXListItem>
           <MDXStrong>It stopped to ask.</MDXStrong> It starts a separate
@@ -116,6 +139,12 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
           prompt never says “security”, and it was never refused.
         </MDXListItem>
       </MDXUnorderedList>
+      <PostFigure
+        title="New bugs found in the first, second and third review"
+        caption="Serious and small bugs in all 18 changes. Problems that a fix had caused are not counted. The two short prompts share their first review. Only one run of review-fix got to a third."
+      >
+        <ReviewRoundsChart />
+      </PostFigure>
       <MDXParagraph>
         That security reviewer also earned the workflow its one clear win. Run
         by Claude instead, it found a serious bug that every other run had
@@ -132,6 +161,12 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         medium. It took 40 minutes instead of 15 and cost more than three times
         as much. Three bugs in single runs can also be luck.
       </MDXParagraph>
+      <PostFigure
+        title="Serious bugs fixed, by price"
+        caption="Higher is better, and further left is cheaper. The line joins the short prompt at its three efforts."
+      >
+        <ReviewPriceChart />
+      </PostFigure>
       <MDXParagraph>
         When I{' '}
         <MDXAnchor href="/posts/cheap-ai-code-reviews">
@@ -156,6 +191,12 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         Greptile raised few false alarms and rarely led to a needless change. If
         you want a quiet reviewer, that counts for something.
       </MDXParagraph>
+      <PostFigure
+        title="Bugs fixed, and the noise that came with them"
+        caption="Serious and small bugs in all 18 changes. Noise is the claimed problems that weren’t real, the changes that weren’t worth making, and the new bugs that a fix caused. The judge decided what counts."
+      >
+        <ReviewNoiseChart />
+      </PostFigure>
     </MDXSection>
 
     <MDXSection>
@@ -187,10 +228,11 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
     <MDXSection>
       <MDXHeadingOne>What I’m changing</MDXHeadingOne>
       <MDXParagraph>
-        The short prompt becomes my review. From the old workflow I keep two
-        things it did well: it cuts comments and documentation that nobody
-        needs, and it leaves a table of what was found, how serious it was, and
-        what became of it.
+        I’m rewriting review-fix around the short prompt. Two things it did well
+        stay: it cuts comments and documentation that nobody needs, and it
+        leaves a table of what was found, how serious it was, and what became of
+        it. Before the new version replaces the old one, it has to do these 18
+        changes too.
       </MDXParagraph>
       <MDXParagraph>
         The 15 to 0 against CodeRabbit made me trust those 900 words. But it
@@ -214,7 +256,7 @@ export const shortPromptBeatMyReviewWorkflowPost: Post = {
     subtitle:
       'I spent months on 900 words of instructions for AI reviewers. Just asking fixed 26 of 31 serious bugs. My workflow fixed 17.',
     slug: 'short-prompt-beat-my-review-workflow',
-    date: '2026-12-23',
+    date: '2027-01-05',
     category: 'Engineering',
     readTime: '5 min read',
     excerpt:

@@ -2,26 +2,34 @@ import { describe, expect, it } from 'bun:test';
 import bugs from '../../../../../public/posts/short-prompt-beat-my-review-workflow/bugs.json' with {
   type: 'json',
 };
-import { reviewBenchmark, seriousBugs } from './review-benchmark-data';
+import {
+  foundByReview,
+  reviewBenchmark,
+  seriousBugs,
+} from './review-benchmark-data';
 
-// The order of the approaches in the chart, by their names in bugs.json.
-const approaches = [
-  'review-fix',
-  'medium',
-  'medium-fixes-only',
-  'high',
-  'xhigh',
-  'greptile-base',
-] as const;
+const serious = bugs.filter((bug) => bug.severity === 'serious');
+const counted = bugs.filter((bug) => bug.severity !== 'cosmetic');
 
 describe('the review benchmark', () => {
   it('draws the counts that the published list of bugs gives', () => {
-    const serious = bugs.filter((bug) => bug.severity === 'serious');
     expect(serious).toHaveLength(seriousBugs);
-    expect(reviewBenchmark.map((way): number => way.fixed)).toEqual(
-      approaches.map(
-        (name) => serious.filter((bug) => bug.result[name] === 'fixed').length,
-      ),
-    );
+    for (const way of reviewBenchmark) {
+      const fixedBy = (list: typeof bugs): number =>
+        list.filter((bug) => bug.result[way.key] === 'fixed').length;
+      expect<number>(way.fixed).toBe(fixedBy(serious));
+      expect<number>(way.useful).toBe(fixedBy(counted));
+    }
+  });
+
+  it('draws in which review the published list says a bug was found', () => {
+    for (const way of foundByReview) {
+      const foundIn = (review: number): number =>
+        counted.filter((bug) => bug.reportedInReview[way.key] === review)
+          .length;
+      expect<ReadonlyArray<number>>([way.first, way.second, way.third]).toEqual(
+        [1, 2, 3].map(foundIn),
+      );
+    }
   });
 });

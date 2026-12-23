@@ -221,7 +221,7 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
     </MDXSection>
 
     <MDXSection>
-      <MDXHeadingOne>What I’m changing</MDXHeadingOne>
+      <MDXHeadingOne>What I changed</MDXHeadingOne>
       <MDXParagraph>
         On December 23, I replaced review-fix with{' '}
         <MDXAnchor href={newSkill}>a version of about 250 words</MDXAnchor>.
@@ -235,8 +235,8 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         On the same 18 changes, the new version fixed 28 of the 31 serious bugs,
         one more than the short prompt got from the same judge. For $7.65 per
         change instead of $5.50, I also get the security review, the cleanup and
-        the table. I wrote it after I had seen these bugs, so its real test is
-        the next 18 changes.
+        the table. I wrote it after I had seen these bugs, which gave it an
+        advantage.
       </MDXParagraph>
       <MDXParagraph>
         In my experience, those 900 words helped older models, which reviewed

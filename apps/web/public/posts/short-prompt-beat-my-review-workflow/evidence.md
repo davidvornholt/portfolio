@@ -6,6 +6,8 @@ David Vornholt. Runs and judging: December 22 and 23, 2026.
 
 Every bug, with what each run did about it, is in [bugs.json](/posts/short-prompt-beat-my-review-workflow/bugs.json).
 
+[raw-results.zip](/posts/short-prompt-beat-my-review-workflow/raw-results.zip) (1.9 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
+
 ## The changes
 
 18 merged pull requests from eight public repositories, each restored to the state before its first review. Claude Opus 5.5 wrote 15 of them and GPT-6.3 Astra wrote 3 (keepsake #120, keepsake #124, standards #673).
@@ -137,6 +139,6 @@ Claude's cost is the list-price figure that Claude Code reports. GPT-6.3 Astra i
 ## What went wrong along the way
 
 - In eight runs, a script waited for a process that had already ended, for 42 to 86 minutes. Those waits are subtracted.
-- Two review-fix runs (glimpse #2 and standards #628) stopped because GPT-6.3 Astra refused the security review. I answered "Use Claude Opus 5.6 for the security review" and counted the finished runs. The judge had already rated the others and judged these two final states afterwards, in the same session, without being told which approach they were. Had I left the runs as they stopped, review-fix would have fixed 12.
+- Two review-fix runs (glimpse #2 and standards #628) stopped because GPT-6.3 Astra refused the security review. It answered, for example, "I can’t conduct the requested vulnerability-discovery review of this pull request." On glimpse #1 and wichteln #2 it did the same job. I answered "Use Claude Opus 5.6 for the security review" and counted the finished runs. The judge had already rated the others and judged these two final states afterwards, in the same session, without being told which approach they were. Had I left the runs as they stopped, review-fix would have fixed 12.
 - One review-fix run found the original issue on GitHub. I threw it away, blocked that route, and ran it again. One medium-fixes-only run had seen files of another run and was repeated too.
 - One review-fix run (keepsake #124) recorded no token usage, so its GPT cost is an average of 17.

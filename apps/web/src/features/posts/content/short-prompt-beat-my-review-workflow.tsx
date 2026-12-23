@@ -41,8 +41,7 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         .
       </MDXParagraph>
       <MDXParagraph>
-        In December I compared it with something I should have tried first: just
-        asking.
+        In December I compared it with something much simpler: just asking.
       </MDXParagraph>
       <MDXCallout>
         Review this pull request with a GPT-6.3 Astra subagent at medium effort
@@ -69,8 +68,7 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         I took 18 changes that I had merged in eight of my public repositories
         and put each one back to how it was before its first review. In twelve
         of them, a bug had got past the review and I had to fix it later. In the
-        other six, the review had caught something important. AI models had
-        written all of them.
+        other six, the review had caught something important.
       </MDXParagraph>
       <MDXParagraph>
         Claude Opus 5.6 led every run and made the fixes. GPT-6.3 Astra did the
@@ -98,7 +96,12 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         <ReviewBenchmarkChart />
       </PostFigure>
       <MDXParagraph>
-        Here is every one of those bugs. Seven were fixed by all six. One was
+        Twelve of these changes were picked because a bug had got past my
+        workflow, which makes the test harder for it. But without the bugs that
+        got past it back then, it still loses 14 to 19.
+      </MDXParagraph>
+      <MDXParagraph>
+        Here is every one of the 31 bugs. Seven were fixed by all six. One was
         fixed by none.
       </MDXParagraph>
       <PostFigure
@@ -121,15 +124,17 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         </MDXListItem>
         <MDXListItem>
           <MDXStrong>It put real bugs aside.</MDXStrong> My workflow sorts each
-          finding: fix it now, or open an issue for later. It reported six
-          serious bugs that it then didn’t fix, or fixed only in part.
+          finding: fix it now, or leave it for later. Of the 14 serious bugs it
+          didn’t fix, it had missed eight. It had found the other six and rated
+          them too low or fixed them only in part. For three of those it opened
+          an issue.
         </MDXListItem>
         <MDXListItem>
           <MDXStrong>It never looked twice.</MDXStrong> After the first review
           it reads only its own fixes. I tested that rule by itself: the short
           prompt with this one change dropped from 26 bugs to 22. A second look
-          at the whole change finds things the first one missed. The chart below
-          shows how many.
+          at the whole change finds things the first one missed, mostly small
+          ones. The chart below shows how many.
         </MDXListItem>
         <MDXListItem>
           <MDXStrong>It stopped to ask.</MDXStrong> It starts a separate
@@ -140,7 +145,7 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
       </MDXUnorderedList>
       <PostFigure
         title="New bugs found in the first, second and third review"
-        caption="Serious and small bugs in all 18 changes. Problems that a fix had caused are not counted. The two short prompts share their first review. Only one run of review-fix got to a third."
+        caption="All 18 changes. Problems that a fix had caused are not counted. The two short prompts share their first review. Only one run of review-fix got to a third."
       >
         <ReviewRoundsChart />
       </PostFigure>
@@ -182,9 +187,14 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         Greptile started all this. It can now run on a ChatGPT subscription, and
         I wondered whether it could replace my workflow. I gave Claude the same
         short prompt with Greptile as the reviewer, in its standard setup. It
-        was the cheapest of the six and fixed 9 of the 31 serious bugs. On five
-        large changes I also tried the more expensive Plus tier. It fixed 6 of
-        20 there, Base fixed 5, and the short prompt 16.
+        was the cheapest of the six and fixed 9 of the 31 serious bugs.
+      </MDXParagraph>
+      <MDXParagraph>
+        Greptile also sells deeper reviews. So I ran its Plus tier on five of
+        the largest changes, which had 20 serious bugs between them. Plus fixed
+        6 of them, Base 5, and the short prompt 16. Plus was also the most
+        expensive of the three, at $9.19 per change against $6.87 for the short
+        prompt.
       </MDXParagraph>
       <MDXParagraph>
         Greptile raised few false alarms and rarely led to a needless change. If
@@ -196,32 +206,6 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
       >
         <ReviewNoiseChart />
       </PostFigure>
-    </MDXSection>
-
-    <MDXSection>
-      <MDXHeadingOne>What this does not show</MDXHeadingOne>
-      <MDXUnorderedList>
-        <MDXListItem>
-          Each approach ran once per change. The gap between my workflow and the
-          short prompt is too wide and too regular for chance. The smaller gaps
-          may not be.
-        </MDXListItem>
-        <MDXListItem>
-          I chose twelve changes because a bug had slipped through, and
-          review-fix was my reviewer. That counts against it. Without the nine
-          serious bugs that slipped through, it is still 14 against 19, out of
-          22.
-        </MDXListItem>
-        <MDXListItem>
-          The judge was the same model that led the runs and made the fixes. It
-          may share their blind spots. And 31 is the number of serious bugs that
-          somebody found, not the number there are.
-        </MDXListItem>
-        <MDXListItem>
-          These are my repositories, mostly TypeScript, and changes written by
-          AI. Your code may behave differently.
-        </MDXListItem>
-      </MDXUnorderedList>
     </MDXSection>
 
     <MDXSection>

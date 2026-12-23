@@ -9,7 +9,8 @@ import {
 } from './review-benchmark-data';
 
 const serious = bugs.filter((bug) => bug.severity === 'serious');
-const counted = bugs.filter((bug) => bug.severity !== 'cosmetic');
+const small = bugs.filter((bug) => bug.severity === 'minor');
+const counted = [...serious, ...small];
 
 describe('the review benchmark', () => {
   it('draws the counts that the published list of bugs gives', () => {
@@ -24,11 +25,17 @@ describe('the review benchmark', () => {
 
   it('draws in which review the published list says a bug was found', () => {
     for (const way of foundByReview) {
-      const foundIn = (review: number): number =>
-        counted.filter((bug) => bug.reportedInReview[way.key] === review)
-          .length;
-      expect<ReadonlyArray<number>>([way.first, way.second, way.third]).toEqual(
-        [1, 2, 3].map(foundIn),
+      const foundIn = (list: typeof bugs, review: number): number =>
+        list.filter((bug) => bug.reportedInReview[way.key] === review).length;
+      expect<ReadonlyArray<{ serious: number; small: number }>>([
+        way.first,
+        way.second,
+        way.third,
+      ]).toEqual(
+        [1, 2, 3].map((review) => ({
+          serious: foundIn(serious, review),
+          small: foundIn(small, review),
+        })),
       );
     }
   });

@@ -92,7 +92,7 @@ Nine of the 31 had reached the main branch and were fixed later. Of those, revie
 | [wordhold #266](https://github.com/davidvornholt/wordhold/pull/266) | 15 | 1 | 12 | 8 | 11 | 12 | 4 |
 | **All** | **261** | **49** | **132** | **86** | **170** | **187** | **44** |
 
-review-fix opens issues for smaller findings instead of fixing them. It opened 32 in the 18 runs. The table counts only what was fixed.
+review-fix opens issues for smaller findings instead of fixing them. It opened 32 in the 18 runs, three of them for bugs that the judge rated serious (two in glimpse #2, one in standards #613). The table counts only what was fixed.
 
 ## In which review the bugs were found
 
@@ -135,6 +135,13 @@ Averages per change. Time runs from the prompt to the finished fixes.
 | greptile-plus | 5 | 18.8 | $1.99 | $0.00 | $7.20 | $9.19 |
 
 Claude's cost is the list-price figure that Claude Code reports. GPT-6.3 Astra is priced from the recorded tokens at $8 per million for input, $0.40 for cached input, and $40 for output. A Greptile credit costs $1. I paid none of this directly: the runs used my Claude and ChatGPT subscriptions and Greptile's trial credits.
+
+## Limits
+
+- Each approach ran once per change, so small gaps between approaches can be chance.
+- The changes are from my own repositories, mostly TypeScript, and written by AI.
+- The judge was the same model that led the runs and made the fixes, so it may share their blind spots.
+- 31 is the number of serious bugs that somebody found, not the number there are.
 
 ## What went wrong along the way
 

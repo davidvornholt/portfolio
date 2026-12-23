@@ -75,16 +75,28 @@ export type ReviewKey = (typeof reviewBenchmark)[number]['key'];
 /** The serious bugs known in the 18 changes. */
 export const seriousBugs = 31;
 
-/** The serious and small bugs that the first, second and third review found. */
+/** The bugs that the first, second and third review found. */
 export const foundByReview = [
-  { key: 'review-fix', name: 'review-fix', first: 126, second: 5, third: 0 },
-  { key: 'medium', name: 'Short prompt', first: 106, second: 40, third: 22 },
+  {
+    key: 'review-fix',
+    name: 'review-fix',
+    first: { serious: 22, small: 104 },
+    second: { serious: 1, small: 4 },
+    third: { serious: 0, small: 0 },
+  },
+  {
+    key: 'medium',
+    name: 'Short prompt',
+    first: { serious: 23, small: 83 },
+    second: { serious: 1, small: 39 },
+    third: { serious: 2, small: 20 },
+  },
   {
     key: 'medium-fixes-only',
     name: 'Short prompt, then only the fixes',
-    first: 106,
-    second: 3,
-    third: 1,
+    first: { serious: 23, small: 83 },
+    second: { serious: 0, small: 3 },
+    third: { serious: 0, small: 1 },
   },
 ] as const;
 

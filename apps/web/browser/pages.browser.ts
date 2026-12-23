@@ -136,9 +136,9 @@ test('the review comparison changes its axes and describes each way of reviewing
 
   await figure.getByText('Output tokens', { exact: true }).first().click();
   await figure.getByRole('radio', { name: 'All bugs' }).check({ force: true });
-  await expect(figure.getByText('Not shown, because')).toContainText(
-    'Greptile Base',
-  );
+  await expect(
+    figure.getByText('Not shown, because').filter({ visible: true }),
+  ).toContainText('Greptile Base');
 
   const box = await slider.boundingBox();
   // The squares furthest to the right and to the left.

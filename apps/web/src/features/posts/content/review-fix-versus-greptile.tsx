@@ -53,9 +53,8 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
           <>
             Higher is better, and further left takes less. Point at a square for
             its details. Black is review-fix, white is Greptile, and grey is a
-            short prompt at four efforts, which I explain below. The two tiers
-            with a star reviewed only a few of the larger changes. Prices are
-            what a run would have cost without a subscription.{' '}
+            short prompt at four efforts, which I explain below. Prices are what
+            a run would have cost without a subscription.{' '}
             <MDXAnchor href={evidence}>The numbers for each change</MDXAnchor>.
           </>
         }

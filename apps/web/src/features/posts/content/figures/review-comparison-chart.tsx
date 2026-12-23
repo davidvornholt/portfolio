@@ -248,6 +248,11 @@ const Details = ({ way }: { readonly way: WayOfReviewing }): ReactNode => (
   </div>
 );
 
+const starNote = (placed: ReadonlyArray<PlacedWay>): string | undefined => {
+  const notes = placed.flatMap(({ way }) => way.starNote ?? []);
+  return notes.length === 0 ? undefined : `* ${notes.join(' ')}`;
+};
+
 const missingNote = (placed: ReadonlyArray<PlacedWay>): string | undefined => {
   const missing = waysOfReviewing.filter(
     (way) => !placed.some((other) => other.way.key === way.key),
@@ -268,8 +273,6 @@ export const ReviewComparisonChart = (): ReactNode => {
   const [measure, setMeasure] = useState<Measure>('price');
   const [counted, setCounted] = useState<Counted>('serious');
   const [wanted, setWanted] = useState<string>('new-review-fix');
-
-  const note = missingNote(placeWays(geometries.medium, measure, counted));
 
   const plot = (size: keyof typeof geometries): ReactNode => {
     const geometry = geometries[size];
@@ -326,6 +329,10 @@ export const ReviewComparisonChart = (): ReactNode => {
             className="absolute inset-0 m-0 size-full cursor-pointer touch-pan-y opacity-0"
           />
         </div>
+        <div className="mt-3 min-h-15 text-muted-foreground sm:min-h-10 text-sm leading-snug">
+          <p>{starNote(placed)}</p>
+          <p>{missingNote(placed)}</p>
+        </div>
         <Details way={selected.way} />
       </div>
     );
@@ -353,7 +360,6 @@ export const ReviewComparisonChart = (): ReactNode => {
       </div>
       {plot('medium')}
       {plot('narrow')}
-      <p className="mt-2 min-h-10 text-muted-foreground text-sm">{note}</p>
     </div>
   );
 };

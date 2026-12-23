@@ -17,6 +17,8 @@ export type WayOfReviewing = Readonly<{
   /** Next to its square in the chart. */
   label: string;
   about: string;
+  /** What the star in its label stands for. */
+  starNote?: string;
   family: 'review-fix' | 'prompt' | 'greptile';
   serious: Share;
   /** Serious and small bugs, or null when only the serious ones were counted. */
@@ -121,6 +123,7 @@ export const waysOfReviewing = [
     label: 'Greptile Plus*',
     about:
       'Greptile’s deeper tier. It ran on only five of the larger changes, so it is measured on their bugs.',
+    starNote: 'Greptile Plus reviewed only five of the 18 changes.',
     family: 'greptile',
     serious: { count: 6, of: 20 },
     all: { count: 30, of: 160 },
@@ -134,6 +137,7 @@ export const waysOfReviewing = [
     label: 'Greptile Apex*',
     about:
       'Greptile’s deepest tier. It reviewed only two changes, once each, and nothing was fixed. This counts what it found.',
+    starNote: 'Greptile Apex reviewed only two, and nothing was fixed.',
     family: 'greptile',
     serious: { count: 6, of: 13 },
     all: null,

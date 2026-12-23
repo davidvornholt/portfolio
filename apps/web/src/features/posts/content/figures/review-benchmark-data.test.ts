@@ -4,6 +4,7 @@ import bugs from '../../../../../public/posts/short-prompt-beat-my-review-workfl
 };
 import {
   foundByReview,
+  lowEffort,
   reviewBenchmark,
   seriousBugs,
 } from './review-benchmark-data';
@@ -21,6 +22,11 @@ describe('the review benchmark', () => {
       expect<number>(way.fixed).toBe(fixedBy(serious));
       expect<number>(way.useful).toBe(fixedBy(counted));
     }
+  });
+
+  it('draws the count for low effort that the later judge gave', () => {
+    const fixed = serious.filter((bug) => bug.laterResult.low === 'fixed');
+    expect(fixed).toHaveLength(lowEffort.fixed);
   });
 
   it('draws in which review the published list says a bug was found', () => {

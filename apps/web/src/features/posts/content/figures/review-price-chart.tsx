@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import {
+  lowEffort,
   type ReviewKey,
   reviewBenchmark,
   seriousBugs,
@@ -65,14 +66,19 @@ type Label = Readonly<{
   anchor: 'start' | 'middle' | 'end';
 }>;
 
-const labels: Readonly<Record<ReviewKey, Label>> = {
+type PointKey = ReviewKey | typeof lowEffort.key;
+
+const points = [...reviewBenchmark, lowEffort];
+
+const labels: Readonly<Record<PointKey, Label>> = {
+  low: { text: 'Low', x: -0.9, y: 0.35, anchor: 'end' },
   'review-fix': { text: 'review-fix', x: 0.9, y: 0.35, anchor: 'start' },
   medium: { text: 'Medium effort', x: -0.4, y: -0.9, anchor: 'start' },
   'medium-fixes-only': {
-    text: 'Medium, then only the fixes',
-    x: 0.9,
-    y: 0.6,
-    anchor: 'start',
+    text: 'Fixes only',
+    x: -0.9,
+    y: 0.35,
+    anchor: 'end',
   },
   high: { text: 'High', x: 0, y: -0.9, anchor: 'middle' },
   xhigh: { text: 'Extra-high', x: 2.3, y: 2.1, anchor: 'end' },
@@ -84,7 +90,7 @@ const labels: Readonly<Record<ReviewKey, Label>> = {
   },
 };
 
-const effortKeys: ReadonlyArray<ReviewKey> = ['medium', 'high', 'xhigh'];
+const effortKeys: ReadonlyArray<PointKey> = ['low', 'medium', 'high', 'xhigh'];
 
 const xOf = (geometry: Geometry, dollars: number): number =>
   geometry.left +
@@ -138,8 +144,9 @@ const Axes = ({ geometry }: { readonly geometry: Geometry }): ReactNode => (
 
 const Drawing = ({ geometry }: { readonly geometry: Geometry }): ReactNode => {
   const point = geometry.font * pointSize;
-  const effort = reviewBenchmark
+  const effort = points
     .filter((way) => effortKeys.includes(way.key))
+    .sort((one, other) => one.dollars - other.dollars)
     .map((way) => `${xOf(geometry, way.dollars)},${yOf(geometry, way.fixed)}`)
     .join(' ');
   return (
@@ -148,9 +155,11 @@ const Drawing = ({ geometry }: { readonly geometry: Geometry }): ReactNode => {
       className={shownAt[geometry.size]}
     >
       <title>
-        The short prompt at medium effort costs $5.50 per change and fixes 26 of
-        31 serious bugs. High effort costs $11.80 for 25, and extra-high $18.41
-        for 29. review-fix costs $5.95 for 17, and Greptile Base $3.40 for 9.
+        The short prompt at low effort costs $4.09 per change and fixes 19 of 31
+        serious bugs. Medium effort costs $5.50 for 26, and $4.28 for 22 when
+        later reviews read only the fixes. High effort costs $11.80 for 25, and
+        extra-high $18.41 for 29. review-fix costs $5.95 for 17, and Greptile
+        Base $3.40 for 9.
       </title>
       <Axes geometry={geometry} />
       <polyline
@@ -160,7 +169,7 @@ const Drawing = ({ geometry }: { readonly geometry: Geometry }): ReactNode => {
         className="stroke-foreground"
       />
       <g fontSize={geometry.font} className="fill-foreground font-semibold">
-        {reviewBenchmark.map((way) => {
+        {points.map((way) => {
           const x = xOf(geometry, way.dollars);
           const y = yOf(geometry, way.fixed);
           const label = labels[way.key];
@@ -187,7 +196,7 @@ const Drawing = ({ geometry }: { readonly geometry: Geometry }): ReactNode => {
   );
 };
 
-/** Price against serious bugs fixed. The line joins the three efforts. */
+/** Price against serious bugs fixed. The line joins the four efforts. */
 export const ReviewPriceChart = (): ReactNode => (
   <div className="@container">
     <Drawing geometry={medium} />

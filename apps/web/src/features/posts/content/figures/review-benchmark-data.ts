@@ -72,6 +72,12 @@ export const reviewBenchmark = [
 
 export type ReviewKey = (typeof reviewBenchmark)[number]['key'];
 
+/**
+ * The short prompt at low effort. It ran later with another judge, so only the
+ * price chart shows it. bugs.json has its results under `laterResult`.
+ */
+export const lowEffort = { key: 'low', fixed: 19, dollars: 4.09 } as const;
+
 /** The serious bugs known in the 18 changes. */
 export const seriousBugs = 31;
 

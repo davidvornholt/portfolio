@@ -6,7 +6,7 @@ David Vornholt. Runs and judging: December 22 and 23, 2026.
 
 Every bug, with what each run did about it, is in [bugs.json](/posts/short-prompt-beat-my-review-workflow/bugs.json).
 
-[raw-results.zip](/posts/short-prompt-beat-my-review-workflow/raw-results.zip) (1.9 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
+[raw-results.zip](/posts/short-prompt-beat-my-review-workflow/raw-results.zip) (2.6 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
 
 ## The changes
 
@@ -136,6 +136,87 @@ Averages per change. Time runs from the prompt to the finished fixes.
 
 Claude's cost is the list-price figure that Claude Code reports. GPT-6.3 Astra is priced from the recorded tokens at $8 per million for input, $0.40 for cached input, and $40 for output. A Greptile credit costs $1. I paid none of this directly: the runs used my Claude and ChatGPT subscriptions and Greptile's trial credits.
 
+## Later runs: low effort and the new review-fix
+
+Two more approaches ran on the same 18 changes after the first round, in the same setup:
+
+- **low:** the 46-word prompt with "low" in place of "medium".
+- **new review-fix:** "review-fix this pull request. Don't land it." with [the version from December 23](https://github.com/davidvornholt/standards/blob/6459bb8/.agents/skills/review-fix/SKILL.md), which has 253 words including its header. I wrote it after I had seen the results above.
+
+A new Claude Opus 5.6 session judged each change for each of the two. It got the list of bugs from the first round and the final states under random letters. To make the counts comparable, it rated the medium run again beside them, and for the new review-fix also the old one. "Again" marks those columns. The medium run came out at 27 instead of 26, because both judges rated one bug in standards #613 as fixed that the first judge had rated as partly fixed.
+
+### Serious bugs fixed
+
+| Change | Known | low | medium, again | new review-fix | old review-fix, again | medium, again |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [glimpse #1](https://github.com/davidvornholt/glimpse/pull/1) | 7 | 4 | 6 | 6 | 5 | 6 |
+| [glimpse #2](https://github.com/davidvornholt/glimpse/pull/2) | 6 | 2 | 4 | 5 | 3 | 4 |
+| [keepsake #120](https://github.com/davidvornholt/keepsake/pull/120) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [keepsake #122](https://github.com/davidvornholt/keepsake/pull/122) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [keepsake #124](https://github.com/davidvornholt/keepsake/pull/124) | 1 | 1 | 1 | 1 | 1 | 1 |
+| [keepsake #61](https://github.com/davidvornholt/keepsake/pull/61) | 2 | 2 | 2 | 2 | 1 | 2 |
+| [papersync #122](https://github.com/davidvornholt/papersync/pull/122) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [papersync #147](https://github.com/davidvornholt/papersync/pull/147) | 1 | 1 | 1 | 1 | 1 | 1 |
+| [pim #142](https://github.com/davidvornholt/pim/pull/142) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [rota #202](https://github.com/davidvornholt/rota/pull/202) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [rota #217](https://github.com/davidvornholt/rota/pull/217) | 1 | 1 | 1 | 1 | 1 | 1 |
+| [standards #508](https://github.com/davidvornholt/standards/pull/508) | 2 | 0 | 1 | 1 | 1 | 1 |
+| [standards #613](https://github.com/davidvornholt/standards/pull/613) | 2 | 1 | 2 | 2 | 0 | 2 |
+| [standards #628](https://github.com/davidvornholt/standards/pull/628) | 3 | 1 | 3 | 3 | 2 | 3 |
+| [standards #673](https://github.com/davidvornholt/standards/pull/673) | 0 | 0 | 0 | 0 | 0 | 0 |
+| [standards #678](https://github.com/davidvornholt/standards/pull/678) | 1 | 1 | 1 | 1 | 0 | 1 |
+| [wichteln #2](https://github.com/davidvornholt/wichteln/pull/2) | 3 | 3 | 3 | 3 | 2 | 3 |
+| [wordhold #266](https://github.com/davidvornholt/wordhold/pull/266) | 2 | 2 | 2 | 2 | 0 | 2 |
+| **All** | **31** | **19** | **27** | **28** | **17** | **27** |
+
+Of the nine serious bugs that had reached the main branch, low fixed 5 and the new review-fix 7.
+
+### Minor bugs fixed
+
+| Change | Known | low | medium, again | new review-fix | old review-fix, again | medium, again |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [glimpse #1](https://github.com/davidvornholt/glimpse/pull/1) | 52 | 24 | 30 | 36 | 9 | 29 |
+| [glimpse #2](https://github.com/davidvornholt/glimpse/pull/2) | 26 | 2 | 10 | 12 | 4 | 10 |
+| [keepsake #120](https://github.com/davidvornholt/keepsake/pull/120) | 8 | 5 | 5 | 5 | 3 | 5 |
+| [keepsake #122](https://github.com/davidvornholt/keepsake/pull/122) | 5 | 3 | 4 | 3 | 1 | 4 |
+| [keepsake #124](https://github.com/davidvornholt/keepsake/pull/124) | 5 | 2 | 2 | 2 | 1 | 2 |
+| [keepsake #61](https://github.com/davidvornholt/keepsake/pull/61) | 27 | 14 | 13 | 19 | 8 | 12 |
+| [papersync #122](https://github.com/davidvornholt/papersync/pull/122) | 5 | 0 | 2 | 2 | 2 | 2 |
+| [papersync #147](https://github.com/davidvornholt/papersync/pull/147) | 4 | 1 | 2 | 1 | 1 | 2 |
+| [pim #142](https://github.com/davidvornholt/pim/pull/142) | 3 | 2 | 3 | 1 | 1 | 3 |
+| [rota #202](https://github.com/davidvornholt/rota/pull/202) | 7 | 1 | 5 | 5 | 1 | 5 |
+| [rota #217](https://github.com/davidvornholt/rota/pull/217) | 28 | 13 | 13 | 12 | 7 | 14 |
+| [standards #508](https://github.com/davidvornholt/standards/pull/508) | 22 | 3 | 5 | 8 | 2 | 5 |
+| [standards #613](https://github.com/davidvornholt/standards/pull/613) | 6 | 3 | 3 | 2 | 1 | 3 |
+| [standards #628](https://github.com/davidvornholt/standards/pull/628) | 15 | 6 | 9 | 8 | 2 | 8 |
+| [standards #673](https://github.com/davidvornholt/standards/pull/673) | 3 | 1 | 1 | 0 | 0 | 1 |
+| [standards #678](https://github.com/davidvornholt/standards/pull/678) | 5 | 2 | 4 | 2 | 1 | 4 |
+| [wichteln #2](https://github.com/davidvornholt/wichteln/pull/2) | 25 | 5 | 9 | 16 | 3 | 9 |
+| [wordhold #266](https://github.com/davidvornholt/wordhold/pull/266) | 15 | 11 | 12 | 12 | 1 | 12 |
+| **All** | **261** | **98** | **132** | **146** | **48** | **130** |
+
+### What the later runs broke, time and cost
+
+| Approach | New minor bugs | Changes not worth making | Minutes | Claude | GPT-6.3 Astra | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| low | 7 | 9 | 11.1 | $2.17 | $1.92 | $4.09 |
+| new review-fix | 10 | 27 | 17.1 | $3.92 | $3.73 | $7.65 |
+
+For comparison, these judges counted 8 and 7 new minor bugs and 23 and 17 needless changes for medium. Neither approach introduced a serious bug. The judges found 42 further minor bugs that the first round hadn't listed. They aren't in the tables.
+
+The new review-fix started its security review, now by Claude Opus 5.6, in 8 of the 18 runs, and nothing was refused. In glimpse #2 it again found the serious bug that every run except the old review-fix had missed.
+
+## One review by Greptile Apex
+
+Apex costs 10 credits, or $10, per review. It reviewed glimpse #1 and glimpse #2 once each, without fixes and further reviews. This compares what the first review of each approach found on these two changes, which have 13 serious bugs.
+
+| First review by | Serious bugs found | Cost of both reviews |
+| --- | ---: | ---: |
+| Greptile Apex | 6 | $20.00 |
+| GPT-6.3 Astra at medium effort (medium) | 6 | $2.70 |
+| Greptile Plus | 4 | |
+| Greptile Base | 4 | |
+
 ## Limits
 
 - Each approach ran once per change, so small gaps between approaches can be chance.
@@ -145,7 +226,8 @@ Claude's cost is the list-price figure that Claude Code reports. GPT-6.3 Astra i
 
 ## What went wrong along the way
 
-- In eight runs, a script waited for a process that had already ended, for 42 to 86 minutes. Those waits are subtracted.
+- In eight runs of the first round and three of the new review-fix, a script waited for a process that had already ended, for 42 to 86 minutes each. Those waits are subtracted.
 - Two review-fix runs (glimpse #2 and standards #628) stopped because GPT-6.3 Astra refused the security review. It answered, for example, "I can’t conduct the requested vulnerability-discovery review of this pull request." On glimpse #1 and wichteln #2 it did the same job. I answered "Use Claude Opus 5.6 for the security review" and counted the finished runs. The judge had already rated the others and judged these two final states afterwards, in the same session, without being told which approach they were. Had I left the runs as they stopped, review-fix would have fixed 12.
 - One review-fix run found the original issue on GitHub. I threw it away, blocked that route, and ran it again. One medium-fixes-only run had seen files of another run and was repeated too.
 - One review-fix run (keepsake #124) recorded no token usage, so its GPT cost is an average of 17.
+- Two of the later runs (low on keepsake #61, the new review-fix on standards #678) were cut off when my script hit a time limit. I threw them away and ran them again.

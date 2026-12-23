@@ -25,16 +25,18 @@ import type { Post } from './post-meta';
 const evidence = '/posts/short-prompt-beat-my-review-workflow/evidence.md';
 const skill =
   'https://github.com/davidvornholt/standards/blob/6bcbf8a/.agents/skills/review-fix/SKILL.md';
+const newSkill =
+  'https://github.com/davidvornholt/standards/blob/6459bb8/.agents/skills/review-fix/SKILL.md';
 
 const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
   <>
     <MDXSection>
       <MDXParagraph>
         I have a workflow for AI code review called{' '}
-        <MDXAnchor href={skill}>review-fix</MDXAnchor>. Its instructions are
-        about 900 words long. They say which reviewers to start, what each of
-        them looks for, how to sort what they find, and when to stop. In August
-        I wrote that it had found{' '}
+        <MDXAnchor href={skill}>review-fix</MDXAnchor>. Until December, its
+        instructions were about 900 words long. They said which reviewers to
+        start, what each of them looked for, how to sort what they found, and
+        when to stop. In August I wrote that it had found{' '}
         <MDXAnchor href="/posts/review-fix-versus-coderabbit">
           15 problems where CodeRabbit found none
         </MDXAnchor>
@@ -51,7 +53,7 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
       </MDXCallout>
       <PostFigure
         title="What the AI has to read, one square per word"
-        caption="My workflow includes the instructions that each reviewer gets."
+        caption="My workflow includes the instructions that each reviewer got."
       >
         <InstructionWordsFigure />
       </PostFigure>
@@ -116,14 +118,14 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
       <MDXHeadingOne>Where my workflow lost</MDXHeadingOne>
       <MDXUnorderedList>
         <MDXListItem>
-          <MDXStrong>Its specialists were no better.</MDXStrong> It starts about
-          three reviewers, and each looks for one kind of failure. In the first
-          review, they found 22 serious bugs together. The single reviewer of
-          the short prompt found 23. The specialists did find more small bugs,
-          104 against 83.
+          <MDXStrong>Its specialists were no better.</MDXStrong> It started
+          about three reviewers, and each looked for one kind of failure. In the
+          first review, they found 22 serious bugs together. The single reviewer
+          of the short prompt found 23. The specialists did find more small
+          bugs, 104 against 83.
         </MDXListItem>
         <MDXListItem>
-          <MDXStrong>It put real bugs aside.</MDXStrong> My workflow sorts each
+          <MDXStrong>It put real bugs aside.</MDXStrong> My workflow sorted each
           finding: fix it now, or leave it for later. Of the 14 serious bugs it
           didn’t fix, it had missed eight. It had found the other six and rated
           them too low or fixed them only in part. For three of those it opened
@@ -131,13 +133,13 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         </MDXListItem>
         <MDXListItem>
           <MDXStrong>It never looked twice.</MDXStrong> After the first review
-          it reads only its own fixes. I tested that rule by itself: the short
+          it read only its own fixes. I tested that rule by itself: the short
           prompt with this one change dropped from 26 bugs to 22. A second look
           at the whole change finds things the first one missed, mostly small
           ones. The chart below shows how many.
         </MDXListItem>
         <MDXListItem>
-          <MDXStrong>It stopped to ask.</MDXStrong> It starts a separate
+          <MDXStrong>It stopped to ask.</MDXStrong> It started a separate
           security reviewer for risky changes. Twice, GPT-6.3 Astra refused that
           job, and the workflow waited for me to name another model. The short
           prompt never says “security”, and it was never refused.
@@ -157,7 +159,12 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
     </MDXSection>
 
     <MDXSection>
-      <MDXHeadingOne>More effort helps less than I expected</MDXHeadingOne>
+      <MDXHeadingOne>Medium effort is enough</MDXHeadingOne>
+      <MDXParagraph>
+        Low effort fixed 19 of the serious bugs for $4.09. That is still two
+        more than my workflow. But medium fixed seven more than low for $1.41
+        more, and no other step up was worth as much.
+      </MDXParagraph>
       <MDXParagraph>
         High effort cost twice as much as medium and fixed no more serious bugs.
         It did fix more small ones, and it also claimed twice as many problems
@@ -167,7 +174,7 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
       </MDXParagraph>
       <PostFigure
         title="Serious bugs fixed, by price"
-        caption="Higher is better, and further left is cheaper. The line joins the short prompt at its three efforts."
+        caption="Higher is better, and further left is cheaper. The line joins the short prompt at its four efforts. Low ran later and had another judge, who counted 27 for medium instead of 26."
       >
         <ReviewPriceChart />
       </PostFigure>
@@ -197,6 +204,11 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         prompt.
       </MDXParagraph>
       <MDXParagraph>
+        Its deepest tier, Apex, costs $10 for every review. I had it review two
+        changes once each. It found 6 of their 13 serious bugs. The short
+        prompt’s first review also found 6, for $2.70 instead of $20.
+      </MDXParagraph>
+      <MDXParagraph>
         Greptile raised few false alarms and rarely led to a needless change. If
         you want a quiet reviewer, that counts for something.
       </MDXParagraph>
@@ -211,16 +223,31 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
     <MDXSection>
       <MDXHeadingOne>What I’m changing</MDXHeadingOne>
       <MDXParagraph>
-        I’m rewriting review-fix around the short prompt. Two things it did well
-        stay: it cuts comments and documentation that nobody needs, and it
-        leaves a table of what was found, how serious it was, and what became of
-        it. Before the new version replaces the old one, it has to do these 18
-        changes too.
+        On December 23, I replaced review-fix with{' '}
+        <MDXAnchor href={newSkill}>a version of about 250 words</MDXAnchor>.
+        Like the short prompt, it has one reviewer read the whole change, up to
+        three times. Three things from the old one stay: a separate security
+        reviewer for risky changes, now run by Claude, cutting comments and
+        documentation that nobody needs, and a table of what was found and what
+        became of it.
       </MDXParagraph>
       <MDXParagraph>
-        The 15 to 0 against CodeRabbit made me trust those 900 words. But it
-        only showed that they beat CodeRabbit on two changes. I had never
-        compared them with leaving them out.
+        On the same 18 changes, the new version fixed 28 of the 31 serious bugs,
+        one more than the short prompt got from the same judge. For $7.65 per
+        change instead of $5.50, I also get the security review, the cleanup and
+        the table. I wrote it after I had seen these bugs, so its real test is
+        the next 18 changes.
+      </MDXParagraph>
+      <MDXParagraph>
+        In my experience, those 900 words helped older models, which reviewed
+        better when each reviewer looked for one thing. GPT-6.3 Astra finds just
+        as much without them, and some of them now hold it back. So I went
+        through everything else my agents read. In the same week, I cut{' '}
+        <MDXAnchor href="https://github.com/davidvornholt/standards/pull/683">
+          the instructions that all my projects share
+        </MDXAnchor>{' '}
+        from 1,341 words to 938, and the skills next to them from 14,500 to
+        7,500.
       </MDXParagraph>
     </MDXSection>
 

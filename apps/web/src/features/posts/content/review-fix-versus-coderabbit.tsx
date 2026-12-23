@@ -205,6 +205,13 @@ const ReviewFixVersusCodeRabbitBody = (): ReactNode => (
         general one found none. Every review, fix, and comment is public, so you
         can check my counting.
       </MDXParagraph>
+      <MDXParagraph>
+        Update, December 2026: on 18 other changes, a{' '}
+        <MDXAnchor href="/posts/short-prompt-beat-my-review-workflow">
+          46-word prompt fixed more bugs than review-fix
+        </MDXAnchor>
+        .
+      </MDXParagraph>
     </MDXSection>
 
     <MDXCallToAction

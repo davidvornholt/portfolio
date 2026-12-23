@@ -40,6 +40,10 @@ const routes: ReadonlyArray<{
     heading: 'It ran for 46 hours.',
   },
   {
+    path: '/posts/short-prompt-beat-my-review-workflow',
+    heading: 'A 46-word prompt beat my code review workflow.',
+  },
+  {
     path: '/posts/cheap-ai-code-reviews',
     heading: 'Cheaper AI reviews missed the bugs that mattered.',
   },

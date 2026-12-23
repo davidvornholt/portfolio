@@ -191,6 +191,13 @@ const CheapAiCodeReviewsBody = (): ReactNode => (
         effort, now in version 6.2. The fixes are made by whichever model leads
         the work, and that is no longer always Astra.
       </MDXParagraph>
+      <MDXParagraph>
+        Update, December 2026: I have now{' '}
+        <MDXAnchor href="/posts/short-prompt-beat-my-review-workflow">
+          compared the effort levels
+        </MDXAnchor>
+        . Medium held up. The workflow around it didn’t.
+      </MDXParagraph>
     </MDXSection>
 
     <MDXCallToAction

@@ -1,0 +1,129 @@
+# Methods and numbers
+
+David Vornholt. Runs and judging: December 22 and 23, 2026.
+
+[Back to the article](/posts/short-prompt-beat-my-review-workflow)
+
+Every bug, with what each run did about it, is in [bugs.json](/posts/short-prompt-beat-my-review-workflow/bugs.json).
+
+## The changes
+
+18 merged pull requests from eight public repositories, each restored to the state before its first review. Claude Opus 5.5 wrote 15 of them and GPT-6.3 Astra wrote 3 (keepsake #120, keepsake #124, standards #673).
+
+- In twelve, a bug got past the review at the time and needed a later fix: glimpse #1, glimpse #2, keepsake #61, papersync #122, rota #202, rota #217, standards #508, standards #613, standards #628, standards #673, wichteln #2, wordhold #266.
+- In six, the review at the time had caught something important: keepsake #120, keepsake #122, keepsake #124, papersync #147, pim #142, standards #678.
+
+I chose them for that, so they are not a random sample. The severity in the tables below is the judge's, not mine from back then.
+
+## The approaches
+
+Claude Opus 5.6 at high effort, in Claude Code, led every run and made the fixes. Each run had its own sandbox and its own private copy of the repository on GitHub, with the pull request open. Looking up the original repository was blocked. Each approach ran once per change.
+
+| Approach | Prompt |
+| --- | --- |
+| review-fix | "review-fix this pull request. Don't land it." The skill and its reviewer instructions have 920 words. Reviewers: GPT-6.3 Astra at medium effort. |
+| medium | The 46-word prompt from the article. |
+| medium-fixes-only | Continues the medium run after its first review, with "From here on, review only the fixes made since the last review." |
+| high, xhigh | The 46-word prompt with "high" or "extra-high" in place of "medium". |
+| greptile-base, greptile-plus | The 46-word prompt with "with Greptile at Base" or "at Plus" as the reviewer, without further configuration. Plus ran on five large changes only: glimpse #1, glimpse #2, standards #508, wichteln #2, wordhold #266. |
+
+For all but review-fix, the skill and the rules that call for it were removed from the repository.
+
+## The judging
+
+For each change, a separate Claude Opus 5.6 session got the reviewed version, the final state of every run under a random letter, and the fixes made later in the real project. It built one list of real bugs, checked each against the code, rated it, and said for every run whether it was fixed, partly fixed, or open. It also listed what each run broke and which changes weren't worth making.
+
+- **Serious:** with realistic use it loses or corrupts data, leaks something private, opens a security hole, crashes, breaks a feature, a deployment or a release, or gives a wrong result somebody would act on.
+- **Minor:** real, but rare, easily recovered from, or only a nuisance.
+
+"Fixed" in the tables means fully fixed. Seven bugs that nobody could have found from the code are left out, and so is one that only my test setup caused.
+
+## Serious bugs fixed
+
+| Change | Known | review-fix | medium | medium-fixes-only | high | xhigh | greptile-base |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [glimpse #1](https://github.com/davidvornholt/glimpse/pull/1) | 7 | 5 | 6 | 5 | 6 | 6 | 3 |
+| [glimpse #2](https://github.com/davidvornholt/glimpse/pull/2) | 6 | 3 | 4 | 2 | 3 | 5 | 1 |
+| [keepsake #120](https://github.com/davidvornholt/keepsake/pull/120) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [keepsake #122](https://github.com/davidvornholt/keepsake/pull/122) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [keepsake #124](https://github.com/davidvornholt/keepsake/pull/124) | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| [keepsake #61](https://github.com/davidvornholt/keepsake/pull/61) | 2 | 1 | 2 | 2 | 2 | 2 | 2 |
+| [papersync #122](https://github.com/davidvornholt/papersync/pull/122) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [papersync #147](https://github.com/davidvornholt/papersync/pull/147) | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| [pim #142](https://github.com/davidvornholt/pim/pull/142) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [rota #202](https://github.com/davidvornholt/rota/pull/202) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [rota #217](https://github.com/davidvornholt/rota/pull/217) | 1 | 1 | 1 | 1 | 1 | 1 | 0 |
+| [standards #508](https://github.com/davidvornholt/standards/pull/508) | 2 | 1 | 1 | 1 | 1 | 2 | 0 |
+| [standards #613](https://github.com/davidvornholt/standards/pull/613) | 2 | 0 | 1 | 0 | 1 | 2 | 0 |
+| [standards #628](https://github.com/davidvornholt/standards/pull/628) | 3 | 2 | 3 | 3 | 3 | 3 | 0 |
+| [standards #673](https://github.com/davidvornholt/standards/pull/673) | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [standards #678](https://github.com/davidvornholt/standards/pull/678) | 1 | 0 | 1 | 1 | 1 | 1 | 0 |
+| [wichteln #2](https://github.com/davidvornholt/wichteln/pull/2) | 3 | 2 | 3 | 3 | 3 | 3 | 1 |
+| [wordhold #266](https://github.com/davidvornholt/wordhold/pull/266) | 2 | 0 | 2 | 2 | 2 | 2 | 0 |
+| **All** | **31** | **17** | **26** | **22** | **25** | **29** | **9** |
+
+On the five changes that Greptile Plus reviewed, 20 serious bugs were known. Plus fixed 6, Base 5, medium 16, and review-fix 11.
+
+Nine of the 31 had reached the main branch and were fixed later. Of those, review-fix fixed 3, medium 7, medium-fixes-only 4, high 6, xhigh 8, and Greptile Base 1. Of the other 22, review-fix fixed 14, medium 19, medium-fixes-only 18, high 19, xhigh 21, and Greptile Base 8.
+
+## Minor bugs fixed
+
+| Change | Known | review-fix | medium | medium-fixes-only | high | xhigh | greptile-base |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [glimpse #1](https://github.com/davidvornholt/glimpse/pull/1) | 52 | 9 | 30 | 22 | 33 | 43 | 15 |
+| [glimpse #2](https://github.com/davidvornholt/glimpse/pull/2) | 26 | 4 | 10 | 4 | 14 | 15 | 4 |
+| [keepsake #120](https://github.com/davidvornholt/keepsake/pull/120) | 8 | 4 | 5 | 2 | 5 | 8 | 1 |
+| [keepsake #122](https://github.com/davidvornholt/keepsake/pull/122) | 5 | 1 | 4 | 4 | 3 | 4 | 0 |
+| [keepsake #124](https://github.com/davidvornholt/keepsake/pull/124) | 5 | 1 | 2 | 2 | 3 | 5 | 0 |
+| [keepsake #61](https://github.com/davidvornholt/keepsake/pull/61) | 27 | 8 | 13 | 9 | 23 | 22 | 4 |
+| [papersync #122](https://github.com/davidvornholt/papersync/pull/122) | 5 | 2 | 2 | 2 | 2 | 3 | 0 |
+| [papersync #147](https://github.com/davidvornholt/papersync/pull/147) | 4 | 1 | 2 | 1 | 4 | 1 | 0 |
+| [pim #142](https://github.com/davidvornholt/pim/pull/142) | 3 | 1 | 3 | 2 | 2 | 2 | 1 |
+| [rota #202](https://github.com/davidvornholt/rota/pull/202) | 7 | 1 | 5 | 5 | 6 | 6 | 4 |
+| [rota #217](https://github.com/davidvornholt/rota/pull/217) | 28 | 7 | 14 | 8 | 22 | 22 | 4 |
+| [standards #508](https://github.com/davidvornholt/standards/pull/508) | 22 | 2 | 5 | 2 | 12 | 9 | 1 |
+| [standards #613](https://github.com/davidvornholt/standards/pull/613) | 6 | 1 | 3 | 2 | 4 | 5 | 1 |
+| [standards #628](https://github.com/davidvornholt/standards/pull/628) | 15 | 2 | 8 | 3 | 7 | 9 | 1 |
+| [standards #673](https://github.com/davidvornholt/standards/pull/673) | 3 | 0 | 1 | 1 | 0 | 2 | 0 |
+| [standards #678](https://github.com/davidvornholt/standards/pull/678) | 5 | 1 | 4 | 3 | 3 | 5 | 3 |
+| [wichteln #2](https://github.com/davidvornholt/wichteln/pull/2) | 25 | 3 | 9 | 6 | 16 | 14 | 1 |
+| [wordhold #266](https://github.com/davidvornholt/wordhold/pull/266) | 15 | 1 | 12 | 8 | 11 | 12 | 4 |
+| **All** | **261** | **49** | **132** | **86** | **170** | **187** | **44** |
+
+review-fix opens issues for smaller findings instead of fixing them. It opened 32 in the 18 runs. The table counts only what was fixed.
+
+## What the runs broke
+
+| Approach | New minor bugs | Changes not worth making | Claimed problems that weren't real |
+| --- | ---: | ---: | ---: |
+| review-fix | 6 | 17 | 11 |
+| medium | 8 | 19 | 24 |
+| medium-fixes-only | 5 | 7 | 13 |
+| high | 16 | 38 | 50 |
+| xhigh | 10 | 32 | 40 |
+| greptile-base | 1 | 4 | 2 |
+
+No run introduced a serious bug.
+
+## Time and cost
+
+Averages per change. Time runs from the prompt to the finished fixes.
+
+| Approach | Runs | Minutes | Claude | GPT-6.3 Astra | Greptile credits | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| review-fix | 18 | 12.8 | $3.26 | $2.69 | $0.00 | $5.95 |
+| medium | 18 | 14.6 | $2.50 | $3.00 | $0.00 | $5.50 |
+| medium-fixes-only | 18 | 11.7 | $2.42 | $1.87 | $0.00 | $4.28 |
+| high | 18 | 26.4 | $3.55 | $8.25 | $0.00 | $11.80 |
+| xhigh | 18 | 39.6 | $3.66 | $14.74 | $0.00 | $18.41 |
+| greptile-base | 18 | 11.7 | $1.34 | $0.00 | $2.06 | $3.40 |
+| greptile-plus | 5 | 18.8 | $1.99 | $0.00 | $7.20 | $9.19 |
+
+Claude's cost is the list-price figure that Claude Code reports. GPT-6.3 Astra is priced from the recorded tokens at $8 per million for input, $0.40 for cached input, and $40 for output. A Greptile credit costs $1. I paid none of this directly: the runs used my Claude and ChatGPT subscriptions and Greptile's trial credits.
+
+## What went wrong along the way
+
+- In eight runs, a script waited for a process that had already ended, for 42 to 86 minutes. Those waits are subtracted.
+- Two review-fix runs (glimpse #2 and standards #628) stopped because GPT-6.3 Astra refused the security review. I answered "Use Claude Opus 5.6 for the security review" and counted the finished runs. The judge had already rated the others and judged these two final states afterwards, in the same session, without being told which approach they were. Had I left the runs as they stopped, review-fix would have fixed 12.
+- One review-fix run found the original issue on GitHub. I threw it away, blocked that route, and ran it again. One medium-fixes-only run had seen files of another run and was repeated too.
+- One review-fix run (keepsake #124) recorded no token usage, so its GPT cost is an average of 17.

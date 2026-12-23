@@ -3,15 +3,15 @@ import { executableEngineeringStandardsPost } from './executable-engineering-sta
 import { masteringOklchPost } from './mastering-oklch-tailwind-v4';
 import type { Post } from './post-meta';
 import { reviewFixVersusCodeRabbitPost } from './review-fix-versus-coderabbit';
+import { reviewFixVersusGreptilePost } from './review-fix-versus-greptile';
 import { reviewLoopRanFor46HoursPost } from './review-loop-ran-for-46-hours';
-import { shortPromptBeatMyReviewWorkflowPost } from './short-prompt-beat-my-review-workflow';
 import { solvingTheColdBootProblemPost } from './solving-the-cold-boot-problem';
 import { thisSiteLookedAiMadePost } from './this-site-looked-ai-made';
 
 // Two posts of one day are listed in this order: the comparison with
 // CodeRabbit follows from the review loop, so it counts as the later one.
 export const posts: ReadonlyArray<Post> = [
-  shortPromptBeatMyReviewWorkflowPost,
+  reviewFixVersusGreptilePost,
   thisSiteLookedAiMadePost,
   cheapAiCodeReviewsPost,
   executableEngineeringStandardsPost,

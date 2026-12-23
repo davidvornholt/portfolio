@@ -134,8 +134,8 @@ export const SeriousBugExplorer = ({
 
   return (
     <div>
-      <div className="grid grid-cols-[5rem_1fr] sm:grid-cols-[7rem_1fr]">
-        <ul className="grid h-42 auto-rows-fr items-center text-sm sm:h-51 sm:text-base">
+      <div className="grid grid-cols-[6rem_1fr] sm:grid-cols-[8rem_1fr]">
+        <ul className="grid h-28 auto-rows-fr items-center text-sm sm:h-34 sm:text-base">
           {ways.map((way) => (
             <li key={way}>{way}</li>
           ))}

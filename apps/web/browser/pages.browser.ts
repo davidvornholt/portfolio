@@ -40,8 +40,8 @@ const routes: ReadonlyArray<{
     heading: 'It ran for 46 hours.',
   },
   {
-    path: '/posts/short-prompt-beat-my-review-workflow',
-    heading: 'A 46-word prompt beat my code review workflow.',
+    path: '/posts/review-fix-versus-greptile',
+    heading: 'My review workflow fixed three times as many bugs as Greptile.',
   },
   {
     path: '/posts/cheap-ai-code-reviews',
@@ -111,10 +111,49 @@ test.describe('without JavaScript', () => {
   });
 });
 
+test('the review comparison changes its axes and describes each way of reviewing by pointer and keyboard', async ({
+  page,
+}) => {
+  await page.goto('/posts/review-fix-versus-greptile');
+  const figure = page.getByRole('figure').filter({
+    hasText: 'Share of the bugs that were fixed',
+  });
+  const slider = figure.getByRole('slider', { name: 'Way of reviewing' });
+  await expect(slider).toHaveAttribute(
+    'aria-valuetext',
+    'review-fix: 28 of 31 bugs, $7.65 per change',
+  );
+
+  await slider.focus();
+  await page.keyboard.press('Home');
+  await expect(slider).toHaveAttribute(
+    'aria-valuetext',
+    'Greptile Base: 9 of 31 bugs, $3.40 per change',
+  );
+  await expect(
+    figure.getByText('standard tier as the reviewer').filter({ visible: true }),
+  ).toBeVisible();
+
+  await figure.getByText('Output tokens', { exact: true }).first().click();
+  await figure.getByRole('radio', { name: 'All bugs' }).check({ force: true });
+  await expect(figure.getByText('Not shown, because')).toContainText(
+    'Greptile Base',
+  );
+
+  const box = await slider.boundingBox();
+  // The squares furthest to the right and to the left.
+  await slider.hover({ position: { x: (box?.width ?? 0) - 1, y: 1 } });
+  await expect(slider).toHaveAttribute(
+    'aria-valuetext',
+    'Short prompt, extra-high effort: 216 of 292 bugs, $18.41 per change',
+  );
+  expect(await scanWcag22AaViolations(page)).toEqual([]);
+});
+
 test('the review benchmark shows each serious bug by pointer, keyboard and button', async ({
   page,
 }) => {
-  await page.goto('/posts/short-prompt-beat-my-review-workflow');
+  await page.goto('/posts/review-fix-versus-greptile');
   const slider = page.getByRole('slider', { name: 'Serious bug' });
   const next = page.getByRole('button', { name: 'Next' });
 

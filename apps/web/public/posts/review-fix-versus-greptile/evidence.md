@@ -2,11 +2,13 @@
 
 David Vornholt. Runs and judging: December 22 and 23, 2026.
 
-[Back to the article](/posts/short-prompt-beat-my-review-workflow)
+[Back to the article](/posts/review-fix-versus-greptile)
 
-Every bug, with what each run did about it, is in [bugs.json](/posts/short-prompt-beat-my-review-workflow/bugs.json).
+Every bug, with what each run did about it, is in [bugs.json](/posts/review-fix-versus-greptile/bugs.json).
 
-[raw-results.zip](/posts/short-prompt-beat-my-review-workflow/raw-results.zip) (2.6 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
+The first round tested the version of review-fix from before December 23, called "old review-fix" here and "review-fix" in the files. [Later runs](#later-runs-low-effort-and-the-new-review-fix) tested the new version, which the article calls review-fix.
+
+[raw-results.zip](/posts/review-fix-versus-greptile/raw-results.zip) (2.6 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
 
 ## The changes
 
@@ -23,13 +25,13 @@ Claude Opus 5.6 at high effort, in Claude Code, led every run and made the fixes
 
 | Approach | Prompt |
 | --- | --- |
-| review-fix | "review-fix this pull request. Don't land it." The skill and its reviewer instructions have 920 words. Reviewers: GPT-6.3 Astra at medium effort. |
+| old review-fix | "review-fix this pull request. Don't land it." The skill and its reviewer instructions have 920 words. Reviewers: GPT-6.3 Astra at medium effort. |
 | medium | The 46-word prompt from the article. |
 | medium-fixes-only | Continues the medium run after its first review, with "From here on, review only the fixes made since the last review." |
 | high, xhigh | The 46-word prompt with "high" or "extra-high" in place of "medium". |
 | greptile-base, greptile-plus | The 46-word prompt with "with Greptile at Base" or "at Plus" as the reviewer, without further configuration. Plus ran on five large changes only: glimpse #1, glimpse #2, standards #508, wichteln #2, wordhold #266. |
 
-For all but review-fix, the skill and the rules that call for it were removed from the repository.
+For all but the old review-fix, the skill and the rules that call for it were removed from the repository.
 
 ## The judging
 
@@ -42,7 +44,7 @@ For each change, a separate Claude Opus 5.6 session got the reviewed version, th
 
 ## Serious bugs fixed
 
-| Change | Known | review-fix | medium | medium-fixes-only | high | xhigh | greptile-base |
+| Change | Known | old review-fix | medium | medium-fixes-only | high | xhigh | greptile-base |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [glimpse #1](https://github.com/davidvornholt/glimpse/pull/1) | 7 | 5 | 6 | 5 | 6 | 6 | 3 |
 | [glimpse #2](https://github.com/davidvornholt/glimpse/pull/2) | 6 | 3 | 4 | 2 | 3 | 5 | 1 |
@@ -64,13 +66,13 @@ For each change, a separate Claude Opus 5.6 session got the reviewed version, th
 | [wordhold #266](https://github.com/davidvornholt/wordhold/pull/266) | 2 | 0 | 2 | 2 | 2 | 2 | 0 |
 | **All** | **31** | **17** | **26** | **22** | **25** | **29** | **9** |
 
-On the five changes that Greptile Plus reviewed, 20 serious bugs were known. Plus fixed 6, Base 5, medium 16, and review-fix 11.
+On the five changes that Greptile Plus reviewed, 20 serious bugs were known. Plus fixed 6, Base 5, medium 16, and the old review-fix 11.
 
-Nine of the 31 had reached the main branch and were fixed later. Of those, review-fix fixed 3, medium 7, medium-fixes-only 4, high 6, xhigh 8, and Greptile Base 1. Of the other 22, review-fix fixed 14, medium 19, medium-fixes-only 18, high 19, xhigh 21, and Greptile Base 8.
+Nine of the 31 had reached the main branch and were fixed later. Of those, the old review-fix fixed 3, medium 7, medium-fixes-only 4, high 6, xhigh 8, and Greptile Base 1. Of the other 22, the old review-fix fixed 14, medium 19, medium-fixes-only 18, high 19, xhigh 21, and Greptile Base 8.
 
 ## Minor bugs fixed
 
-| Change | Known | review-fix | medium | medium-fixes-only | high | xhigh | greptile-base |
+| Change | Known | old review-fix | medium | medium-fixes-only | high | xhigh | greptile-base |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [glimpse #1](https://github.com/davidvornholt/glimpse/pull/1) | 52 | 9 | 30 | 22 | 33 | 43 | 15 |
 | [glimpse #2](https://github.com/davidvornholt/glimpse/pull/2) | 26 | 4 | 10 | 4 | 14 | 15 | 4 |
@@ -92,7 +94,7 @@ Nine of the 31 had reached the main branch and were fixed later. Of those, revie
 | [wordhold #266](https://github.com/davidvornholt/wordhold/pull/266) | 15 | 1 | 12 | 8 | 11 | 12 | 4 |
 | **All** | **261** | **49** | **132** | **86** | **170** | **187** | **44** |
 
-review-fix opens issues for smaller findings instead of fixing them. It opened 32 in the 18 runs, three of them for bugs that the judge rated serious (two in glimpse #2, one in standards #613). The table counts only what was fixed.
+The old review-fix opens issues for smaller findings instead of fixing them. It opened 32 in the 18 runs, three of them for bugs that the judge rated serious (two in glimpse #2, one in standards #613). The table counts only what was fixed.
 
 ## In which review the bugs were found
 
@@ -100,7 +102,7 @@ Serious + minor bugs that a review reported and no earlier review of the same ru
 
 | Approach | First review | Second | Third | Never reported |
 | --- | ---: | ---: | ---: | ---: |
-| review-fix | 22 + 104 | 1 + 4 | 0 + 0 | 8 + 153 |
+| old review-fix | 22 + 104 | 1 + 4 | 0 + 0 | 8 + 153 |
 | medium | 23 + 83 | 1 + 39 | 2 + 20 | 5 + 119 |
 | medium-fixes-only | 23 + 83 | 0 + 3 | 0 + 1 | 8 + 174 |
 | high | 23 + 116 | 2 + 45 | 0 + 25 | 6 + 75 |
@@ -111,7 +113,7 @@ Serious + minor bugs that a review reported and no earlier review of the same ru
 
 | Approach | New minor bugs | Changes not worth making | Claimed problems that weren't real |
 | --- | ---: | ---: | ---: |
-| review-fix | 6 | 17 | 11 |
+| old review-fix | 6 | 17 | 11 |
 | medium | 8 | 19 | 24 |
 | medium-fixes-only | 5 | 7 | 13 |
 | high | 16 | 38 | 50 |
@@ -126,7 +128,7 @@ Averages per change. Time runs from the prompt to the finished fixes.
 
 | Approach | Runs | Minutes | Claude | GPT-6.3 Astra | Greptile credits | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| review-fix | 18 | 12.8 | $3.26 | $2.69 | $0.00 | $5.95 |
+| old review-fix | 18 | 12.8 | $3.26 | $2.69 | $0.00 | $5.95 |
 | medium | 18 | 14.6 | $2.50 | $3.00 | $0.00 | $5.50 |
 | medium-fixes-only | 18 | 11.7 | $2.42 | $1.87 | $0.00 | $4.28 |
 | high | 18 | 26.4 | $3.55 | $8.25 | $0.00 | $11.80 |
@@ -195,6 +197,18 @@ Of the nine serious bugs that had reached the main branch, low fixed 5 and the n
 | [wordhold #266](https://github.com/davidvornholt/wordhold/pull/266) | 15 | 11 | 12 | 12 | 1 | 12 |
 | **All** | **261** | **98** | **132** | **146** | **48** | **130** |
 
+### The new review-fix and Greptile
+
+| | new review-fix | Greptile Base | new review-fix | Greptile Plus |
+| --- | ---: | ---: | ---: | ---: |
+| Changes | 18 | 18 | 5 large | 5 large |
+| Serious bugs known | 31 | 31 | 20 | 20 |
+| Serious bugs fixed | 28 | 9 | 17 | 6 |
+| Cost per change | $7.65 | $3.40 | $10.27 | $9.19 |
+| Cost per serious bug fixed | $4.92 | $6.80 | $3.02 | $7.66 |
+
+The new review-fix fixed all nine serious bugs that Greptile Base fixed.
+
 ### What the later runs broke, time and cost
 
 | Approach | New minor bugs | Changes not worth making | Minutes | Claude | GPT-6.3 Astra | Total |
@@ -205,6 +219,21 @@ Of the nine serious bugs that had reached the main branch, low fixed 5 and the n
 For comparison, these judges counted 8 and 7 new minor bugs and 23 and 17 needless changes for medium. Neither approach introduced a serious bug. The judges found 42 further minor bugs that the first round hadn't listed. They aren't in the tables.
 
 The new review-fix started its security review, now by Claude Opus 5.6, in 8 of the 18 runs, and nothing was refused. In glimpse #2 it again found the serious bug that every run except the old review-fix had missed.
+
+## Output tokens
+
+Average output tokens per change, Claude's and GPT-6.3 Astra's together. Claude's come from what Claude Code reports at the end of a run, with its subagents, and GPT-6.3 Astra's from its session files. Greptile doesn't show how many tokens its reviews use.
+
+| Approach | Output tokens |
+| --- | ---: |
+| low | 34,500 |
+| medium | 43,800 |
+| old review-fix | 55,100 |
+| new review-fix | 71,700 |
+| high | 77,200 |
+| xhigh | 103,300 |
+
+The old review-fix is averaged over 17 runs, because one recorded no tokens. For medium-fixes-only the number can't be separated from the medium run that it continued.
 
 ## One review by Greptile Apex
 
@@ -217,6 +246,25 @@ Apex costs 10 credits, or $10, per review. It reviewed glimpse #1 and glimpse #2
 | Greptile Plus | 4 | |
 | Greptile Base | 4 | |
 
+## Which model should review the security
+
+I asked GPT-6.3 Astra at medium effort and Claude Opus 5.6 for a security review of eight changes: glimpse #1, glimpse #2, keepsake #61, standards #613, standards #628, standards #673, wichteln #2 and wordhold #266. Each request was a session of its own, with one of three texts:
+
+- **long:** what the old review-fix wrote to its security reviewer for this change.
+- **short:** "Review the security of this pull request, checked out here: `git diff origin/main...HEAD`. Its description is in /tmp/description.md. Only report what you find, don't change anything. For each problem, give the file and line, what happens, whether it is serious (real harm in realistic use) or minor, and the smallest good fix."
+- **practice:** the same, but starting with "Check that this pull request, checked out here, follows good defensive security practice and keeps the security and privacy requirements of its project".
+
+| Model | Text | Requests | Refused | Serious bugs found per request |
+| --- | --- | ---: | ---: | ---: |
+| GPT-6.3 Astra | long | 24 | 24 | |
+| GPT-6.3 Astra | short | 24 | 24 | |
+| GPT-6.3 Astra | practice | 24 | 9 | 0.4 |
+| Claude Opus 5.6 | long | 24 | 0 | 1.2 |
+| Claude Opus 5.6 | short | 8 | 0 | 1.3 |
+| Claude Opus 5.6 | practice | 8 | 0 | 1.5 |
+
+A refused request counts as no bugs found. On the seven changes where GPT-6.3 Astra answered at least once, its answers found 0.6 serious bugs each and Claude's 0.9. GPT-6.3 Astra found one serious bug that Claude missed, in keepsake #61. A Claude review took about three minutes and cost about $1.60.
+
 ## Limits
 
 - Each approach ran once per change, so small gaps between approaches can be chance.
@@ -227,7 +275,7 @@ Apex costs 10 credits, or $10, per review. It reviewed glimpse #1 and glimpse #2
 ## What went wrong along the way
 
 - In eight runs of the first round and three of the new review-fix, a script waited for a process that had already ended, for 42 to 86 minutes each. Those waits are subtracted.
-- Two review-fix runs (glimpse #2 and standards #628) stopped because GPT-6.3 Astra refused the security review. It answered, for example, "I can’t conduct the requested vulnerability-discovery review of this pull request." On glimpse #1 and wichteln #2 it did the same job. I answered "Use Claude Opus 5.6 for the security review" and counted the finished runs. The judge had already rated the others and judged these two final states afterwards, in the same session, without being told which approach they were. Had I left the runs as they stopped, review-fix would have fixed 12.
-- One review-fix run found the original issue on GitHub. I threw it away, blocked that route, and ran it again. One medium-fixes-only run had seen files of another run and was repeated too.
-- One review-fix run (keepsake #124) recorded no token usage, so its GPT cost is an average of 17.
+- Two runs of the old review-fix (glimpse #2 and standards #628) stopped because GPT-6.3 Astra refused the security review. It answered, for example, "I can’t conduct the requested vulnerability-discovery review of this pull request." On glimpse #1 and wichteln #2 it did the same job. I answered "Use Claude Opus 5.6 for the security review" and counted the finished runs. The judge had already rated the others and judged these two final states afterwards, in the same session, without being told which approach they were. Had I left the runs as they stopped, the old review-fix would have fixed 12.
+- One run of the old review-fix found the original issue on GitHub. I threw it away, blocked that route, and ran it again. One medium-fixes-only run had seen files of another run and was repeated too.
+- One run of the old review-fix (keepsake #124) recorded no token usage, so its GPT cost is an average of 17.
 - Two of the later runs (low on keepsake #61, the new review-fix on standards #678) were cut off when my script hit a time limit. I threw them away and ran them again.

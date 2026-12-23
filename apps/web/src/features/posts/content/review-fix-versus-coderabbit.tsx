@@ -206,9 +206,10 @@ const ReviewFixVersusCodeRabbitBody = (): ReactNode => (
         can check my counting.
       </MDXParagraph>
       <MDXParagraph>
-        Update, December 2026: on 18 other changes, a{' '}
-        <MDXAnchor href="/posts/short-prompt-beat-my-review-workflow">
-          46-word prompt fixed more bugs than review-fix
+        Update, December 2026: I have rewritten review-fix and compared it with
+        another commercial reviewer. On 18 other changes, it{' '}
+        <MDXAnchor href="/posts/review-fix-versus-greptile">
+          fixed three times as many bugs as Greptile
         </MDXAnchor>
         .
       </MDXParagraph>

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'bun:test';
-import bugs from '../../../../../public/posts/short-prompt-beat-my-review-workflow/bugs.json' with {
+import bugs from '../../../../../public/posts/review-fix-versus-greptile/bugs.json' with {
   type: 'json',
 };
 import {
+  allBugs,
   foundByReview,
-  lowEffort,
-  partialRuns,
-  reviewBenchmark,
   seriousBugs,
+  type WayOfReviewing,
+  waysOfReviewing,
 } from './review-benchmark-data';
 
 const serious = bugs.filter((bug) => bug.severity === 'serious');
@@ -17,26 +17,36 @@ const counted = [...serious, ...small];
 describe('the review benchmark', () => {
   it('draws the counts that the published list of bugs gives', () => {
     expect(serious).toHaveLength(seriousBugs);
-    for (const way of reviewBenchmark) {
-      const fixedBy = (list: typeof bugs): number =>
-        list.filter((bug) => bug.result[way.key] === 'fixed').length;
-      expect<number>(way.fixed).toBe(fixedBy(serious));
-      expect<number>(way.useful).toBe(fixedBy(counted));
+    expect(counted).toHaveLength(allBugs);
+    const ways: ReadonlyArray<WayOfReviewing> = waysOfReviewing;
+    // One review by Apex found its bugs, and the list says only what was fixed.
+    for (const way of ways.filter(({ key }) => key !== 'greptile-apex')) {
+      const share = (
+        list: typeof bugs,
+      ): Readonly<{ count: number; of: number }> => {
+        const results = list.flatMap((bug) => {
+          const result = { ...bug.result, ...bug.laterResult };
+          return way.key in result
+            ? [result[way.key as keyof typeof result]]
+            : [];
+        });
+        return {
+          count: results.filter((result) => result === 'fixed').length,
+          of: results.length,
+        };
+      };
+      expect(way.serious).toEqual(share(serious));
+      expect(way.all).toEqual(share(counted));
     }
   });
 
-  it('draws the count for low effort that the later judge gave', () => {
-    const fixed = serious.filter((bug) => bug.laterResult.low === 'fixed');
-    expect(fixed).toHaveLength(lowEffort.fixed);
-  });
-
-  it('draws the share that Greptile Plus fixed of the bugs in its changes', () => {
-    const [plus] = partialRuns;
-    const known = serious.filter((bug) => plus.key in bug.result);
-    expect(known).toHaveLength(plus.known);
-    expect(
-      known.filter((bug) => bug.result[plus.key] === 'fixed'),
-    ).toHaveLength(plus.bugs);
+  it('is right that review-fix fixed every serious bug that Greptile fixed', () => {
+    const onlyGreptile = serious.filter(
+      (bug) =>
+        bug.result['greptile-base'] === 'fixed' &&
+        bug.laterResult['new-review-fix'] !== 'fixed',
+    );
+    expect(onlyGreptile).toEqual([]);
   });
 
   it('draws in which review the published list says a bug was found', () => {

@@ -197,10 +197,11 @@ const CheapAiCodeReviewsBody = (): ReactNode => (
           in November
         </MDXAnchor>{' '}
         and{' '}
-        <MDXAnchor href="/posts/short-prompt-beat-my-review-workflow">
+        <MDXAnchor href="/posts/review-fix-versus-greptile">
           in December
         </MDXAnchor>
-        . Medium held up both times. The workflow around it didn’t.
+        . Medium held up both times. The workflow around it didn’t, so I rewrote
+        it.
       </MDXParagraph>
     </MDXSection>
 

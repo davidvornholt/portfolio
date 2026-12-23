@@ -1,101 +1,153 @@
 /**
- * What each way of reviewing did over the 18 changes. `fixed` counts serious
- * bugs, and `minutes` and `dollars` are averages for one change. `useful`
- * counts the serious and small bugs it fixed, and `noise` the claimed
- * problems that weren't real, the needless changes and the bugs it caused.
- * `key` is its name in bugs.json. The counts for each change and the prices
- * behind them are in
- * public/posts/short-prompt-beat-my-review-workflow/evidence.md.
+ * What each way of reviewing did over the 18 changes. The counts for each
+ * change, and where the averages come from, are in
+ * public/posts/review-fix-versus-greptile/evidence.md.
  */
-export const reviewBenchmark = [
+
+/** The serious bugs known in the 18 changes, and all bugs known in them. */
+export const seriousBugs = 31;
+export const allBugs = 292;
+
+type Share = Readonly<{ count: number; of: number }>;
+
+export type WayOfReviewing = Readonly<{
+  /** Its name in bugs.json. */
+  key: string;
+  name: string;
+  /** Next to its square in the chart. */
+  label: string;
+  about: string;
+  family: 'review-fix' | 'prompt' | 'greptile';
+  serious: Share;
+  /** Serious and small bugs, or null when only the serious ones were counted. */
+  all: Share | null;
+  /** Averages for one change. Null is what isn't known. */
+  dollars: number;
+  minutes: number | null;
+  outputTokens: number | null;
+}>;
+
+export const waysOfReviewing = [
+  {
+    key: 'new-review-fix',
+    name: 'review-fix',
+    label: 'review-fix',
+    about:
+      'My workflow since December 23. One reviewer reads the whole change, up to three times, and Claude checks the security of risky changes.',
+    family: 'review-fix',
+    serious: { count: 28, of: seriousBugs },
+    all: { count: 174, of: allBugs },
+    dollars: 7.65,
+    minutes: 17.1,
+    outputTokens: 71_700,
+  },
   {
     key: 'review-fix',
-    name: 'review-fix, my workflow',
-    shortName: 'review-fix',
-    fixed: 17,
-    minutes: 13,
+    name: 'review-fix before December 23',
+    label: 'Old review-fix',
+    about:
+      'Several specialised reviewers read the change once. After that, they read only the fixes.',
+    family: 'review-fix',
+    serious: { count: 17, of: seriousBugs },
+    all: { count: 66, of: allBugs },
     dollars: 5.95,
-    useful: 66,
-    noise: 34,
+    minutes: 12.8,
+    outputTokens: 55_100,
+  },
+  {
+    key: 'low',
+    name: 'Short prompt, low effort',
+    label: 'Low',
+    about: 'The 46-word prompt, with GPT-6.3 Astra reviewing at low effort.',
+    family: 'prompt',
+    serious: { count: 19, of: seriousBugs },
+    all: { count: 117, of: allBugs },
+    dollars: 4.09,
+    minutes: 11.1,
+    outputTokens: 34_500,
   },
   {
     key: 'medium',
     name: 'Short prompt, medium effort',
-    shortName: 'Medium',
-    fixed: 26,
-    minutes: 15,
+    label: 'Medium',
+    about: 'The 46-word prompt, with GPT-6.3 Astra reviewing at medium effort.',
+    family: 'prompt',
+    serious: { count: 26, of: seriousBugs },
+    all: { count: 158, of: allBugs },
     dollars: 5.5,
-    useful: 158,
-    noise: 51,
-  },
-  {
-    key: 'medium-fixes-only',
-    name: 'The same, but later reviews read only the fixes',
-    shortName: 'Fixes only',
-    fixed: 22,
-    minutes: 12,
-    dollars: 4.28,
-    useful: 108,
-    noise: 25,
+    minutes: 14.6,
+    outputTokens: 43_800,
   },
   {
     key: 'high',
     name: 'Short prompt, high effort',
-    shortName: 'High',
-    fixed: 25,
-    minutes: 26,
+    label: 'High',
+    about: 'The 46-word prompt, with GPT-6.3 Astra reviewing at high effort.',
+    family: 'prompt',
+    serious: { count: 25, of: seriousBugs },
+    all: { count: 195, of: allBugs },
     dollars: 11.8,
-    useful: 195,
-    noise: 104,
+    minutes: 26.4,
+    outputTokens: 77_200,
   },
   {
     key: 'xhigh',
     name: 'Short prompt, extra-high effort',
-    shortName: 'Extra-high',
-    fixed: 29,
-    minutes: 40,
+    label: 'Extra-high',
+    about:
+      'The 46-word prompt, with GPT-6.3 Astra reviewing at extra-high effort.',
+    family: 'prompt',
+    serious: { count: 29, of: seriousBugs },
+    all: { count: 216, of: allBugs },
     dollars: 18.41,
-    useful: 216,
-    noise: 82,
+    minutes: 39.6,
+    outputTokens: 103_300,
   },
   {
     key: 'greptile-base',
     name: 'Greptile Base',
-    shortName: 'Greptile',
-    fixed: 9,
-    minutes: 12,
+    label: 'Greptile Base',
+    about: 'The short prompt with Greptile’s standard tier as the reviewer.',
+    family: 'greptile',
+    serious: { count: 9, of: seriousBugs },
+    all: { count: 53, of: allBugs },
     dollars: 3.4,
-    useful: 53,
-    noise: 7,
+    minutes: 11.7,
+    outputTokens: null,
   },
-] as const;
-
-export type ReviewKey = (typeof reviewBenchmark)[number]['key'];
-
-/**
- * The short prompt at low effort. It ran later with another judge, so only the
- * price chart shows it. bugs.json has its results under `laterResult`.
- */
-export const lowEffort = { key: 'low', fixed: 19, dollars: 4.09 } as const;
-
-/** The serious bugs known in the 18 changes. */
-export const seriousBugs = 31;
-
-/**
- * The Greptile tiers that ran on only some of the changes. `known` counts the
- * serious bugs in those. Plus fixed its bugs in up to three reviews. Apex only
- * found them, in one review of each change.
- */
-export const partialRuns = [
-  { key: 'greptile-plus', bugs: 6, known: 20, dollars: 9.19 },
-  { key: 'greptile-apex', bugs: 6, known: 13, dollars: 10 },
-] as const;
+  {
+    key: 'greptile-plus',
+    name: 'Greptile Plus',
+    label: 'Greptile Plus*',
+    about:
+      'Greptile’s deeper tier. It ran on only five of the larger changes, so it is measured on their bugs.',
+    family: 'greptile',
+    serious: { count: 6, of: 20 },
+    all: { count: 30, of: 160 },
+    dollars: 9.19,
+    minutes: 18.8,
+    outputTokens: null,
+  },
+  {
+    key: 'greptile-apex',
+    name: 'Greptile Apex',
+    label: 'Greptile Apex*',
+    about:
+      'Greptile’s deepest tier. It reviewed only two changes, once each, and nothing was fixed. This counts what it found.',
+    family: 'greptile',
+    serious: { count: 6, of: 13 },
+    all: null,
+    dollars: 10,
+    minutes: null,
+    outputTokens: null,
+  },
+] as const satisfies ReadonlyArray<WayOfReviewing>;
 
 /** The bugs that the first, second and third review found. */
 export const foundByReview = [
   {
     key: 'review-fix',
-    name: 'review-fix',
+    name: 'Old review-fix',
     first: { serious: 22, small: 104 },
     second: { serious: 1, small: 4 },
     third: { serious: 0, small: 0 },
@@ -116,5 +168,9 @@ export const foundByReview = [
   },
 ] as const;
 
-/** The words an agent reads: review-fix with its reviewers, and the prompt. */
-export const instructionWords = { workflow: 920, prompt: 46 } as const;
+/** The words an agent reads: each review-fix with its reviewers' instructions, and the prompt. */
+export const instructionWords = {
+  oldWorkflow: 920,
+  newWorkflow: 253,
+  prompt: 46,
+} as const;

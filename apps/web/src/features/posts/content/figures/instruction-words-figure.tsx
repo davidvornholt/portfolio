@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { instructionWords } from './review-benchmark-data';
 
-// The prompt's 46 words fill exactly one row, and the workflow's fill twenty.
+// The prompt's 46 words fill exactly one row, and the old workflow's fill twenty.
 const wordsPerRow = instructionWords.prompt;
 const square = 0.72;
 
@@ -23,30 +23,28 @@ const Words = ({ words }: { readonly words: number }): ReactNode => {
   );
 };
 
-/** The two sets of instructions, one square for each word. */
+const instructions = [
+  {
+    name: 'review-fix before December 23',
+    words: instructionWords.oldWorkflow,
+  },
+  { name: 'The short prompt', words: instructionWords.prompt },
+  { name: 'review-fix now', words: instructionWords.newWorkflow },
+] as const;
+
+/** Each set of instructions, one square for each word. */
 export const InstructionWordsFigure = (): ReactNode => (
   <dl className="grid gap-7">
-    <div>
-      <dt className="flex items-baseline justify-between gap-4">
-        <span>The short prompt</span>
-        <span className="shrink-0 font-bold tabular-nums">
-          {instructionWords.prompt} words
-        </span>
-      </dt>
-      <dd>
-        <Words words={instructionWords.prompt} />
-      </dd>
-    </div>
-    <div>
-      <dt className="flex items-baseline justify-between gap-4">
-        <span>review-fix, my workflow</span>
-        <span className="shrink-0 font-bold tabular-nums">
-          {instructionWords.workflow} words
-        </span>
-      </dt>
-      <dd>
-        <Words words={instructionWords.workflow} />
-      </dd>
-    </div>
+    {instructions.map(({ name, words }) => (
+      <div key={name}>
+        <dt className="flex items-baseline justify-between gap-4">
+          <span>{name}</span>
+          <span className="shrink-0 font-bold tabular-nums">{words} words</span>
+        </dt>
+        <dd>
+          <Words words={words} />
+        </dd>
+      </div>
+    ))}
   </dl>
 );

@@ -1,12 +1,18 @@
 import type { ReactNode } from 'react';
-import bugs from '../../../../../public/posts/short-prompt-beat-my-review-workflow/bugs.json' with {
+import bugs from '../../../../../public/posts/review-fix-versus-greptile/bugs.json' with {
   type: 'json',
 };
-import { reviewBenchmark } from './review-benchmark-data';
 import { type SeriousBug, SeriousBugExplorer } from './serious-bug-explorer';
 
 // A bug that shows the difference and needs no knowledge of the project.
 const firstShown = 'The unwrapped cookie holds only the year, not the person';
+
+const ways = [
+  { name: 'review-fix', key: 'new-review-fix' },
+  { name: 'Short prompt', key: 'medium' },
+  { name: 'Old review-fix', key: 'review-fix' },
+  { name: 'Greptile', key: 'greptile-base' },
+] as const;
 
 const outcomes = { fixed: 'fixed', partly: 'partly', open: 'open' } as const;
 
@@ -31,7 +37,11 @@ const seriousBugs: ReadonlyArray<SeriousBug> = bugs
     whatHappens: bug.whatHappens,
     pullRequest: pullRequestName(bug.pullRequest),
     reachedMain: Array.isArray(bug.origin),
-    outcomes: reviewBenchmark.map((way) => outcomeOf(bug.result[way.key])),
+    outcomes: ways.map(({ key }) =>
+      outcomeOf(
+        key === 'new-review-fix' ? bug.laterResult[key] : bug.result[key],
+      ),
+    ),
   }))
   .sort(
     (one, other) =>
@@ -43,7 +53,7 @@ const seriousBugs: ReadonlyArray<SeriousBug> = bugs
 export const SeriousBugGrid = (): ReactNode => (
   <SeriousBugExplorer
     bugs={seriousBugs}
-    ways={reviewBenchmark.map((way) => way.shortName)}
+    ways={ways.map((way) => way.name)}
     startAt={Math.max(
       0,
       seriousBugs.findIndex((bug) => bug.title === firstShown),

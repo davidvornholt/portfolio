@@ -329,7 +329,7 @@ export const ReviewComparisonChart = (): ReactNode => {
             className="absolute inset-0 m-0 size-full cursor-pointer touch-pan-y opacity-0"
           />
         </div>
-        <div className="mt-3 min-h-15 text-muted-foreground sm:min-h-10 text-sm leading-snug">
+        <div className="mt-3 min-h-15 text-muted-foreground text-sm leading-snug sm:min-h-10">
           <p>{starNote(placed)}</p>
           <p>{missingNote(placed)}</p>
         </div>

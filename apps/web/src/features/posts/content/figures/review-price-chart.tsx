@@ -101,7 +101,7 @@ const points: ReadonlyArray<Point> = [
 const labels: Readonly<Record<PointKey, Label>> = {
   low: { text: 'Low', x: -0.9, y: 0.35, anchor: 'end' },
   'review-fix': { text: 'review-fix', x: 0.9, y: 0.35, anchor: 'start' },
-  medium: { text: 'Medium effort', x: -0.4, y: -0.9, anchor: 'start' },
+  medium: { text: 'Medium', x: -0.4, y: -0.9, anchor: 'start' },
   'medium-fixes-only': {
     text: 'Fixes only',
     x: -0.9,
@@ -124,8 +124,8 @@ const labels: Readonly<Record<PointKey, Label>> = {
   },
   'greptile-base': {
     text: 'Greptile Base',
-    x: 0.9,
-    y: 0.35,
+    x: -0.4,
+    y: -0.9,
     anchor: 'start',
   },
 };

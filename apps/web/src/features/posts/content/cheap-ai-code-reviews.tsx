@@ -192,11 +192,15 @@ const CheapAiCodeReviewsBody = (): ReactNode => (
         the work, and that is no longer always Astra.
       </MDXParagraph>
       <MDXParagraph>
-        Update, December 2026: I have now{' '}
+        Update, December 2026: I have now compared the effort levels twice,{' '}
+        <MDXAnchor href="https://github.com/davidvornholt/standards/pull/581">
+          in November
+        </MDXAnchor>{' '}
+        and{' '}
         <MDXAnchor href="/posts/short-prompt-beat-my-review-workflow">
-          compared the effort levels
+          in December
         </MDXAnchor>
-        . Medium held up. The workflow around it didn’t.
+        . Medium held up both times. The workflow around it didn’t.
       </MDXParagraph>
     </MDXSection>
 

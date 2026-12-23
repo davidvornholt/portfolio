@@ -179,12 +179,13 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         <ReviewPriceChart />
       </PostFigure>
       <MDXParagraph>
-        When I{' '}
-        <MDXAnchor href="/posts/cheap-ai-code-reviews">
-          settled on medium in September
-        </MDXAnchor>
-        , I wrote that it was a choice and not a result. Now it is closer to a
-        result.
+        This matches a smaller test from November. I had{' '}
+        <MDXAnchor href="https://github.com/davidvornholt/standards/pull/581">
+          compared medium and high
+        </MDXAnchor>{' '}
+        with an earlier version of Astra, which reviewed 15 older changes with
+        29 serious bugs and fixed nothing. Medium found 74% of the bugs in a
+        single review and high 72%, at twice the price.
       </MDXParagraph>
     </MDXSection>
 

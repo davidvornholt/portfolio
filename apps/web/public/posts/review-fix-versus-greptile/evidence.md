@@ -8,7 +8,7 @@ Every bug, with what each run did about it, is in [bugs.json](/posts/review-fix-
 
 The first round tested the version of review-fix from before December 23, called "old review-fix" here and "review-fix" in the files. [Later runs](#later-runs-low-effort-and-the-new-review-fix) tested the new version, which the article calls review-fix.
 
-[raw-results.zip](/posts/review-fix-versus-greptile/raw-results.zip) (2.6 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
+[raw-results.zip](/posts/review-fix-versus-greptile/raw-results.zip) (2.9 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
 
 ## The changes
 
@@ -245,6 +245,28 @@ Apex costs 10 credits, or $10, per review. It reviewed glimpse #1 and glimpse #2
 | GPT-6.3 Astra at medium effort (medium) | 6 | $2.70 |
 | Greptile Plus | 4 | |
 | Greptile Base | 4 | |
+
+## A fourth review
+
+GPT-6.3 Astra at medium effort reviewed the final state of each medium run once more, with the instructions of that run's last review. A Claude Opus 5.6 session checked every finding against the code. The fourth review found no serious bug. It reported 44 minor bugs, 47 things not worth changing and 12 problems that weren't real. It took 2.5 minutes and cost $1.37 per change.
+
+## Claude Opus 5.6 as the first reviewer
+
+Claude Opus 5.6 at medium effort reviewed all 18 changes as they were opened, with the instructions that GPT-6.3 Astra had got for the first review of the medium run. Another Claude Opus 5.6 session compared the two reviews of each change without being told who wrote which.
+
+| | GPT-6.3 Astra | Claude Opus 5.6 |
+| --- | ---: | ---: |
+| Serious bugs found, of 31 | 23 | 23 |
+| Of these, missed by the other | 3 | 3 |
+| Minor bugs found, of 261 | 84 | 62 |
+| Serious bugs not in the list | 0 | 1 |
+| Minor bugs not in the list | 3 | 11 |
+| New findings not worth changing | 25 | 31 |
+| New findings that weren't real | 2 | 2 |
+| Minutes per change | 1.9 | 3.6 |
+| Cost per change | $1.15 | $1.70 |
+
+The list comes from the first round, in which GPT-6.3 Astra and Greptile did most of the reviewing. Together, the two reviews found 26 of the 31 serious bugs. The three reviews of the medium run also found 26. The new serious bug is [in keepsake #61](https://github.com/davidvornholt/keepsake/pull/61): a change handed over while another is being edited pays for that one.
 
 ## Which model should review the security
 

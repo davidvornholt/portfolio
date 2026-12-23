@@ -5,6 +5,7 @@ import bugs from '../../../../../public/posts/short-prompt-beat-my-review-workfl
 import {
   foundByReview,
   lowEffort,
+  partialRuns,
   reviewBenchmark,
   seriousBugs,
 } from './review-benchmark-data';
@@ -27,6 +28,15 @@ describe('the review benchmark', () => {
   it('draws the count for low effort that the later judge gave', () => {
     const fixed = serious.filter((bug) => bug.laterResult.low === 'fixed');
     expect(fixed).toHaveLength(lowEffort.fixed);
+  });
+
+  it('draws the share that Greptile Plus fixed of the bugs in its changes', () => {
+    const [plus] = partialRuns;
+    const known = serious.filter((bug) => plus.key in bug.result);
+    expect(known).toHaveLength(plus.known);
+    expect(
+      known.filter((bug) => bug.result[plus.key] === 'fixed'),
+    ).toHaveLength(plus.bugs);
   });
 
   it('draws in which review the published list says a bug was found', () => {

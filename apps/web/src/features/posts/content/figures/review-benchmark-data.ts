@@ -81,6 +81,16 @@ export const lowEffort = { key: 'low', fixed: 19, dollars: 4.09 } as const;
 /** The serious bugs known in the 18 changes. */
 export const seriousBugs = 31;
 
+/**
+ * The Greptile tiers that ran on only some of the changes. `known` counts the
+ * serious bugs in those. Plus fixed its bugs in up to three reviews. Apex only
+ * found them, in one review of each change.
+ */
+export const partialRuns = [
+  { key: 'greptile-plus', bugs: 6, known: 20, dollars: 9.19 },
+  { key: 'greptile-apex', bugs: 6, known: 13, dollars: 10 },
+] as const;
+
 /** The bugs that the first, second and third review found. */
 export const foundByReview = [
   {

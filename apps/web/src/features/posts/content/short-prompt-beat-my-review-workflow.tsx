@@ -173,8 +173,8 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         as much. Three bugs in single runs can also be luck.
       </MDXParagraph>
       <PostFigure
-        title="Serious bugs fixed, by price"
-        caption="Higher is better, and further left is cheaper. The line joins the short prompt at its four efforts. Low ran later and had another judge, who counted 27 for medium instead of 26."
+        title="Share of serious bugs fixed, by price"
+        caption="Higher is better, and further left is cheaper. The line joins the short prompt at its four efforts. Low ran later and had another judge, who counted 27 for medium instead of 26. Hollow squares are Greptile tiers that reviewed only a few of the larger changes: Plus five, and Apex two. Apex reviewed each once and fixed nothing, so its square shows what it found."
       >
         <ReviewPriceChart />
       </PostFigure>
@@ -235,8 +235,7 @@ const ShortPromptBeatMyReviewWorkflowBody = (): ReactNode => (
         On the same 18 changes, the new version fixed 28 of the 31 serious bugs,
         one more than the short prompt got from the same judge. For $7.65 per
         change instead of $5.50, I also get the security review, the cleanup and
-        the table. I wrote it after I had seen these bugs, which gave it an
-        advantage.
+        the table.
       </MDXParagraph>
       <MDXParagraph>
         In my experience, those 900 words helped older models, which reviewed

@@ -14,8 +14,8 @@ export type WayOfReviewing = Readonly<{
   /** Its name in bugs.json. */
   key: string;
   name: string;
-  /** Next to its square in the chart. */
-  label: string;
+  /** Next to its square in the chart, one entry for each line. */
+  label: ReadonlyArray<string>;
   about: string;
   /** What the star in its label stands for. */
   starNote?: string;
@@ -33,9 +33,9 @@ export const waysOfReviewing = [
   {
     key: 'new-review-fix',
     name: 'review-fix',
-    label: 'review-fix',
+    label: ['review-fix', 'GPT-6.3 Astra, medium'],
     about:
-      'My workflow since December 23. One reviewer reads the whole change, up to three times, and Claude checks the security of risky changes.',
+      'My workflow since December 23. GPT-6.3 Astra reads the whole change at medium effort, up to three times, and Claude checks the security of risky changes.',
     family: 'review-fix',
     serious: { count: 28, of: seriousBugs },
     all: { count: 174, of: allBugs },
@@ -46,9 +46,9 @@ export const waysOfReviewing = [
   {
     key: 'review-fix-claude-second',
     name: 'review-fix with Opus as second reviewer',
-    label: 'review-fix + Opus',
+    label: ['review-fix', 'Astra, then Opus 5.6'],
     about:
-      'The same workflow, but Claude Opus 5.6 does the second review instead of GPT-6.3 Astra.',
+      'The same workflow, but Claude Opus 5.6 does the second review instead of GPT-6.3 Astra, also at medium effort.',
     family: 'review-fix',
     serious: { count: 26, of: seriousBugs },
     all: { count: 161, of: allBugs },
@@ -59,9 +59,9 @@ export const waysOfReviewing = [
   {
     key: 'review-fix',
     name: 'review-fix before December 23',
-    label: 'Old review-fix',
+    label: ['Old review-fix', 'GPT-6.3 Astra, medium'],
     about:
-      'Several specialised reviewers read the change once. After that, they read only the fixes.',
+      'Several specialised reviewers, all GPT-6.3 Astra at medium effort, read the change once. After that, they read only the fixes.',
     family: 'review-fix',
     serious: { count: 17, of: seriousBugs },
     all: { count: 66, of: allBugs },
@@ -72,7 +72,7 @@ export const waysOfReviewing = [
   {
     key: 'low',
     name: 'Short prompt, low effort',
-    label: 'Low',
+    label: ['GPT-6.3 Astra, low'],
     about: 'The 46-word prompt, with GPT-6.3 Astra reviewing at low effort.',
     family: 'prompt',
     serious: { count: 19, of: seriousBugs },
@@ -84,7 +84,7 @@ export const waysOfReviewing = [
   {
     key: 'medium',
     name: 'Short prompt, medium effort',
-    label: 'Medium',
+    label: ['GPT-6.3 Astra, medium'],
     about: 'The 46-word prompt, with GPT-6.3 Astra reviewing at medium effort.',
     family: 'prompt',
     serious: { count: 26, of: seriousBugs },
@@ -96,7 +96,7 @@ export const waysOfReviewing = [
   {
     key: 'high',
     name: 'Short prompt, high effort',
-    label: 'High',
+    label: ['GPT-6.3 Astra, high'],
     about: 'The 46-word prompt, with GPT-6.3 Astra reviewing at high effort.',
     family: 'prompt',
     serious: { count: 25, of: seriousBugs },
@@ -108,7 +108,7 @@ export const waysOfReviewing = [
   {
     key: 'xhigh',
     name: 'Short prompt, extra-high effort',
-    label: 'Extra-high',
+    label: ['GPT-6.3 Astra, extra-high'],
     about:
       'The 46-word prompt, with GPT-6.3 Astra reviewing at extra-high effort.',
     family: 'prompt',
@@ -121,7 +121,7 @@ export const waysOfReviewing = [
   {
     key: 'fable',
     name: 'Short prompt, Fable 5.2',
-    label: 'Fable 5.2',
+    label: ['Fable 5.2, medium'],
     about:
       'The 46-word prompt, with Claude Fable 5.2 reviewing at medium effort instead of GPT-6.3 Astra.',
     family: 'fable',
@@ -134,7 +134,7 @@ export const waysOfReviewing = [
   {
     key: 'greptile-base',
     name: 'Greptile Base',
-    label: 'Greptile Base',
+    label: ['Greptile Base'],
     about: 'The short prompt with Greptile’s standard tier as the reviewer.',
     family: 'greptile',
     serious: { count: 9, of: seriousBugs },
@@ -146,7 +146,7 @@ export const waysOfReviewing = [
   {
     key: 'greptile-plus',
     name: 'Greptile Plus',
-    label: 'Greptile Plus*',
+    label: ['Greptile Plus*'],
     about:
       'Greptile’s deeper tier. It ran on only five of the larger changes, so it is measured on their bugs.',
     starNote: 'Greptile Plus reviewed only five of the 18 changes.',
@@ -160,7 +160,7 @@ export const waysOfReviewing = [
   {
     key: 'greptile-apex',
     name: 'Greptile Apex',
-    label: 'Greptile Apex*',
+    label: ['Greptile Apex*'],
     about:
       'Greptile’s deepest tier. It reviewed only two changes, once each, and nothing was fixed. This counts what it found.',
     starNote: 'Greptile Apex reviewed only two, and nothing was fixed.',

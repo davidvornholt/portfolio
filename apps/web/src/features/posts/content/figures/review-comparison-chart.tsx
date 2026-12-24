@@ -10,10 +10,12 @@ import {
   type Counted,
   type Geometry,
   geometries,
+  lineHeight,
   type Measure,
   measures,
   type PlacedWay,
   placeWays,
+  ring,
   shareMarks,
   xOf,
   yOf,
@@ -23,7 +25,6 @@ const changes = 18;
 // Distances and sizes, as multiples of the font size.
 const markLine = 1.5;
 const axisTitleLine = 3;
-const ring = 0.35;
 // Around the letters, so that a line behind them doesn't cross them out.
 const halo = 5;
 // Around a square, so that two that touch don't look like one.
@@ -46,6 +47,32 @@ const squareClasses = {
   fable: 'fill-muted-foreground stroke-muted-foreground',
   greptile: 'fill-background stroke-foreground',
 } as const satisfies Record<WayOfReviewing['family'], string>;
+
+const familyNames = [
+  ['review-fix', 'review-fix'],
+  ['prompt', 'Short prompt'],
+  ['greptile', 'Greptile'],
+] as const satisfies ReadonlyArray<readonly [WayOfReviewing['family'], string]>;
+
+const Legend = (): ReactNode => (
+  <ul className="mb-4 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+    {familyNames.map(([family, name]) => (
+      <li key={family} className="flex items-center gap-2">
+        <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3">
+          <rect
+            x={1}
+            y={1}
+            width={10}
+            height={10}
+            strokeWidth={2}
+            className={squareClasses[family]}
+          />
+        </svg>
+        {name}
+      </li>
+    ))}
+  </ul>
+);
 
 const dollars = (amount: number): string => `$${amount.toFixed(2)}`;
 
@@ -100,6 +127,15 @@ const Axes = ({
   );
 };
 
+const lineClass = (way: WayOfReviewing, line: number): string => {
+  if (line > 0) {
+    return 'fill-muted-foreground';
+  }
+  return way.key === 'new-review-fix'
+    ? 'fill-foreground font-bold'
+    : 'fill-foreground';
+};
+
 const Drawing = ({
   geometry,
   measure,
@@ -129,20 +165,23 @@ const Drawing = ({
     {placed.map(({ way, label }) => (
       <text
         key={way.key}
-        x={label.x + label.width * anchors[label.anchor]}
-        y={label.y + label.height / 2}
         fontSize={geometry.font}
         textAnchor={label.anchor}
         paintOrder="stroke"
         strokeWidth={halo}
         dominantBaseline="central"
-        className={
-          way.key === 'new-review-fix'
-            ? 'fill-foreground stroke-background font-bold'
-            : 'fill-foreground stroke-background'
-        }
+        className="stroke-background"
       >
-        {way.label}
+        {label.lines.map((line, index) => (
+          <tspan
+            key={line}
+            x={label.x + label.width * anchors[label.anchor]}
+            y={label.y + (index + anchors.middle) * lineHeight * geometry.font}
+            className={lineClass(way, index)}
+          >
+            {line}
+          </tspan>
+        ))}
       </text>
     ))}
     {placed.map(({ way, square }) => (
@@ -366,6 +405,7 @@ export const ReviewComparisonChart = (): ReactNode => {
           onChange={setCounted}
         />
       </div>
+      <Legend />
       {plot('medium')}
       {plot('narrow')}
     </div>

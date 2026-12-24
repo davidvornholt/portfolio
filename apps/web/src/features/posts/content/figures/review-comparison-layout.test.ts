@@ -25,7 +25,7 @@ describe('the review comparison chart', () => {
       expect(placed.length).toBeGreaterThan(0);
       const covered = placed.flatMap(({ way, label }) => [
         ...(label.x < geometry.left || label.x + label.width > geometry.width
-          ? [`${way.label} leaves the drawing`]
+          ? [`${way.key} leaves the drawing`]
           : []),
         ...placed
           .filter(
@@ -33,7 +33,7 @@ describe('the review comparison chart', () => {
               other.way !== way &&
               (overlap(label, other.label) || overlap(label, other.square)),
           )
-          .map((other) => `${way.label} covers ${other.way.label}`),
+          .map((other) => `${way.key} covers ${other.way.key}`),
       ]);
       expect({ width: geometry.width, measure, counted, covered }).toEqual({
         width: geometry.width,

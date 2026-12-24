@@ -52,10 +52,9 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
         caption={
           <>
             Higher is better, and further left takes less. Point at a square for
-            its details. Black is review-fix and white is Greptile. Grey is a
-            short prompt, which I explain below: on the line with GPT-6.3 Astra
-            at four efforts, and next to it with Claude Fable 5.2. Prices are
-            what a run would have cost without a subscription.{' '}
+            its details. The labels name the model that reviewed and its
+            reasoning effort, or Greptile’s tier. I explain the short prompt
+            below. Prices are what a run would have cost without a subscription.{' '}
             <MDXAnchor href={evidence}>The numbers for each change</MDXAnchor>.
           </>
         }

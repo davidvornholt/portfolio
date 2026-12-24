@@ -2,12 +2,7 @@ import { scanWcag22AaViolations } from '@davidvornholt/browser-testing/axe';
 import { mobileDeviceTag } from '@davidvornholt/browser-testing/playwright-config';
 import { expect, test } from './test';
 
-// The key under the chart dims every mark but its own. The dimming is drawn by
-// the stylesheet, which reads `aria-pressed` from the key that is held.
-test('the chart opens its numbers as a table, and a key under it is held by a press and released by the next', async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('the chart opens its numbers as a table', async ({ page }) => {
   await page.goto('/');
   await page.getByText('Show the numbers as a table').click();
   await expect(page.getByRole('table')).toBeVisible();
@@ -15,7 +10,17 @@ test('the chart opens its numbers as a table, and a key under it is held by a pr
     page.getByRole('rowheader', { name: 'All thirteen weeks' }),
   ).toBeVisible();
   expect(await scanWcag22AaViolations(page)).toEqual([]);
+});
 
+// The key under the chart dims every mark but its own. The dimming is drawn by
+// the stylesheet, which reads `aria-pressed` from the key that is held. This
+// stays apart from the scan above, which is slow with the table open and can
+// leave the pointer on a key.
+test('a key under the chart is held by a press and released by the next', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
   const failed = page.locator('button[data-legend="f"]');
   const passed = page.locator('button[data-legend="p"]');
   const colorOfPassed = (): Promise<string> =>

@@ -154,12 +154,10 @@ test('the review comparison changes its axes and describes each way of reviewing
     figure.getByText('Not shown, because').filter({ visible: true }),
   ).toContainText('Greptile Base');
 
-  const box = await slider.boundingBox();
-  // The square furthest to the right.
-  await slider.hover({
-    position: { x: (box?.width ?? 0) - 1, y: 1 },
-    force: true,
-  });
+  // Moving over a square chooses it, and moving on across the empty part of
+  // the chart towards the details keeps it.
+  await squares.nth(6).hover({ force: true });
+  await slider.hover({ position: { x: 60, y: 60 }, force: true });
   await expect(slider).toHaveAttribute(
     'aria-valuetext',
     'Short prompt, extra-high effort: 216 of 292 serious and minor bugs, 103,300 output tokens per change',

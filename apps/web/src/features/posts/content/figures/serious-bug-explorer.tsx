@@ -106,7 +106,9 @@ const Details = ({
       <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
         {bug.pullRequest}. {done} by: {waysWith(bug, ways, 'done') || 'none'}.
         {partly === '' ? null : ` Partly: ${partly}.`}
-        {bug.reachedMain ? ' Back then, it got past the review.' : null}
+        {bug.reachedMain
+          ? ' Back then, it got past the review and I fixed it later.'
+          : null}
       </p>
     </>
   );

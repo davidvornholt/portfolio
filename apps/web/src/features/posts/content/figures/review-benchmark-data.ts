@@ -39,7 +39,8 @@ export const waysOfReviewing = [
     family: 'review-fix',
     serious: { count: 28, of: seriousBugs },
     all: { count: 174, of: allBugs },
-    dollars: 7.65,
+    // Not rounded, so that the price per serious bug isn’t rounded twice.
+    dollars: 7.6451,
     minutes: 17.1,
     outputTokens: 71_700,
   },

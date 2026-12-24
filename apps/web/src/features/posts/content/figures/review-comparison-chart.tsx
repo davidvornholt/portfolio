@@ -29,6 +29,8 @@ const axisTitleLine = 3;
 const halo = 5;
 // Around a square, so that two that touch don't look like one.
 const squareHalo = 5;
+// How close the pointer has to come to a square to choose it.
+const reach = 2;
 const anchors = { start: 0, middle: 0.5, end: 1 } as const;
 
 const shownAt = {
@@ -345,16 +347,22 @@ export const ReviewComparisonChart = (): ReactNode => {
       return null;
     }
 
-    const pointAt = (event: PointerEvent<HTMLDivElement>): void => {
+    // A press chooses the nearest square, however far. Moving the pointer only
+    // chooses one it comes close to, so it can leave for the details below.
+    const pointAt = (
+      event: PointerEvent<HTMLDivElement>,
+      within = Number.POSITIVE_INFINITY,
+    ): void => {
       const frame = event.currentTarget.getBoundingClientRect();
       const x = ((event.clientX - frame.left) / frame.width) * geometry.width;
       const y = ((event.clientY - frame.top) / frame.height) * geometry.height;
-      const [nearest] = [...placed].sort(
-        (one, other) =>
-          Math.hypot(one.x - x, one.y - y) -
-          Math.hypot(other.x - x, other.y - y),
-      );
-      if (nearest !== undefined) {
+      const [nearest] = placed
+        .map((place) => ({
+          way: place.way,
+          distance: Math.hypot(place.x - x, place.y - y),
+        }))
+        .sort((one, other) => one.distance - other.distance);
+      if (nearest !== undefined && nearest.distance <= within) {
         setWanted(nearest.way.key);
       }
     };
@@ -362,8 +370,8 @@ export const ReviewComparisonChart = (): ReactNode => {
     return (
       <div className={shownAt[size]}>
         <div
-          onPointerDown={pointAt}
-          onPointerMove={pointAt}
+          onPointerDown={(event) => pointAt(event)}
+          onPointerMove={(event) => pointAt(event, geometry.font * reach)}
           className="relative cursor-pointer noscript:cursor-auto touch-pan-y has-focus-visible:outline-3 has-focus-visible:outline-ring has-focus-visible:outline-offset-4"
         >
           <Drawing

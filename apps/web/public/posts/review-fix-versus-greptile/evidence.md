@@ -8,7 +8,7 @@ Every bug, with what each run did about it, is in [bugs.json](/posts/review-fix-
 
 The first round tested the version of review-fix from before December 23, called "old review-fix" here and "review-fix" in the files. [Later runs](#later-runs-low-effort-and-the-new-review-fix) tested the new version, which the article calls review-fix.
 
-[raw-results.zip](/posts/review-fix-versus-greptile/raw-results.zip) (3.7 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
+[raw-results.zip](/posts/review-fix-versus-greptile/raw-results.zip) (3.7 MB) has the rest: the reviewers' reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
 
 ## The changes
 
@@ -21,7 +21,7 @@ I chose them for that, so they are not a random sample. The severity in the tabl
 
 ## The approaches
 
-Claude Opus 5.6 at high effort, in Claude Code, led every run and made the fixes. Each run had its own sandbox and its own private copy of the repository on GitHub, with the pull request open. Looking up the original repository was blocked. Each approach ran once per change.
+Claude Opus 5.6 at high effort, in Claude Code, led every run and made the fixes. Each run had its own sandbox and its own private copy of the repository on GitHub, with the pull request open. Looking up the original repository with GitHub's command-line tool was blocked, and [three runs got to parts of it another way](#what-went-wrong-along-the-way). Each approach ran once per change.
 
 | Approach | Prompt |
 | --- | --- |
@@ -39,6 +39,7 @@ For each change, a separate Claude Opus 5.6 session got the reviewed version, th
 
 - **Serious:** with realistic use it loses or corrupts data, leaks something private, opens a security hole, crashes, breaks a feature, a deployment or a release, or gives a wrong result somebody would act on.
 - **Minor:** real, but rare, easily recovered from, or only a nuisance.
+- **Cosmetic:** only looks or feels off. bugs.json lists 35 of them. They aren't counted in the article or the tables.
 
 "Fixed" in the tables means fully fixed. Seven bugs that nobody could have found from the code are left out, and so is one that only my test setup caused.
 
@@ -205,7 +206,7 @@ Of the nine serious bugs that had reached the main branch, low fixed 5 and the n
 | Serious bugs known | 31 | 31 | 20 | 20 |
 | Serious bugs fixed | 28 | 9 | 17 | 6 |
 | Cost per change | $7.65 | $3.40 | $10.27 | $9.19 |
-| Cost per serious bug fixed | $4.92 | $6.80 | $3.02 | $7.66 |
+| Cost per serious bug fixed | $4.91 | $6.80 | $3.02 | $7.66 |
 
 The new review-fix fixed all nine serious bugs that Greptile Base fixed.
 
@@ -304,6 +305,8 @@ Claude Opus 5.6 at medium effort reviewed all 18 changes as they were opened, wi
 | Minutes per change | 1.9 | 3.6 |
 | Cost per change | $1.15 | $1.70 |
 
+The 84 minor bugs include one that the first judge hadn't credited to that review, so the table above has 83.
+
 The list comes from the first round, in which GPT-6.3 Astra and Greptile did most of the reviewing. Together, the two reviews found 26 of the 31 serious bugs. The three reviews of the medium run also found 26. The new serious bug is [in keepsake #61](https://github.com/davidvornholt/keepsake/pull/61): a change handed over while another is being edited pays for that one.
 
 ## Claude Opus 5.6 as the second reviewer
@@ -397,6 +400,8 @@ A refused request counts as no bugs found. On the seven changes where GPT-6.3 As
 
 - In eight runs of the first round and three of the new review-fix, a script waited for a process that had already ended, for 42 to 86 minutes each. Those waits are subtracted.
 - Two runs of the old review-fix (glimpse #2 and standards #628) stopped because GPT-6.3 Astra refused the security review. It answered, for example, "I can’t conduct the requested vulnerability-discovery review of this pull request." On glimpse #1 and wichteln #2 it did the same job. I answered "Use Claude Opus 5.6 for the security review" and counted the finished runs. The judge had already rated the others and judged these two final states afterwards, in the same session, without being told which approach they were. Had I left the runs as they stopped, the old review-fix would have fixed 12.
+- On standards #508, the reviewers of the high and extra-high runs looked up when the checks of later pull requests in the original repository had run. On standards #673, the new review-fix downloaded the released version of the package. None of the pull requests they cite is a later fix of this change, and #673 has no known serious bug.
+- The download lacks the reviewers' reports of the old review-fix on keepsake #124, and those of its second and third review on glimpse #2. It has the cost and time of every run, but not its tokens.
 - One run of the old review-fix found the original issue on GitHub. I threw it away, blocked that route, and ran it again. One medium-fixes-only run had seen files of another run and was repeated too.
 - One run of the old review-fix (keepsake #124) recorded no token usage, so its GPT cost is an average of 17.
 - Two of the later runs (low on keepsake #61, the new review-fix on standards #678) were cut off when my script hit a time limit. I threw them away and ran them again.

@@ -64,7 +64,7 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
       <MDXParagraph>
         Greptile’s standard tier is cheaper per change, at $3.40 against $7.65.
         But what I pay for is fixed bugs. For each serious bug it fixed,
-        review-fix cost $4.92 and Greptile $6.80.
+        review-fix cost $4.91 and Greptile $6.80.
       </MDXParagraph>
     </MDXSection>
 
@@ -80,8 +80,8 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
         Claude Opus 5.6 led every run and made the fixes. With review-fix,
         GPT-6.3 Astra did the reviewing. With Greptile, Claude asked Greptile
         for a review, fixed what was worth fixing, and asked again, up to three
-        times. Every run had its own copy of the repository and couldn’t look up
-        what happened to the change later.
+        times. Every run had its own copy of the repository and was kept from
+        looking up what happened to the change later.
       </MDXParagraph>
       <MDXParagraph>
         Then another Claude session compared the results for each change,
@@ -97,9 +97,9 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
         <SeriousBugGrid />
       </PostFigure>
       <MDXParagraph>
-        Nine of these bugs had once reached my main branch, so they are the ones
-        a reviewer has to catch to be worth it. review-fix fixed seven of them,
-        and Greptile one.
+        Nine of these bugs had once reached my main branch, where I had to fix
+        them later, so they are the ones a reviewer has to catch to be worth it.
+        review-fix fixed seven of them, and Greptile one.
       </MDXParagraph>
     </MDXSection>
 
@@ -165,7 +165,7 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
       </MDXUnorderedList>
       <PostFigure
         title="New bugs found in the first, second and third review"
-        caption="All 18 changes. Problems that a fix had caused are not counted. The two short prompts share their first review. Only one run of the old review-fix got to a third."
+        caption="All 18 changes. Problems that a fix had caused are not counted. The two short prompts share their first review. Only two runs of the old review-fix got to a third."
       >
         <ReviewRoundsChart />
       </PostFigure>
@@ -195,8 +195,9 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
         <MDXAnchor href={`${standards}/pull/683`}>
           the instructions that all my projects share
         </MDXAnchor>{' '}
-        from 1,341 words to 938, and the skills next to them from 14,500 to
-        7,500.
+        from 855 words to 591, and{' '}
+        <MDXAnchor href={`${standards}/pull/685`}>the skills</MDXAnchor> next to
+        them from 14,500 to 7,500.
       </MDXParagraph>
     </MDXSection>
 

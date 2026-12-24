@@ -295,7 +295,7 @@ export const reviewFixVersusGreptilePost: Post = {
     subtitle:
       'On the same 18 changes, review-fix fixed 28 of 31 serious bugs and Greptile 9. Each fixed bug also cost less.',
     slug: 'review-fix-versus-greptile',
-    date: '2027-01-05',
+    date: '2026-12-25',
     category: 'Engineering',
     readTime: '6 min read',
     excerpt:

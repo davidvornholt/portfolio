@@ -132,7 +132,7 @@ export const SeriousBugExplorer = ({
   const last = bugs.length - 1;
   const bug = bugs[selected];
 
-  const pointAt = (event: PointerEvent<HTMLInputElement>): void => {
+  const pointAt = (event: PointerEvent<HTMLDivElement>): void => {
     const frame = event.currentTarget.getBoundingClientRect();
     const column = Math.floor(
       ((event.clientX - frame.left) / frame.width) * bugs.length,
@@ -148,7 +148,11 @@ export const SeriousBugExplorer = ({
             <li key={way}>{way}</li>
           ))}
         </ul>
-        <div className="relative has-focus-visible:outline-3 has-focus-visible:outline-ring has-focus-visible:outline-offset-4">
+        <div
+          onPointerDown={pointAt}
+          onPointerMove={pointAt}
+          className="relative cursor-pointer noscript:cursor-auto touch-pan-y has-focus-visible:outline-3 has-focus-visible:outline-ring has-focus-visible:outline-offset-4"
+        >
           <Cells bugs={bugs} rows={ways.length} selected={selected} />
           <input
             type="range"
@@ -160,13 +164,12 @@ export const SeriousBugExplorer = ({
             onChange={(event) =>
               setSelected(event.currentTarget.valueAsNumber - 1)
             }
-            onPointerDown={pointAt}
-            onPointerMove={pointAt}
-            className="absolute inset-0 m-0 size-full cursor-pointer touch-pan-y opacity-0"
+            // Its thumb is wider than a column, so it would choose a neighbour.
+            className="pointer-events-none absolute inset-0 m-0 noscript:hidden size-full opacity-0"
           />
         </div>
       </div>
-      <div className="mt-6 flex items-center gap-3">
+      <div className="mt-6 flex noscript:hidden items-center gap-3">
         <button
           type="button"
           disabled={selected === 0}

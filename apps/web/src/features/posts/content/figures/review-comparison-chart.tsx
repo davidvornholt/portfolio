@@ -38,7 +38,7 @@ const shownAt = {
 
 const countedNames = {
   serious: 'Serious bugs',
-  all: 'All bugs',
+  all: 'Serious and minor bugs',
 } as const satisfies Record<Counted, string>;
 
 const squareClasses = {
@@ -75,6 +75,13 @@ const Legend = (): ReactNode => (
 );
 
 const dollars = (amount: number): string => `$${amount.toFixed(2)}`;
+
+const measuredAs = (way: WayOfReviewing, measure: Measure): string =>
+  ({
+    price: `${dollars(way.dollars)} per change`,
+    time: `${Math.round(way.minutes ?? 0)} minutes per change`,
+    tokens: `${(way.outputTokens ?? 0).toLocaleString('en-US')} output tokens per change`,
+  })[measure];
 
 const shareOf = (share: { count: number; of: number }): string =>
   `${share.count} of ${share.of}`;
@@ -259,13 +266,16 @@ const Fact = ({
 );
 
 const Details = ({ way }: { readonly way: WayOfReviewing }): ReactNode => (
-  <div className="mt-6 min-h-72 border-border border-t pt-4 sm:min-h-52">
+  <div
+    aria-live="polite"
+    className="mt-6 min-h-72 border-border border-t pt-4 sm:min-h-52"
+  >
     <p className="font-bold text-lg leading-snug">{way.name}</p>
     <p className="mt-1 leading-relaxed">{way.about}</p>
     <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
       <Fact name="Serious bugs" value={shareOf(way.serious)} />
       <Fact
-        name="All bugs"
+        name="Serious and minor bugs"
         value={way.all === null ? 'Not counted' : shareOf(way.all)}
       />
       <Fact name="Price per change" value={dollars(way.dollars)} />
@@ -335,7 +345,7 @@ export const ReviewComparisonChart = (): ReactNode => {
       return null;
     }
 
-    const pointAt = (event: PointerEvent<HTMLInputElement>): void => {
+    const pointAt = (event: PointerEvent<HTMLDivElement>): void => {
       const frame = event.currentTarget.getBoundingClientRect();
       const x = ((event.clientX - frame.left) / frame.width) * geometry.width;
       const y = ((event.clientY - frame.top) / frame.height) * geometry.height;
@@ -351,7 +361,11 @@ export const ReviewComparisonChart = (): ReactNode => {
 
     return (
       <div className={shownAt[size]}>
-        <div className="relative has-focus-visible:outline-3 has-focus-visible:outline-ring has-focus-visible:outline-offset-4">
+        <div
+          onPointerDown={pointAt}
+          onPointerMove={pointAt}
+          className="relative cursor-pointer noscript:cursor-auto touch-pan-y has-focus-visible:outline-3 has-focus-visible:outline-ring has-focus-visible:outline-offset-4"
+        >
           <Drawing
             geometry={geometry}
             measure={measure}
@@ -364,16 +378,15 @@ export const ReviewComparisonChart = (): ReactNode => {
             max={inOrder.length}
             value={index + 1}
             aria-label="Way of reviewing"
-            aria-valuetext={`${selected.way.name}: ${shareOf(selected.way[counted] ?? selected.way.serious)} bugs, ${dollars(selected.way.dollars)} per change`}
+            aria-valuetext={`${selected.way.name}: ${shareOf(selected.way[counted] ?? selected.way.serious)} ${countedNames[counted].toLowerCase()}, ${measuredAs(selected.way, measure)}`}
             onChange={(event) => {
               const next = inOrder[event.currentTarget.valueAsNumber - 1];
               if (next !== undefined) {
                 setWanted(next.way.key);
               }
             }}
-            onPointerDown={pointAt}
-            onPointerMove={pointAt}
-            className="absolute inset-0 m-0 size-full cursor-pointer touch-pan-y opacity-0"
+            // It would choose by the distance from the left alone.
+            className="pointer-events-none absolute inset-0 m-0 noscript:hidden size-full opacity-0"
           />
         </div>
         <div className="mt-3 min-h-15 text-muted-foreground text-sm leading-snug sm:min-h-10">
@@ -387,7 +400,7 @@ export const ReviewComparisonChart = (): ReactNode => {
 
   return (
     <div className="@container">
-      <div className="mb-6 flex flex-wrap gap-x-8 gap-y-4">
+      <div className="mb-6 flex noscript:hidden flex-wrap gap-x-8 gap-y-4">
         <Choice
           legend="From left to right"
           options={(Object.keys(measures) as ReadonlyArray<Measure>).map(

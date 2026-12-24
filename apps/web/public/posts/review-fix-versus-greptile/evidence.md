@@ -286,7 +286,7 @@ My subscription's 5-hour limit cut off six of the 18 runs (glimpse #1, glimpse #
 
 ## A fourth review
 
-GPT-6.3 Astra at medium effort reviewed the final state of each medium run once more, with the instructions of that run's last review. A Claude Opus 5.6 session checked every finding against the code. The fourth review found no serious bug. It reported 44 minor bugs, 47 things not worth changing and 12 problems that weren't real. It took 2.5 minutes and cost $1.37 per change.
+GPT-6.3 Astra at medium effort reviewed the final state of each medium run once more, with the instructions of that run's last review. That was the fourth review in 17 of the 18 runs, and the third for papersync #122, whose run had ended after two. A Claude Opus 5.6 session checked every finding against the code. The fourth review found no serious bug. It reported 44 minor bugs, 47 things not worth changing and 12 problems that weren't real. It took 2.5 minutes and cost $1.37 per change.
 
 ## Claude Opus 5.6 as the first reviewer
 

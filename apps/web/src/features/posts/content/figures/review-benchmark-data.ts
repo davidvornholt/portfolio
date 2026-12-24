@@ -4,7 +4,7 @@
  * public/posts/review-fix-versus-greptile/evidence.md.
  */
 
-/** The serious bugs known in the 18 changes, and all bugs known in them. */
+/** The serious bugs known in the 18 changes, and all serious and minor bugs known in them. */
 export const seriousBugs = 31;
 export const allBugs = 292;
 
@@ -21,7 +21,7 @@ export type WayOfReviewing = Readonly<{
   starNote?: string;
   family: 'review-fix' | 'prompt' | 'fable' | 'greptile';
   serious: Share;
-  /** Serious and small bugs, or null when only the serious ones were counted. */
+  /** Serious and minor bugs, or null when only the serious ones were counted. */
   all: Share | null;
   /** Averages for one change. Null is what isn't known. */
   dollars: number;
@@ -61,7 +61,7 @@ export const waysOfReviewing = [
     name: 'review-fix before December 23',
     label: ['Old review-fix', 'GPT-6.3 Astra, medium'],
     about:
-      'Several specialised reviewers, all GPT-6.3 Astra at medium effort, read the change once. After that, they read only the fixes.',
+      'Several specialised reviewers, GPT-6.3 Astra at medium effort, read the change once. After that, they read only the fixes. Claude did two security reviews that GPT refused.',
     family: 'review-fix',
     serious: { count: 17, of: seriousBugs },
     all: { count: 66, of: allBugs },
@@ -163,7 +163,8 @@ export const waysOfReviewing = [
     label: ['Greptile Apex*'],
     about:
       'Greptile’s deepest tier. It reviewed only two changes, once each, and nothing was fixed. This counts what it found.',
-    starNote: 'Greptile Apex reviewed only two, and nothing was fixed.',
+    starNote:
+      'Greptile Apex reviewed only two and fixed nothing, so its square shows the bugs it found.',
     family: 'greptile',
     serious: { count: 6, of: 13 },
     all: null,

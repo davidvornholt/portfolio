@@ -178,8 +178,8 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
       </MDXParagraph>
       <MDXParagraph>
         Three reviews are enough. I had the results of the short prompt reviewed
-        a fourth time, and in none of the 18 changes did that find another
-        serious bug.
+        once more, which was the fourth review for all but one of the changes.
+        None of these reviews found another serious bug.
       </MDXParagraph>
       <PostFigure
         title="What the AI has to read, one square per word"
@@ -226,9 +226,9 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
         In review-fix, GPT-6.3 Astra reviews and Claude Opus 5.6 fixes. To see
         whether Claude would review better, I gave it the first review of all 18
         changes, also at medium effort and with the same instructions. Each
-        found 23 of the 31 serious bugs. GPT found more of the small ones, 84
-        against 62, in half the time and for $1.15 instead of $1.70. So GPT
-        stays the reviewer.
+        found 23 of the 31 serious bugs, and Opus one that isn’t on the list.
+        GPT found more of the small ones, 84 against 62, in half the time and
+        for $1.15 instead of $1.70. So GPT stays the reviewer.
       </MDXParagraph>
       <MDXParagraph>
         Claude Fable 5.2, Anthropic’s more expensive model, didn’t change that.

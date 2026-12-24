@@ -121,31 +121,48 @@ test('the review comparison changes its axes and describes each way of reviewing
   const slider = figure.getByRole('slider', { name: 'Way of reviewing' });
   await expect(slider).toHaveAttribute(
     'aria-valuetext',
-    'review-fix: 28 of 31 bugs, $7.65 per change',
+    'review-fix: 28 of 31 serious bugs, $7.65 per change',
   );
 
   await slider.focus();
   await page.keyboard.press('Home');
   await expect(slider).toHaveAttribute(
     'aria-valuetext',
-    'Greptile Base: 9 of 31 bugs, $3.40 per change',
+    'Greptile Base: 9 of 31 serious bugs, $3.40 per change',
   );
   await expect(
     figure.getByText('standard tier as the reviewer').filter({ visible: true }),
   ).toBeVisible();
 
+  // Every square, also one that touches another, is chosen by a click on it.
+  const squares = figure
+    .locator('svg:visible g')
+    .filter({ has: page.locator('rect') })
+    .locator('rect:nth-child(2)');
+  const chosen = new Set<string | null>();
+  for (const square of await squares.all()) {
+    await square.click({ force: true });
+    chosen.add(await slider.getAttribute('aria-valuetext'));
+  }
+  expect(chosen.size).toBe(11);
+
   await figure.getByText('Output tokens', { exact: true }).first().click();
-  await figure.getByRole('radio', { name: 'All bugs' }).check({ force: true });
+  await figure
+    .getByRole('radio', { name: 'Serious and minor bugs' })
+    .check({ force: true });
   await expect(
     figure.getByText('Not shown, because').filter({ visible: true }),
   ).toContainText('Greptile Base');
 
   const box = await slider.boundingBox();
-  // The squares furthest to the right and to the left.
-  await slider.hover({ position: { x: (box?.width ?? 0) - 1, y: 1 } });
+  // The square furthest to the right.
+  await slider.hover({
+    position: { x: (box?.width ?? 0) - 1, y: 1 },
+    force: true,
+  });
   await expect(slider).toHaveAttribute(
     'aria-valuetext',
-    'Short prompt, extra-high effort: 216 of 292 bugs, $18.41 per change',
+    'Short prompt, extra-high effort: 216 of 292 serious and minor bugs, 103,300 output tokens per change',
   );
   expect(await scanWcag22AaViolations(page)).toEqual([]);
 });
@@ -166,8 +183,14 @@ test('the review benchmark shows each serious bug by pointer, keyboard and butto
   await expect(figure.getByText('Fixed by: none.')).toBeVisible();
   await expect(next).toBeDisabled();
 
-  await slider.click({ position: { x: 2, y: 20 } });
-  await expect(figure.getByText('Bug 1 of 31')).toBeVisible();
+  const width = (await slider.boundingBox())?.width ?? 0;
+  for (const column of [30, 2, 1]) {
+    await slider.click({
+      position: { x: ((column - 0.5) / 31) * width, y: 20 },
+      force: true,
+    });
+    await expect(figure.getByText(`Bug ${column} of 31`)).toBeVisible();
+  }
   await next.click();
   await expect(figure.getByText('Bug 2 of 31')).toBeVisible();
 

@@ -80,8 +80,12 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
         Claude Opus 5.6 led every run and made the fixes. With review-fix,
         GPT-6.3 Astra did the reviewing. With Greptile, Claude asked Greptile
         for a review, fixed what was worth fixing, and asked again, up to three
-        times. Every run had its own copy of the repository and was kept from
-        looking up what happened to the change later.
+        times. Every run had its own copy of the repository. I blocked looking
+        up the original one, which{' '}
+        <MDXAnchor href={`${evidence}#what-went-wrong-along-the-way`}>
+          three of them partly got around
+        </MDXAnchor>
+        .
       </MDXParagraph>
       <MDXParagraph>
         Then another Claude session compared the results for each change,

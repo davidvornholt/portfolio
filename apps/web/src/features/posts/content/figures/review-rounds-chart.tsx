@@ -57,7 +57,7 @@ export const ReviewRoundsChart = (): ReactNode => (
                     {serious}
                     <span className="sr-only"> serious</span>
                   </p>
-                  <p className="text-muted-foreground max-sm:text-sm">
+                  <p className="text-muted-foreground max-sm:text-sm max-[24rem]:text-xs">
                     +{small}
                     <span className="sr-only"> small</span>
                   </p>

@@ -151,8 +151,13 @@ export const SeriousBugExplorer = ({
           ))}
         </ul>
         <div
-          onPointerDown={pointAt}
-          onPointerMove={pointAt}
+          onPointerUp={pointAt}
+          onPointerMove={(event) => {
+            // A finger that moves scrolls the page.
+            if (event.pointerType !== 'touch') {
+              pointAt(event);
+            }
+          }}
           className="relative cursor-pointer noscript:cursor-auto touch-pan-y has-focus-visible:outline-3 has-focus-visible:outline-ring has-focus-visible:outline-offset-4"
         >
           <Cells bugs={bugs} rows={ways.length} selected={selected} />

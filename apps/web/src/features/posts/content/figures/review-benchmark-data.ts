@@ -23,7 +23,10 @@ export type WayOfReviewing = Readonly<{
   serious: Share;
   /** Serious and minor bugs, or null when only the serious ones were counted. */
   all: Share | null;
-  /** Averages for one change. Null is what isn't known. */
+  /**
+   * Averages for one change. Null is what isn't known. A price has four
+   * decimals where rounding it would change the price per serious bug.
+   */
   dollars: number;
   minutes: number | null;
   outputTokens: number | null;
@@ -39,7 +42,6 @@ export const waysOfReviewing = [
     family: 'review-fix',
     serious: { count: 28, of: seriousBugs },
     all: { count: 174, of: allBugs },
-    // Not rounded, so that the price per serious bug isn’t rounded twice.
     dollars: 7.6451,
     minutes: 17.1,
     outputTokens: 71_700,
@@ -53,7 +55,7 @@ export const waysOfReviewing = [
     family: 'review-fix',
     serious: { count: 26, of: seriousBugs },
     all: { count: 161, of: allBugs },
-    dollars: 5.9,
+    dollars: 5.9022,
     minutes: 15.9,
     outputTokens: 73_600,
   },
@@ -115,7 +117,7 @@ export const waysOfReviewing = [
     family: 'prompt',
     serious: { count: 29, of: seriousBugs },
     all: { count: 216, of: allBugs },
-    dollars: 18.41,
+    dollars: 18.4067,
     minutes: 39.6,
     outputTokens: 103_300,
   },
@@ -128,7 +130,7 @@ export const waysOfReviewing = [
     family: 'fable',
     serious: { count: 19, of: seriousBugs },
     all: { count: 105, of: allBugs },
-    dollars: 11.66,
+    dollars: 11.6583,
     minutes: 25.7,
     outputTokens: 122_700,
   },

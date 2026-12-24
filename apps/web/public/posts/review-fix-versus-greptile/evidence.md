@@ -387,7 +387,7 @@ I asked GPT-6.3 Astra at medium effort and Claude Opus 5.6 for a security review
 | Claude Opus 5.6 | short | 8 | 0 | 1.3 |
 | Claude Opus 5.6 | practice | 8 | 0 | 1.5 |
 
-A refused request counts as no bugs found. On the seven changes where GPT-6.3 Astra answered at least once, its answers found 0.6 serious bugs each and Claude's 0.9. GPT-6.3 Astra found one serious bug that Claude missed, in keepsake #61. A Claude review took about three minutes and cost about $1.60.
+A refused request counts as no bugs found. On the seven changes where GPT-6.3 Astra answered at least once, its answers found 0.6 serious bugs each, and Claude's answers to all three texts 0.9. GPT-6.3 Astra found one serious bug that Claude missed, in keepsake #61. A Claude review took about three minutes and cost about $1.60.
 
 ## Limits
 

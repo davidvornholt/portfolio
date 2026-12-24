@@ -370,8 +370,13 @@ export const ReviewComparisonChart = (): ReactNode => {
     return (
       <div className={shownAt[size]}>
         <div
-          onPointerDown={(event) => pointAt(event)}
-          onPointerMove={(event) => pointAt(event, geometry.font * reach)}
+          onPointerUp={(event) => pointAt(event)}
+          onPointerMove={(event) => {
+            // A finger that moves scrolls the page.
+            if (event.pointerType !== 'touch') {
+              pointAt(event, geometry.font * reach);
+            }
+          }}
           className="relative cursor-pointer noscript:cursor-auto touch-pan-y has-focus-visible:outline-3 has-focus-visible:outline-ring has-focus-visible:outline-offset-4"
         >
           <Drawing

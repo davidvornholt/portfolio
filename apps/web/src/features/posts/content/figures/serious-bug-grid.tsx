@@ -33,13 +33,13 @@ const waysThatFixed: ReadonlyArray<Row> = [
 
 const reviewersThatFound: ReadonlyArray<Row> = [
   { name: 'GPT', outcomeOf: ({ foundBy }) => foundIf(foundBy.gptFirst) },
-  { name: 'Claude', outcomeOf: ({ foundBy }) => foundIf(foundBy.claudeFirst) },
+  { name: 'Opus', outcomeOf: ({ foundBy }) => foundIf(foundBy.claudeFirst) },
   {
     name: 'GPT + GPT',
     outcomeOf: ({ foundBy }) => foundIf(foundBy.gptFirst || foundBy.gptSecond),
   },
   {
-    name: 'GPT + Claude',
+    name: 'GPT + Opus',
     outcomeOf: ({ foundBy }) =>
       foundIf(foundBy.gptFirst || foundBy.claudeSecond),
   },
@@ -105,7 +105,7 @@ export const SeriousBugGrid = (): ReactNode => (
   />
 );
 
-/** The same bugs, with the reviews by GPT and Claude that found them. */
+/** The same bugs, with the reviews by GPT and Opus that found them. */
 export const ReviewersBugGrid = (): ReactNode => (
   <Grid
     rows={reviewersThatFound}

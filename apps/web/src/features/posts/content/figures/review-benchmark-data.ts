@@ -19,7 +19,7 @@ export type WayOfReviewing = Readonly<{
   about: string;
   /** What the star in its label stands for. */
   starNote?: string;
-  family: 'review-fix' | 'prompt' | 'greptile';
+  family: 'review-fix' | 'prompt' | 'fable' | 'greptile';
   serious: Share;
   /** Serious and small bugs, or null when only the serious ones were counted. */
   all: Share | null;
@@ -104,6 +104,19 @@ export const waysOfReviewing = [
     dollars: 18.41,
     minutes: 39.6,
     outputTokens: 103_300,
+  },
+  {
+    key: 'fable',
+    name: 'Short prompt, Fable 5.2',
+    label: 'Fable 5.2',
+    about:
+      'The 46-word prompt, with Claude Fable 5.2 reviewing at medium effort instead of GPT-6.3 Astra.',
+    family: 'fable',
+    serious: { count: 19, of: seriousBugs },
+    all: { count: 105, of: allBugs },
+    dollars: 11.66,
+    minutes: 25.7,
+    outputTokens: 122_700,
   },
   {
     key: 'greptile-base',

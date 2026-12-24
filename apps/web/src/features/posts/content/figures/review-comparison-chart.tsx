@@ -41,6 +41,7 @@ const countedNames = {
 const squareClasses = {
   'review-fix': 'fill-foreground stroke-foreground',
   prompt: 'fill-muted-foreground stroke-muted-foreground',
+  fable: 'fill-muted-foreground stroke-muted-foreground',
   greptile: 'fill-background stroke-foreground',
 } as const satisfies Record<WayOfReviewing['family'], string>;
 

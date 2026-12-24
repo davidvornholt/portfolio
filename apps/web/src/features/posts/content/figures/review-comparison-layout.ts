@@ -26,7 +26,7 @@ export const measures = {
     name: 'Output tokens',
     axisTitle: 'Output tokens per change',
     step: tokenStep,
-    steps: 4,
+    steps: 5,
     of: (way: WayOfReviewing) => way.outputTokens,
     mark: (tokens: number) => (tokens === 0 ? '0' : `${tokens / thousand}k`),
   },
@@ -113,7 +113,12 @@ export type PlacedWay = Readonly<{
 const letterWidth = 0.55;
 const lineHeight = 1.15;
 const gap = 0.5;
-const squareSizes = { 'review-fix': 0.95, prompt: 0.7, greptile: 0.8 } as const;
+const squareSizes = {
+  'review-fix': 0.95,
+  prompt: 0.7,
+  fable: 0.7,
+  greptile: 0.8,
+} as const;
 
 const boxAround = (x: number, y: number, size: number): Box => ({
   x: x - size / 2,

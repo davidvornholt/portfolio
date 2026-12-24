@@ -52,9 +52,10 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
         caption={
           <>
             Higher is better, and further left takes less. Point at a square for
-            its details. Black is review-fix, white is Greptile, and grey is a
-            short prompt at four efforts, which I explain below. Prices are what
-            a run would have cost without a subscription.{' '}
+            its details. Black is review-fix and white is Greptile. Grey is a
+            short prompt, which I explain below: on the line with GPT-6.3 Astra
+            at four efforts, and next to it with Claude Fable 5.2. Prices are
+            what a run would have cost without a subscription.{' '}
             <MDXAnchor href={evidence}>The numbers for each change</MDXAnchor>.
           </>
         }
@@ -231,10 +232,16 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
         stays the reviewer.
       </MDXParagraph>
       <MDXParagraph>
-        But they didn’t find the same 23. Each found three serious bugs that the
-        other had missed. So I also gave Claude the second review, which
-        followed GPT’s first one and its fixes. When GPT did that second review
-        itself, it found one more serious bug. Claude found four.
+        Claude Fable 5.2, Anthropic’s more expensive model, didn’t change that.
+        I ran the short prompt on all 18 changes again, with Fable reviewing at
+        medium effort. It fixed 19 serious bugs, where GPT had fixed 26, and
+        cost $11.66 per change instead of $5.50.
+      </MDXParagraph>
+      <MDXParagraph>
+        But GPT and Opus didn’t find the same 23 bugs. Each found three serious
+        bugs that the other had missed. So I also gave Opus the second review,
+        which followed GPT’s first one and its fixes. When GPT did that second
+        review itself, it found one more serious bug. Opus found four.
       </MDXParagraph>
       <PostFigure
         title="Every serious bug, and which reviews found it"
@@ -243,7 +250,7 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
         <ReviewersBugGrid />
       </PostFigure>
       <MDXParagraph>
-        GPT and then Claude found 27 of the 31 serious bugs in two reviews. GPT
+        GPT and then Opus found 27 of the 31 serious bugs in two reviews. GPT
         alone found 26 in three.
       </MDXParagraph>
     </MDXSection>

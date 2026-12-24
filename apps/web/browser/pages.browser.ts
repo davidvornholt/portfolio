@@ -174,7 +174,7 @@ test('the review benchmark shows each serious bug by pointer, keyboard and butto
   const reviewers = page.getByRole('figure').filter({
     hasText: 'Every serious bug, and which reviews found it',
   });
-  await expect(reviewers.getByText('Found by: GPT + Claude.')).toBeVisible();
+  await expect(reviewers.getByText('Found by: GPT + Opus.')).toBeVisible();
   expect(await scanWcag22AaViolations(page)).toEqual([]);
 });
 

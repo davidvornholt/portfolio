@@ -8,7 +8,7 @@ Every bug, with what each run did about it, is in [bugs.json](/posts/review-fix-
 
 The first round tested the version of review-fix from before December 23, called "old review-fix" here and "review-fix" in the files. [Later runs](#later-runs-low-effort-and-the-new-review-fix) tested the new version, which the article calls review-fix.
 
-[raw-results.zip](/posts/review-fix-versus-greptile/raw-results.zip) (3.0 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
+[raw-results.zip](/posts/review-fix-versus-greptile/raw-results.zip) (3.3 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
 
 ## The changes
 
@@ -232,6 +232,7 @@ Average output tokens per change, Claude's and GPT-6.3 Astra's together. Claude'
 | new review-fix | 71,700 |
 | high | 77,200 |
 | xhigh | 103,300 |
+| fable | 122,700 |
 
 For the old review-fix, GPT's tokens are averaged over 17 runs, because one recorded none. For medium-fixes-only the number can't be separated from the medium run that it continued.
 
@@ -245,6 +246,42 @@ Apex costs 10 credits, or $10, per review. It reviewed glimpse #1 and glimpse #2
 | GPT-6.3 Astra at medium effort (medium) | 6 | $2.70 |
 | Greptile Plus | 4 | |
 | Greptile Base | 4 | |
+
+## Claude Fable 5.2 as the reviewer
+
+The 46-word prompt ran on all 18 changes once more, with "Fable 5.2" in place of "GPT-6.3 Astra", in the same setup. Claude Opus 5.6 at high effort still led the runs and made the fixes. A new Claude Opus 5.6 session judged each result beside the medium run again, without being told which was which.
+
+| Change | Serious bugs known | fable | medium, again | Minor bugs known | fable | medium, again |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [glimpse #1](https://github.com/davidvornholt/glimpse/pull/1) | 7 | 4 | 5 | 52 | 18 | 29 |
+| [glimpse #2](https://github.com/davidvornholt/glimpse/pull/2) | 6 | 5 | 4 | 26 | 9 | 10 |
+| [keepsake #120](https://github.com/davidvornholt/keepsake/pull/120) | 0 | 0 | 0 | 8 | 1 | 5 |
+| [keepsake #122](https://github.com/davidvornholt/keepsake/pull/122) | 0 | 0 | 0 | 5 | 1 | 4 |
+| [keepsake #124](https://github.com/davidvornholt/keepsake/pull/124) | 1 | 0 | 1 | 5 | 2 | 2 |
+| [keepsake #61](https://github.com/davidvornholt/keepsake/pull/61) | 2 | 2 | 2 | 27 | 8 | 13 |
+| [papersync #122](https://github.com/davidvornholt/papersync/pull/122) | 0 | 0 | 0 | 5 | 2 | 2 |
+| [papersync #147](https://github.com/davidvornholt/papersync/pull/147) | 1 | 1 | 1 | 4 | 0 | 2 |
+| [pim #142](https://github.com/davidvornholt/pim/pull/142) | 0 | 0 | 0 | 3 | 2 | 3 |
+| [rota #202](https://github.com/davidvornholt/rota/pull/202) | 0 | 0 | 0 | 7 | 5 | 5 |
+| [rota #217](https://github.com/davidvornholt/rota/pull/217) | 1 | 1 | 1 | 28 | 7 | 13 |
+| [standards #508](https://github.com/davidvornholt/standards/pull/508) | 2 | 0 | 1 | 22 | 4 | 4 |
+| [standards #613](https://github.com/davidvornholt/standards/pull/613) | 2 | 0 | 2 | 6 | 4 | 3 |
+| [standards #628](https://github.com/davidvornholt/standards/pull/628) | 3 | 2 | 3 | 15 | 5 | 9 |
+| [standards #673](https://github.com/davidvornholt/standards/pull/673) | 0 | 0 | 0 | 3 | 0 | 1 |
+| [standards #678](https://github.com/davidvornholt/standards/pull/678) | 1 | 0 | 1 | 5 | 2 | 4 |
+| [wichteln #2](https://github.com/davidvornholt/wichteln/pull/2) | 3 | 2 | 3 | 25 | 10 | 9 |
+| [wordhold #266](https://github.com/davidvornholt/wordhold/pull/266) | 2 | 2 | 2 | 15 | 6 | 12 |
+| **All** | **31** | **19** | **26** | **261** | **86** | **130** |
+
+Of the nine serious bugs that had reached the main branch, fable fixed 5.
+
+| Approach | New minor bugs | Changes not worth making | Minutes | Claude Opus 5.6 | Claude Fable 5.2 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| fable | 8 | 17 | 25.7 | $2.63 | $9.03 | $11.66 |
+
+This judge counted 8 new minor bugs and 20 needless changes for medium. It found 22 further minor bugs that the first round hadn't listed. They aren't in the table.
+
+My subscription's 5-hour limit cut off six of the 18 runs (glimpse #1, glimpse #2, keepsake #61, keepsake #122, rota #217, standards #628). Each went on in the same session once the limit had reset, after the message "Continue." The time until then isn't counted.
 
 ## A fourth review
 

@@ -128,7 +128,7 @@ Averages per change. Time runs from the prompt to the finished fixes.
 
 | Approach | Runs | Minutes | Claude | GPT-6.3 Astra | Greptile credits | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| old review-fix | 18 | 12.8 | $3.26 | $2.69 | $0.00 | $5.95 |
+| old review-fix | 18 | 12.8 | $3.16 | $2.69 | $0.00 | $5.85 |
 | medium | 18 | 14.6 | $2.50 | $3.00 | $0.00 | $5.50 |
 | medium-fixes-only | 18 | 11.7 | $2.42 | $1.87 | $0.00 | $4.28 |
 | high | 18 | 26.4 | $3.55 | $8.25 | $0.00 | $11.80 |
@@ -228,12 +228,12 @@ Average output tokens per change, Claude's and GPT-6.3 Astra's together. Claude'
 | --- | ---: |
 | low | 34,500 |
 | medium | 43,800 |
-| old review-fix | 55,100 |
+| old review-fix | 54,100 |
 | new review-fix | 71,700 |
 | high | 77,200 |
 | xhigh | 103,300 |
 
-The old review-fix is averaged over 17 runs, because one recorded no tokens. For medium-fixes-only the number can't be separated from the medium run that it continued.
+For the old review-fix, GPT's tokens are averaged over 17 runs, because one recorded none. For medium-fixes-only the number can't be separated from the medium run that it continued.
 
 ## One review by Greptile Apex
 

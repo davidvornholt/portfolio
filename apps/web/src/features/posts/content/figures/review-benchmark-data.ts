@@ -52,9 +52,9 @@ export const waysOfReviewing = [
     family: 'review-fix',
     serious: { count: 17, of: seriousBugs },
     all: { count: 66, of: allBugs },
-    dollars: 5.95,
+    dollars: 5.85,
     minutes: 12.8,
-    outputTokens: 55_100,
+    outputTokens: 54_100,
   },
   {
     key: 'low',

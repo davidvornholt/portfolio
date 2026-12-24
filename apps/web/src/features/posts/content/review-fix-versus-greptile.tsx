@@ -253,6 +253,14 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
         GPT and then Opus found 27 of the 31 serious bugs in two reviews. GPT
         alone found 26 in three.
       </MDXParagraph>
+      <MDXParagraph>
+        So I ran all of review-fix once more, with Opus as its second reviewer.
+        That was cheaper, at $5.90 per change instead of $7.65, but it fixed 26
+        serious bugs instead of 28. review-fix reviews again only after it has
+        fixed something serious. After a second review by GPT, it went on to a
+        third in 12 of the 18 changes, and after one by Opus in only three. So
+        GPT does the second review too.
+      </MDXParagraph>
     </MDXSection>
 
     <MDXSection>

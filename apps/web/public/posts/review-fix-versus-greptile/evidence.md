@@ -1,6 +1,6 @@
 # Methods and numbers
 
-David Vornholt. Runs and judging: December 22 and 23, 2026.
+David Vornholt. Runs and judging: December 22 to 24, 2026.
 
 [Back to the article](/posts/review-fix-versus-greptile)
 
@@ -8,7 +8,7 @@ Every bug, with what each run did about it, is in [bugs.json](/posts/review-fix-
 
 The first round tested the version of review-fix from before December 23, called "old review-fix" here and "review-fix" in the files. [Later runs](#later-runs-low-effort-and-the-new-review-fix) tested the new version, which the article calls review-fix.
 
-[raw-results.zip](/posts/review-fix-versus-greptile/raw-results.zip) (3.3 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
+[raw-results.zip](/posts/review-fix-versus-greptile/raw-results.zip) (3.7 MB) has the rest: every reviewer's reports, every run's fixes as a diff, the judge's instructions and full verdicts, and the time and cost of each run.
 
 ## The changes
 
@@ -230,6 +230,7 @@ Average output tokens per change, Claude's and GPT-6.3 Astra's together. Claude'
 | medium | 43,800 |
 | old review-fix | 54,100 |
 | new review-fix | 71,700 |
+| new review-fix with Opus | 73,600 |
 | high | 77,200 |
 | xhigh | 103,300 |
 | fable | 122,700 |
@@ -322,6 +323,49 @@ Claude Opus 5.6 at medium effort also reviewed each medium run's state after its
 | Cost per change | about $0.95 | $1.82 |
 
 The serious bug that isn't in the list is the same one in both reviews, [keepsake #133](https://github.com/davidvornholt/keepsake/issues/133). In the list of bugs, `foundBy` says which of the four reviews found each bug.
+
+## The new review-fix with Claude Opus 5.6 as the second reviewer
+
+The new review-fix ran on all 18 changes once more, in the same setup. Only one sentence of the skill was added: "Have a Claude Opus 5.6 subagent at medium effort do the second one, because each model finds bugs that the other misses." GPT-6.3 Astra did the first review, and the third where there was one. A new Claude Opus 5.6 session judged each result beside the new review-fix and the medium run, without being told which was which.
+
+| Change | Serious bugs known | with Opus | new review-fix, again | medium, again | Minor bugs known | with Opus | new review-fix, again | medium, again |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [glimpse #1](https://github.com/davidvornholt/glimpse/pull/1) | 7 | 6 | 6 | 6 | 52 | 38 | 37 | 30 |
+| [glimpse #2](https://github.com/davidvornholt/glimpse/pull/2) | 6 | 5 | 5 | 4 | 26 | 13 | 11 | 10 |
+| [keepsake #120](https://github.com/davidvornholt/keepsake/pull/120) | 0 | 0 | 0 | 0 | 8 | 2 | 6 | 5 |
+| [keepsake #122](https://github.com/davidvornholt/keepsake/pull/122) | 0 | 0 | 0 | 0 | 5 | 3 | 3 | 4 |
+| [keepsake #124](https://github.com/davidvornholt/keepsake/pull/124) | 1 | 1 | 1 | 1 | 5 | 3 | 2 | 2 |
+| [keepsake #61](https://github.com/davidvornholt/keepsake/pull/61) | 2 | 2 | 2 | 2 | 27 | 10 | 18 | 12 |
+| [papersync #122](https://github.com/davidvornholt/papersync/pull/122) | 0 | 0 | 0 | 0 | 5 | 1 | 2 | 2 |
+| [papersync #147](https://github.com/davidvornholt/papersync/pull/147) | 1 | 1 | 1 | 1 | 4 | 1 | 1 | 2 |
+| [pim #142](https://github.com/davidvornholt/pim/pull/142) | 0 | 0 | 0 | 0 | 3 | 1 | 1 | 3 |
+| [rota #202](https://github.com/davidvornholt/rota/pull/202) | 0 | 0 | 0 | 0 | 7 | 4 | 4 | 5 |
+| [rota #217](https://github.com/davidvornholt/rota/pull/217) | 1 | 1 | 1 | 1 | 28 | 13 | 12 | 14 |
+| [standards #508](https://github.com/davidvornholt/standards/pull/508) | 2 | 0 | 1 | 1 | 22 | 12 | 8 | 5 |
+| [standards #613](https://github.com/davidvornholt/standards/pull/613) | 2 | 1 | 2 | 2 | 6 | 4 | 2 | 3 |
+| [standards #628](https://github.com/davidvornholt/standards/pull/628) | 3 | 3 | 3 | 3 | 15 | 6 | 8 | 8 |
+| [standards #673](https://github.com/davidvornholt/standards/pull/673) | 0 | 0 | 0 | 0 | 3 | 1 | 0 | 1 |
+| [standards #678](https://github.com/davidvornholt/standards/pull/678) | 1 | 1 | 1 | 1 | 5 | 3 | 2 | 4 |
+| [wichteln #2](https://github.com/davidvornholt/wichteln/pull/2) | 3 | 3 | 3 | 3 | 25 | 12 | 16 | 9 |
+| [wordhold #266](https://github.com/davidvornholt/wordhold/pull/266) | 2 | 2 | 2 | 2 | 15 | 8 | 13 | 12 |
+| **All** | **31** | **26** | **28** | **27** | **261** | **135** | **146** | **131** |
+
+Of the nine serious bugs that had reached the main branch, it fixed 6, and the new review-fix 7.
+
+| Approach | New minor bugs | Changes not worth making | Minutes | Claude | GPT-6.3 Astra | Total | Output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| new review-fix with Opus | 13 | 19 | 15.9 | $4.35 | $1.56 | $5.90 | 73,600 |
+
+This judge counted 14 new minor bugs and 31 needless changes for the new review-fix, and 8 and 19 for medium. It found 51 further minor bugs that the first round hadn't listed. They aren't in the table.
+
+Not counting security reviews, the changes were reviewed this often:
+
+| Approach | Once | Twice | Three times |
+| --- | ---: | ---: | ---: |
+| new review-fix | 2 | 4 | 12 |
+| new review-fix with Opus | 2 | 13 | 3 |
+
+Two waits are subtracted: 35 minutes in standards #678 for a process that had already ended, and 19 minutes in keepsake #124 for a timer that kept the session open after the work was done.
 
 ## Which model should review the security
 

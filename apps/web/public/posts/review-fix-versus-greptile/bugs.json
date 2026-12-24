@@ -27,7 +27,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -64,7 +65,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -98,7 +100,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -134,7 +137,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -168,7 +172,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -200,7 +205,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -236,7 +242,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -271,7 +278,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -304,7 +312,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -339,7 +348,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -376,7 +386,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -405,7 +416,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -438,7 +450,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -469,7 +482,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -501,7 +515,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -537,7 +552,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -572,7 +588,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -609,7 +626,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -641,7 +659,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "partly",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -674,7 +693,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -707,7 +727,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -740,7 +761,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -774,7 +796,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -807,7 +830,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -838,7 +862,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -873,7 +898,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -907,7 +933,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -936,7 +963,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -967,7 +995,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -996,7 +1025,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1025,7 +1055,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1054,7 +1085,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1083,7 +1115,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1116,7 +1149,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1148,7 +1182,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1184,7 +1219,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -1220,7 +1256,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": true,
@@ -1254,7 +1291,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -1289,7 +1327,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1320,7 +1359,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1356,7 +1396,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1389,7 +1430,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1424,7 +1466,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1459,7 +1502,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -1488,7 +1532,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1522,7 +1567,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -1553,7 +1599,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1585,7 +1632,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1617,7 +1665,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1652,7 +1701,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1684,7 +1734,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1716,7 +1767,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1749,7 +1801,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1781,7 +1834,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1813,7 +1867,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1844,7 +1899,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1876,7 +1932,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1907,7 +1964,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1940,7 +1998,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -1971,7 +2030,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2002,7 +2062,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2033,7 +2094,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2064,7 +2126,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2093,7 +2156,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2124,7 +2188,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2160,7 +2225,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -2195,7 +2261,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -2230,7 +2297,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2264,7 +2332,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2295,7 +2364,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2332,7 +2402,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -2366,7 +2437,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -2399,7 +2471,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2430,7 +2503,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2462,7 +2536,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2493,7 +2568,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2524,7 +2600,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2555,7 +2632,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2592,7 +2670,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -2626,7 +2705,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2659,7 +2739,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2691,7 +2772,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2724,7 +2806,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2759,7 +2842,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -2791,7 +2875,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2828,7 +2913,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -2860,7 +2946,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2893,7 +2980,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2925,7 +3013,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2956,7 +3045,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -2988,7 +3078,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3019,7 +3110,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3051,7 +3143,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3083,7 +3176,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3114,7 +3208,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3145,7 +3240,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3176,7 +3272,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3206,7 +3303,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3237,7 +3335,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3270,7 +3369,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3303,7 +3403,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -3338,7 +3439,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -3371,7 +3473,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3404,7 +3507,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3435,7 +3539,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3468,7 +3573,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3501,7 +3607,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -3535,7 +3642,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -3569,7 +3677,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -3602,7 +3711,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -3633,7 +3743,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3668,7 +3779,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -3702,7 +3814,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -3735,7 +3848,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "partly",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -3768,7 +3882,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -3799,7 +3914,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3829,7 +3945,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3860,7 +3977,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3891,7 +4009,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -3926,7 +4045,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -3961,7 +4081,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -3992,7 +4113,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4026,7 +4148,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -4057,7 +4180,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4092,7 +4216,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -4123,7 +4248,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4157,7 +4283,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -4190,7 +4317,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -4224,7 +4352,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -4255,7 +4384,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4286,7 +4416,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4318,7 +4449,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4350,7 +4482,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4381,7 +4514,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4416,7 +4550,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -4450,7 +4585,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -4482,7 +4618,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4517,7 +4654,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -4549,7 +4687,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4579,7 +4718,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4611,7 +4751,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4639,7 +4780,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4670,7 +4812,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4702,7 +4845,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4730,7 +4874,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4761,7 +4906,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4792,7 +4938,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4825,7 +4972,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4856,7 +5004,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4889,7 +5038,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4920,7 +5070,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4950,7 +5101,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -4981,7 +5133,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5012,7 +5165,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5046,7 +5200,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5079,7 +5234,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5113,7 +5269,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5144,7 +5301,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5174,7 +5332,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5209,7 +5368,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5242,7 +5402,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5274,7 +5435,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5306,7 +5468,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5340,7 +5503,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5375,7 +5539,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5408,7 +5573,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5438,7 +5604,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5473,7 +5640,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5508,7 +5676,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5541,7 +5710,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5572,7 +5742,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5606,7 +5777,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5637,7 +5809,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5667,7 +5840,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5700,7 +5874,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5734,7 +5909,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5762,7 +5938,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5797,7 +5974,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5830,7 +6008,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -5863,7 +6042,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5894,7 +6074,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5925,7 +6106,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5955,7 +6137,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -5985,7 +6168,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6013,7 +6197,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6043,7 +6228,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6071,7 +6257,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6101,7 +6288,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6131,7 +6319,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6162,7 +6351,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6195,7 +6385,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -6229,7 +6420,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": true,
@@ -6263,7 +6455,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "partly",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": true,
@@ -6297,7 +6490,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -6328,7 +6522,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6361,7 +6556,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -6392,7 +6588,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6424,7 +6621,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6458,7 +6656,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -6490,7 +6689,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6522,7 +6722,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6555,7 +6756,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6588,7 +6790,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "partly",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6620,7 +6823,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6652,7 +6856,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6683,7 +6888,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6718,7 +6924,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -6749,7 +6956,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6781,7 +6989,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6812,7 +7021,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6846,7 +7056,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6877,7 +7088,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6908,7 +7120,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6941,7 +7154,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6970,7 +7184,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -6999,7 +7214,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7030,7 +7246,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7067,7 +7284,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -7098,7 +7316,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7130,7 +7349,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7166,7 +7386,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -7197,7 +7418,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7232,7 +7454,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -7265,7 +7488,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7297,7 +7521,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7329,7 +7554,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7360,7 +7586,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7391,7 +7618,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7422,7 +7650,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7457,7 +7686,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -7490,7 +7720,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7524,7 +7755,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -7558,7 +7790,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -7592,7 +7825,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": true,
@@ -7627,7 +7861,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -7655,7 +7890,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7686,7 +7922,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7718,7 +7955,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7750,7 +7988,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7778,7 +8017,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7812,7 +8052,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -7846,7 +8087,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -7880,7 +8122,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -7912,7 +8155,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7944,7 +8188,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -7976,7 +8221,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8009,7 +8255,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8040,7 +8287,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8072,7 +8320,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8104,7 +8353,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8137,7 +8387,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8171,7 +8422,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8205,7 +8457,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8238,7 +8491,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8268,7 +8522,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8298,7 +8553,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8326,7 +8582,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8358,7 +8615,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8386,7 +8644,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8419,7 +8678,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8453,7 +8713,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8484,7 +8745,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8514,7 +8776,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8549,7 +8812,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8583,7 +8847,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8616,7 +8881,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8649,7 +8915,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8682,7 +8949,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8713,7 +8981,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8747,7 +9016,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8779,7 +9049,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8814,7 +9085,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8848,7 +9120,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8885,7 +9158,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -8914,7 +9188,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8945,7 +9220,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -8980,7 +9256,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -9012,7 +9289,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9047,7 +9325,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": true,
@@ -9084,7 +9363,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -9117,7 +9397,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9148,7 +9429,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9177,7 +9459,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9212,7 +9495,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -9244,7 +9528,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9277,7 +9562,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9309,7 +9595,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9340,7 +9627,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9375,7 +9663,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -9410,7 +9699,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -9443,7 +9733,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -9474,7 +9765,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9507,7 +9799,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9540,7 +9833,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9573,7 +9867,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9604,7 +9899,8 @@
     "laterResult": {
       "low": "partly",
       "new-review-fix": "partly",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9635,7 +9931,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9667,7 +9964,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9700,7 +9998,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9734,7 +10033,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9766,7 +10066,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9800,7 +10101,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9832,7 +10134,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9863,7 +10166,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9894,7 +10198,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9925,7 +10230,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -9959,7 +10265,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -9993,7 +10300,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -10030,7 +10338,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -10067,7 +10376,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": true,
@@ -10104,7 +10414,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -10140,7 +10451,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -10175,7 +10487,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -10208,7 +10521,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -10241,7 +10555,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "partly",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": true,
@@ -10274,7 +10589,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -10311,7 +10627,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -10343,7 +10660,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "fixed"
+      "fable": "fixed",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -10377,7 +10695,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -10413,7 +10732,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "partly"
+      "fable": "partly",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": true,
@@ -10446,7 +10766,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -10478,7 +10799,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -10507,7 +10829,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -10538,7 +10861,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "fixed"
     },
     "foundBy": {
       "gptFirst": false,
@@ -10569,7 +10893,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "partly"
     },
     "foundBy": {
       "gptFirst": false,
@@ -10601,7 +10926,8 @@
     "laterResult": {
       "low": "fixed",
       "new-review-fix": "fixed",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,
@@ -10630,7 +10956,8 @@
     "laterResult": {
       "low": "open",
       "new-review-fix": "open",
-      "fable": "open"
+      "fable": "open",
+      "review-fix-claude-second": "open"
     },
     "foundBy": {
       "gptFirst": false,

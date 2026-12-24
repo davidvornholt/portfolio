@@ -26,6 +26,8 @@ const axisTitleLine = 3;
 const ring = 0.35;
 // Around the letters, so that a line behind them doesn't cross them out.
 const halo = 5;
+// Around a square, so that two that touch don't look like one.
+const squareHalo = 5;
 const anchors = { start: 0, middle: 0.5, end: 1 } as const;
 
 const shownAt = {
@@ -145,6 +147,11 @@ const Drawing = ({
     ))}
     {placed.map(({ way, square }) => (
       <g key={way.key}>
+        <rect
+          {...square}
+          strokeWidth={squareHalo}
+          className="fill-background stroke-background"
+        />
         <rect
           {...square}
           strokeWidth={2}

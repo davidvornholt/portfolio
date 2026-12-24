@@ -44,6 +44,19 @@ export const waysOfReviewing = [
     outputTokens: 71_700,
   },
   {
+    key: 'review-fix-claude-second',
+    name: 'review-fix with Opus as second reviewer',
+    label: 'review-fix + Opus',
+    about:
+      'The same workflow, but Claude Opus 5.6 does the second review instead of GPT-6.3 Astra.',
+    family: 'review-fix',
+    serious: { count: 26, of: seriousBugs },
+    all: { count: 161, of: allBugs },
+    dollars: 5.9,
+    minutes: 15.9,
+    outputTokens: 73_600,
+  },
+  {
     key: 'review-fix',
     name: 'review-fix before December 23',
     label: 'Old review-fix',

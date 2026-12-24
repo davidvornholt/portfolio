@@ -45,7 +45,9 @@ const ReviewFixVersusGreptileBody = (): ReactNode => (
       </MDXParagraph>
       <MDXParagraph>
         review-fix fixed 28 of the 31 serious bugs. Greptile fixed 9, and
-        review-fix had fixed every one of those too.
+        review-fix had fixed every one of those too. This is a new version of
+        review-fix. I rewrote it after a first round on the same changes, in
+        which the old one fixed 17.
       </MDXParagraph>
       <PostFigure
         title="Share of the bugs that were fixed"

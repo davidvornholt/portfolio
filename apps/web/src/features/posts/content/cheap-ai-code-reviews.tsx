@@ -191,6 +191,18 @@ const CheapAiCodeReviewsBody = (): ReactNode => (
         effort, now in version 6.2. The fixes are made by whichever model leads
         the work, and that is no longer always Astra.
       </MDXParagraph>
+      <MDXParagraph>
+        Update, December 2026: I have now compared the effort levels twice,{' '}
+        <MDXAnchor href="https://github.com/davidvornholt/standards/pull/581">
+          in November
+        </MDXAnchor>{' '}
+        and{' '}
+        <MDXAnchor href="/posts/review-fix-versus-greptile">
+          in December
+        </MDXAnchor>
+        . Medium held up both times. The workflow around it didn’t, so I rewrote
+        it.
+      </MDXParagraph>
     </MDXSection>
 
     <MDXCallToAction

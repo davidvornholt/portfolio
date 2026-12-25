@@ -40,6 +40,10 @@ const routes: ReadonlyArray<{
     heading: 'It ran for 46 hours.',
   },
   {
+    path: '/posts/review-fix-versus-greptile',
+    heading: 'My review workflow fixed three times as many bugs as Greptile.',
+  },
+  {
     path: '/posts/cheap-ai-code-reviews',
     heading: 'Cheaper AI reviews missed the bugs that mattered.',
   },
@@ -105,6 +109,94 @@ test.describe('without JavaScript', () => {
     await page.getByText('Show the numbers as a table').click();
     await expect(page.getByRole('table')).toBeVisible();
   });
+});
+
+test('the review comparison changes its axes and describes each way of reviewing by pointer and keyboard', async ({
+  page,
+}) => {
+  await page.goto('/posts/review-fix-versus-greptile');
+  const figure = page.getByRole('figure').filter({
+    hasText: 'Share of the bugs that were fixed',
+  });
+  const slider = figure.getByRole('slider', { name: 'Way of reviewing' });
+  await expect(slider).toHaveAttribute(
+    'aria-valuetext',
+    'review-fix: 28 of 31 serious bugs, $7.65 per change',
+  );
+
+  await slider.focus();
+  await page.keyboard.press('Home');
+  await expect(slider).toHaveAttribute(
+    'aria-valuetext',
+    'Greptile Base: 9 of 31 serious bugs, $3.40 per change',
+  );
+  await expect(
+    figure.getByText('standard tier as the reviewer').filter({ visible: true }),
+  ).toBeVisible();
+
+  // Every square, also one that touches another, is chosen by a click on it.
+  const squares = figure
+    .locator('svg:visible g')
+    .filter({ has: page.locator('rect') })
+    .locator('rect:nth-child(2)');
+  const chosen = new Set<string | null>();
+  for (const square of await squares.all()) {
+    await square.click({ force: true });
+    chosen.add(await slider.getAttribute('aria-valuetext'));
+  }
+  expect(chosen.size).toBe(11);
+
+  await figure.getByText('Output tokens', { exact: true }).first().click();
+  await figure
+    .getByRole('radio', { name: 'Serious and minor bugs' })
+    .check({ force: true });
+  await expect(
+    figure.getByText('Not shown, because').filter({ visible: true }),
+  ).toContainText('Greptile Base');
+
+  // Moving over a square chooses it, and moving on across the empty part of
+  // the chart towards the details keeps it.
+  await squares.nth(6).hover({ force: true });
+  await slider.hover({ position: { x: 60, y: 60 }, force: true });
+  await expect(slider).toHaveAttribute(
+    'aria-valuetext',
+    'Short prompt, extra-high effort: 216 of 292 serious and minor bugs, 103,300 output tokens per change',
+  );
+  expect(await scanWcag22AaViolations(page)).toEqual([]);
+});
+
+test('the review benchmark shows each serious bug by pointer, keyboard and button', async ({
+  page,
+}) => {
+  await page.goto('/posts/review-fix-versus-greptile');
+  const figure = page.getByRole('figure').filter({
+    hasText: 'Every serious bug, and who fixed it',
+  });
+  const slider = figure.getByRole('slider', { name: 'Serious bug' });
+  const next = figure.getByRole('button', { name: 'Next' });
+
+  await slider.focus();
+  await page.keyboard.press('End');
+  await expect(figure.getByText('Bug 31 of 31')).toBeVisible();
+  await expect(figure.getByText('Fixed by: none.')).toBeVisible();
+  await expect(next).toBeDisabled();
+
+  const width = (await slider.boundingBox())?.width ?? 0;
+  for (const column of [30, 2, 1]) {
+    await slider.click({
+      position: { x: ((column - 0.5) / 31) * width, y: 20 },
+      force: true,
+    });
+    await expect(figure.getByText(`Bug ${column} of 31`)).toBeVisible();
+  }
+  await next.click();
+  await expect(figure.getByText('Bug 2 of 31')).toBeVisible();
+
+  const reviewers = page.getByRole('figure').filter({
+    hasText: 'Every serious bug, and which reviews found it',
+  });
+  await expect(reviewers.getByText('Found by: GPT + Opus.')).toBeVisible();
+  expect(await scanWcag22AaViolations(page)).toEqual([]);
 });
 
 const scrollTop = (): number => Math.round(globalThis.scrollY);

@@ -205,6 +205,14 @@ const ReviewFixVersusCodeRabbitBody = (): ReactNode => (
         general one found none. Every review, fix, and comment is public, so you
         can check my counting.
       </MDXParagraph>
+      <MDXParagraph>
+        Update, December 2026: I have rewritten review-fix and compared it with
+        another commercial reviewer. On 18 other changes, it{' '}
+        <MDXAnchor href="/posts/review-fix-versus-greptile">
+          fixed three times as many bugs as Greptile
+        </MDXAnchor>
+        .
+      </MDXParagraph>
     </MDXSection>
 
     <MDXCallToAction

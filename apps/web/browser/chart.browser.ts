@@ -3,6 +3,7 @@ import { mobileDeviceTag } from '@davidvornholt/browser-testing/playwright-confi
 import { expect, test } from './test';
 
 test('the chart opens its numbers as a table', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.getByText('Show the numbers as a table').click();
   await expect(page.getByRole('table')).toBeVisible();
@@ -13,9 +14,9 @@ test('the chart opens its numbers as a table', async ({ page }) => {
 });
 
 // The key under the chart dims every mark but its own. The dimming is drawn by
-// the stylesheet, which reads `aria-pressed` from the key that is held. This
-// stays apart from the scan above, which is slow with the table open and can
-// leave the pointer on a key.
+// the stylesheet, which reads `aria-pressed` from the key that is held, and
+// also dims the marks while a key is pointed at. So the resting color is read
+// before the pointer has been anywhere.
 test('a key under the chart is held by a press and released by the next', async ({
   page,
 }) => {

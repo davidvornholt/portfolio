@@ -30,6 +30,12 @@ const described: Readonly<
       'The library Linux desktops use to manage disks. A damaged exFAT drive is now reported as damaged instead of stopping the check.',
     href: 'https://github.com/storaged-project/libblockdev/pull/1226',
   },
+  'pingdotgg/t3code': {
+    name: 'T3 Code',
+    about:
+      'An app for working with coding agents. Agents are no longer offered an effort level that looked like the highest but had no effect.',
+    href: 'https://github.com/pingdotgg/t3code/pull/63938',
+  },
   'serokell/deploy-rs': {
     name: 'deploy-rs',
     about:

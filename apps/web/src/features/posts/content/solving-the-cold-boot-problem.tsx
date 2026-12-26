@@ -51,7 +51,6 @@ const Waits = (): ReactNode => (
         <div className="mt-2 h-4 bg-muted">
           <ChartBarFill
             percentage={(wait.milliseconds / longestWait) * percent}
-            className="text-foreground"
           />
         </div>
       </li>

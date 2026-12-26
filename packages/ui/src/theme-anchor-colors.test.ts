@@ -5,12 +5,9 @@ import { themeAnchorColors } from './theme-anchor-colors';
 const anchorCssNames = {
   paper100: 'paper-100',
   paper200: 'paper-200',
-  line300: 'line-300',
   ink900: 'ink-900',
   ink600: 'ink-600',
-  ink400: 'ink-400',
   ink200: 'ink-200',
-  red600: 'red-600',
 } as const satisfies Readonly<Record<keyof typeof themeAnchorColors, string>>;
 
 type Oklch = Readonly<{

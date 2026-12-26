@@ -30,10 +30,7 @@ export const ReviewCostChart = (): ReactNode => (
           </span>
         </p>
         <div className="mt-2 h-4 bg-muted">
-          <ChartBarFill
-            percentage={(setup.cost / scaleEnd) * percent}
-            className="text-foreground"
-          />
+          <ChartBarFill percentage={(setup.cost / scaleEnd) * percent} />
         </div>
       </li>
     ))}

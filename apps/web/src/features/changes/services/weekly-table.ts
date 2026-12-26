@@ -11,7 +11,7 @@ export type WeekCounts = Readonly<{
 
 const daysPerWeek = 7;
 
-const countWeek = (days: ReadonlyArray<SnapshotDay>): WeekCounts => {
+export const totalCounts = (days: ReadonlyArray<SnapshotDay>): WeekCounts => {
   const changes = days.flatMap((day) => day.changes);
   const count = (verdict: SnapshotChange['verdict']): number =>
     changes.filter((change) => change.verdict === verdict).length;
@@ -46,7 +46,4 @@ export const weeksOf = (
 /** The exact counts behind the chart, one row per seven days. */
 export const weeklyTable = (
   days: ReadonlyArray<SnapshotDay>,
-): ReadonlyArray<WeekCounts> => weeksOf(days).map(countWeek);
-
-export const totalCounts = (days: ReadonlyArray<SnapshotDay>): WeekCounts =>
-  countWeek(days);
+): ReadonlyArray<WeekCounts> => weeksOf(days).map(totalCounts);

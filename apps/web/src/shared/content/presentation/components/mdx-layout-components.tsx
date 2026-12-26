@@ -2,16 +2,8 @@ import type { ReactNode } from 'react';
 
 export const MDXSection = ({
   children,
-  className = '',
-  ariaLabel,
-}: Readonly<{
-  children: ReactNode;
-  className?: string;
-  ariaLabel?: string;
-}>): ReactNode => (
-  <section className={`mt-16 max-w-3xl ${className}`} aria-label={ariaLabel}>
-    {children}
-  </section>
+}: Readonly<{ children: ReactNode }>): ReactNode => (
+  <section className="mt-16 max-w-3xl">{children}</section>
 );
 
 export const MDXCallout = ({

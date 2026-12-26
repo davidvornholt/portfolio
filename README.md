@@ -1,6 +1,6 @@
 # Portfolio
 
-David Vornholt’s portfolio and blog.
+My portfolio and blog.
 
 ## Development
 

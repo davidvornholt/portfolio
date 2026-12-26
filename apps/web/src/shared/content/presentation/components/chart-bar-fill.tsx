@@ -4,16 +4,12 @@ import type { ReactNode } from 'react';
 // reaches the browser as the bar's own width.
 export const ChartBarFill = ({
   percentage,
-  className,
-}: Readonly<{
-  percentage: number;
-  className: string;
-}>): ReactNode => (
+}: Readonly<{ percentage: number }>): ReactNode => (
   <svg
     aria-hidden="true"
     viewBox="0 0 100 1"
     preserveAspectRatio="none"
-    className={`block size-full fill-current ${className}`}
+    className="block size-full fill-current text-foreground"
   >
     <rect width={percentage} height="1" />
   </svg>

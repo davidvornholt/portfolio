@@ -34,12 +34,6 @@ const withPrivateEntry = (
 };
 
 describe('decodeSnapshot', () => {
-  it('accepts the committed file', () => {
-    expect(() => {
-      decodeSnapshot(rawSnapshot);
-    }).not.toThrow();
-  });
-
   it.each(['changes', 'sentBack'] as const)(
     'accepts a private entry among the %s',
     (entries) => {

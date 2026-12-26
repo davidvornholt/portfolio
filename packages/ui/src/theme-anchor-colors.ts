@@ -8,10 +8,7 @@
 export const themeAnchorColors = {
   paper100: '#fafafa',
   paper200: '#f0f0f1',
-  line300: '#d0d1d2',
   ink900: '#0f0f11',
   ink600: '#4f5053',
-  ink400: '#858689',
   ink200: '#aaabad',
-  red600: '#dd141e',
 } as const;

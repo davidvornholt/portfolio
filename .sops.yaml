@@ -8,6 +8,7 @@ keys:
   # Dedicated PR preview environment identity. Its private key decrypts only
   # the forced-command SSH key below.
   - &github_actions_pr_preview age1ewj8v8sx396hyn8h2g92a3g2wqxyrd9wczx0k9qgz3h88vvaty6skxw2tx
+  - &github_actions_test_results age17v224rvz86yj6p2gecjf2h5xax96fvg5wdrzz4v74qf5p37cz35q2f8s3h
 creation_rules:
   - path_regex: secrets/dev\.yaml$
     key_groups:
@@ -31,3 +32,10 @@ creation_rules:
           - *david-z890-nixos
           - *david-x1-nixos
           - *github_actions_pr_preview
+  # The key of the bucket in which pull requests share their test results.
+  - path_regex: secrets/test-results-ci\.yaml$
+    key_groups:
+      - age:
+          - *david-z890-nixos
+          - *david-x1-nixos
+          - *github_actions_test_results

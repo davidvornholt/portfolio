@@ -25,7 +25,7 @@ const fetchFontResource = ({
   url: string;
 }>) =>
   Effect.tryPromise({
-    try: () => fetch(url),
+    try: (signal) => fetch(url, { signal }),
     catch: (cause) =>
       new GoogleFontRequestError({
         family,

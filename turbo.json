@@ -37,8 +37,8 @@
       "dependsOn": ["^transit"]
     },
     "test:browser": {
-      "dependsOn": ["build"],
-      "cache": false
+      "dependsOn": ["build", "transit"],
+      "outputs": []
     }
   }
 }

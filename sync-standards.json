@@ -33,10 +33,17 @@
         ".agents/skills/ux-ui",
         ".mise/config.toml",
         "biome.base.jsonc",
+        "biome-plugins/no-error-in-place-of-data.grit",
+        "biome-plugins/no-open-server-function.grit",
+        "biome-plugins/no-pool-without-error-handler.grit",
+        "biome-plugins/no-process-time-zone.grit",
+        "biome-plugins/no-request-url-origin.grit",
         "biome-plugins/no-sibling-feature-imports.grit",
         "biome-plugins/no-tailwind-palette-classes.grit",
         "biome-plugins/no-unasserted-accessibility-scan.grit",
         "biome-plugins/no-uncancellable-request.grit",
+        "biome-plugins/no-unlogged-recovery.grit",
+        "biome-plugins/no-unread-query-error.grit",
         "justfile",
         "secrets.just",
         "nix/standards-bun.nix",
@@ -52,6 +59,9 @@
     }
   },
   "addons": {
+    "failing-writes": {
+      "paths": ["packages/failing-writes"]
+    },
     "pr-preview": {
       "paths": [
         ".github/actions/pr-preview-config",

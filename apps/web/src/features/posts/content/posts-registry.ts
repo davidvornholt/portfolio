@@ -1,5 +1,5 @@
+import { animationThatNeverRunsPost } from './animation-that-never-runs';
 import { cheapAiCodeReviewsPost } from './cheap-ai-code-reviews';
-import { everyElementWasADragRegionPost } from './every-element-was-a-drag-region';
 import { executableEngineeringStandardsPost } from './executable-engineering-standards';
 import { masteringOklchPost } from './mastering-oklch-tailwind-v4';
 import type { Post } from './post-meta';
@@ -12,7 +12,7 @@ import { thisSiteLookedAiMadePost } from './this-site-looked-ai-made';
 // Two posts of one day are listed in this order: the comparison with
 // CodeRabbit follows from the review loop, so it counts as the later one.
 export const posts: ReadonlyArray<Post> = [
-  everyElementWasADragRegionPost,
+  animationThatNeverRunsPost,
   reviewFixVersusGreptilePost,
   thisSiteLookedAiMadePost,
   cheapAiCodeReviewsPost,

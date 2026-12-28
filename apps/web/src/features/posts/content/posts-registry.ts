@@ -1,5 +1,6 @@
 import { cheapAiCodeReviewsPost } from './cheap-ai-code-reviews';
 import { executableEngineeringStandardsPost } from './executable-engineering-standards';
+import { bankAccountPost } from './i-gave-ai-agents-access-to-my-bank-account';
 import { masteringOklchPost } from './mastering-oklch-tailwind-v4';
 import type { Post } from './post-meta';
 import { reviewFixVersusCodeRabbitPost } from './review-fix-versus-coderabbit';
@@ -11,6 +12,7 @@ import { thisSiteLookedAiMadePost } from './this-site-looked-ai-made';
 // Two posts of one day are listed in this order: the comparison with
 // CodeRabbit follows from the review loop, so it counts as the later one.
 export const posts: ReadonlyArray<Post> = [
+  bankAccountPost,
   reviewFixVersusGreptilePost,
   thisSiteLookedAiMadePost,
   cheapAiCodeReviewsPost,

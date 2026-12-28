@@ -114,6 +114,10 @@ test.describe('without JavaScript', () => {
 test('the review comparison changes its axes and describes each way of reviewing by pointer and keyboard', async ({
   page,
 }) => {
+  // Focusing the slider scrolls to it. While that scroll is animated, a forced
+  // click lands beside its target, because it doesn't wait for the page to
+  // stand still.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/posts/review-fix-versus-greptile');
   const figure = page.getByRole('figure').filter({
     hasText: 'Share of the bugs that were fixed',
@@ -155,8 +159,9 @@ test('the review comparison changes its axes and describes each way of reviewing
   ).toContainText('Greptile Base');
 
   // Moving over a square chooses it, and moving on across the empty part of
-  // the chart towards the details keeps it.
-  await squares.nth(6).hover({ force: true });
+  // the chart towards the details keeps it. The first hover isn't forced, so
+  // that it waits until the square stands at its place on the new axes.
+  await squares.nth(6).hover();
   await slider.hover({ position: { x: 60, y: 60 }, force: true });
   await expect(slider).toHaveAttribute(
     'aria-valuetext',
@@ -168,6 +173,8 @@ test('the review comparison changes its axes and describes each way of reviewing
 test('the review benchmark shows each serious bug by pointer, keyboard and button', async ({
   page,
 }) => {
+  // As above, the forced clicks need a page that doesn't scroll smoothly.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/posts/review-fix-versus-greptile');
   const figure = page.getByRole('figure').filter({
     hasText: 'Every serious bug, and who fixed it',

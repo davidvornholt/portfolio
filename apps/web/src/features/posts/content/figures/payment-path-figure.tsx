@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 type Step = Readonly<{
-  kind: 'end' | 'open' | 'shut';
+  kind: 'end' | 'gate';
   title: string;
   text: string;
 }>;
@@ -13,17 +13,17 @@ const steps: ReadonlyArray<Step> = [
     text: 'Kontor writes it down. Nothing reaches the bank.',
   },
   {
-    kind: 'open',
+    kind: 'gate',
     title: 'I approve it in the chat',
-    text: 'The agent runs the command that says I agreed. Kontor has to believe it.',
+    text: 'I see the payee, the IBAN, the amount and whether I have paid them before.',
   },
   {
-    kind: 'shut',
+    kind: 'gate',
     title: 'The bank checks the name',
     text: 'If it doesn’t match the IBAN, Kontor drops the transfer.',
   },
   {
-    kind: 'shut',
+    kind: 'gate',
     title: 'I approve it in the bank’s app',
     text: 'It is on my phone and shows me the payee and the amount.',
   },
@@ -32,8 +32,7 @@ const steps: ReadonlyArray<Step> = [
 
 const markers = {
   end: 'size-6 bg-foreground',
-  open: 'h-6 w-full border-2 border-foreground border-dashed bg-background lg:h-full lg:w-8',
-  shut: 'h-6 w-full bg-foreground lg:h-full lg:w-8',
+  gate: 'h-6 w-full bg-foreground lg:h-full lg:w-8',
 } as const;
 
 /** The way of a payment, with the gates it passes: down on a phone, across on a wide screen. */

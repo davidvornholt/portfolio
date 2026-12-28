@@ -1,4 +1,3 @@
-import { animationThatNeverRunsPost } from './animation-that-never-runs';
 import { cheapAiCodeReviewsPost } from './cheap-ai-code-reviews';
 import { executableEngineeringStandardsPost } from './executable-engineering-standards';
 import { masteringOklchPost } from './mastering-oklch-tailwind-v4';
@@ -8,11 +7,12 @@ import { reviewFixVersusGreptilePost } from './review-fix-versus-greptile';
 import { reviewLoopRanFor46HoursPost } from './review-loop-ran-for-46-hours';
 import { solvingTheColdBootProblemPost } from './solving-the-cold-boot-problem';
 import { thisSiteLookedAiMadePost } from './this-site-looked-ai-made';
+import { electronAppCpuPost } from './why-an-electron-app-kept-my-cpu-busy';
 
 // Two posts of one day are listed in this order: the comparison with
 // CodeRabbit follows from the review loop, so it counts as the later one.
 export const posts: ReadonlyArray<Post> = [
-  animationThatNeverRunsPost,
+  electronAppCpuPost,
   reviewFixVersusGreptilePost,
   thisSiteLookedAiMadePost,
   cheapAiCodeReviewsPost,

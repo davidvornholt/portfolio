@@ -59,8 +59,9 @@ const BankAccountBody = (): ReactNode => (
 
     <MDXSection>
       <MDXParagraph>
-        Payments are the newest part. My first one went between two of my own
-        accounts, and the bank did without its two checks for it.
+        Payments are the newest part. I tried one with a single cent, and even
+        for that, my bank checked the name and asked me to approve it in its
+        app.
       </MDXParagraph>
       <MDXParagraph>
         Kontor never sends the same transfer twice. If the bank’s answer gets

@@ -57,6 +57,10 @@ const projects = [
     owner: githubArchiveOwner,
     about: 'An internet radio for seniors: five buttons on a Raspberry Pi.',
   },
+  {
+    name: 'familienarchiv',
+    about: 'A TV app that shows a family its old photos and films.',
+  },
 ] as const;
 
 // The small chart of a project, in pixels: one square per change, a week as

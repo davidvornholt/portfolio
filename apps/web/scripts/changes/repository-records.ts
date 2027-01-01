@@ -126,13 +126,10 @@ export const fetchSiteRecord = Effect.fn('fetchSiteRecord')(function* (
   const changes = yield* Effect.forEach(nodes, (node) => {
     const verdict = known.get(node.number);
     return verdict === undefined
-      ? Effect.map(
-          publicChange(node),
-          (change): SiteVerdict => ({
-            number: node.number,
-            verdict: change.verdict,
-          }),
-        )
+      ? Effect.map(publicChange(node), (change): SiteVerdict => ({
+          number: node.number,
+          verdict: change.verdict,
+        }))
       : Effect.succeed<SiteVerdict>({ number: node.number, verdict });
   });
   const tally = (verdict: SiteVerdict['verdict']): number =>
@@ -191,12 +188,10 @@ export const fetchAcceptedElsewhere = Effect.fn('fetchAcceptedElsewhere')(
       );
     }
     return [...merged]
-      .map(
-        ([name, changes]): SnapshotAcceptedProject => ({
-          repository: name,
-          changes,
-        }),
-      )
+      .map(([name, changes]): SnapshotAcceptedProject => ({
+        repository: name,
+        changes,
+      }))
       .sort(byChangesThenName);
   },
 );

@@ -60,7 +60,7 @@ export const ChangesTable = ({
             <tr key={week.firstDay} className="border-border border-b">
               <th
                 scope="row"
-                className="whitespace-nowrap py-2 pr-3 font-normal"
+                className="py-2 pr-3 font-normal whitespace-nowrap"
               >
                 {day(week.firstDay)} to {day(week.lastDay)}
               </th>

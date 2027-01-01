@@ -22,8 +22,8 @@ export const Footer = (): ReactNode => {
           comes into view. */}
       <div aria-hidden="true">
         <PlayOnView className="keeps-colors" margin="0px 0px -24px 0px">
-          <div className="landing-square mb-0.5 size-3 bg-foreground" />
-          <div className="landing-bar bleed h-4 bg-bar" />
+          <div className="landing-square bg-foreground mb-0.5 size-3" />
+          <div className="landing-bar bleed bg-bar h-4" />
         </PlayOnView>
       </div>
 
@@ -31,7 +31,7 @@ export const Footer = (): ReactNode => {
         <BuildLine build={buildInfo} />
       </div>
 
-      <div className="mt-12 flex flex-col gap-4 text-muted-foreground text-sm md:flex-row md:items-center md:justify-between">
+      <div className="text-muted-foreground mt-12 flex flex-col gap-4 text-sm md:flex-row md:items-center md:justify-between">
         <nav
           aria-label="Sections"
           className="flex flex-wrap gap-x-6 gap-y-2 print:hidden"

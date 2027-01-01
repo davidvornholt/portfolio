@@ -37,15 +37,15 @@ export const PostList = ({
             alt=""
             className="col-start-2 row-span-3 row-start-1 w-full justify-end self-start lg:col-start-1 lg:row-span-1 lg:justify-start lg:self-center"
           />
-          <strong className="col-start-1 max-w-4xl font-bold text-xl leading-snug tracking-tight underline decoration-2 decoration-transparent underline-offset-4 group-hover:decoration-current md:text-2xl lg:col-start-auto">
+          <strong className="col-start-1 max-w-4xl text-xl leading-snug font-bold tracking-tight underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-current md:text-2xl lg:col-start-auto">
             {post.title}
           </strong>
           {post.excerpt === undefined ? null : (
-            <span className="col-start-1 max-w-2xl text-muted-foreground leading-relaxed lg:col-start-auto">
+            <span className="text-muted-foreground col-start-1 max-w-2xl leading-relaxed lg:col-start-auto">
               {post.excerpt}
             </span>
           )}
-          <span className="col-start-1 whitespace-nowrap text-muted-foreground text-sm lg:col-start-auto lg:text-right">
+          <span className="text-muted-foreground col-start-1 text-sm whitespace-nowrap lg:col-start-auto lg:text-right">
             {post.date === undefined ? null : (
               <time dateTime={post.date} className="block">
                 {formatPostDate(post.date)}

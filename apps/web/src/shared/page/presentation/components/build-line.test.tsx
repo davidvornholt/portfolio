@@ -10,7 +10,7 @@ const commit = {
 };
 
 const text = (build: Parameters<typeof BuildLine>[0]['build']): string =>
-  renderToStaticMarkup(<BuildLine build={build} />).replace(/<[^>]+>/gu, '');
+  renderToStaticMarkup(<BuildLine build={build} />).replaceAll(/<[^>]+>/gu, '');
 
 describe('the footer line about the build', () => {
   // The page is built for every change on `main`, also for one the chart

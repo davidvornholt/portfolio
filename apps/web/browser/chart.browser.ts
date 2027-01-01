@@ -54,50 +54,54 @@ const narrow = { width: 390, height: 900 } as const;
 // or resizing the window lays out other squares. A change pinned in a week
 // that stays visible keeps its panel. A phone gets another window on the
 // chart, so this runs there too.
-test('the keyboard steps through the chart, describes each change, and keeps a pinned change across widths', {
-  tag: mobileDeviceTag,
-}, async ({ page }) => {
-  await page.setViewportSize(wide);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  const stepper = page.getByRole('slider', {
-    name: 'Step through the changes one by one',
-  });
-  const previous = page.getByRole('button', { name: 'Previous change' });
-  // The stepper covers the squares once the page has measured them.
-  await expect(stepper).not.toHaveAttribute('max', '0');
-  await stepper.focus();
-  const latest = await stepper.inputValue();
-  for (let step = 0; step < 3; step += 1) {
-    await stepper.press('ArrowLeft');
-  }
+test(
+  'the keyboard steps through the chart, describes each change, and keeps a pinned change across widths',
+  {
+    tag: mobileDeviceTag,
+  },
+  async ({ page }) => {
+    await page.setViewportSize(wide);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const stepper = page.getByRole('slider', {
+      name: 'Step through the changes one by one',
+    });
+    const previous = page.getByRole('button', { name: 'Previous change' });
+    // The stepper covers the squares once the page has measured them.
+    await expect(stepper).not.toHaveAttribute('max', '0');
+    await stepper.focus();
+    const latest = await stepper.inputValue();
+    for (let step = 0; step < 3; step += 1) {
+      await stepper.press('ArrowLeft');
+    }
 
-  await expect(stepper).not.toHaveValue(latest);
-  // The description arrives with the details, which load on first use.
-  await expect(stepper).toHaveAttribute(
-    'aria-valuetext',
-    describedChangePattern,
-  );
-  await expect(previous).toBeVisible();
-  expect(await scanWcag22AaViolations(page)).toEqual([]);
-  const pinned = (await stepper.getAttribute('aria-valuetext')) ?? '';
-  const wideMax = Number(await stepper.getAttribute('max'));
+    await expect(stepper).not.toHaveValue(latest);
+    // The description arrives with the details, which load on first use.
+    await expect(stepper).toHaveAttribute(
+      'aria-valuetext',
+      describedChangePattern,
+    );
+    await expect(previous).toBeVisible();
+    expect(await scanWcag22AaViolations(page)).toEqual([]);
+    const pinned = (await stepper.getAttribute('aria-valuetext')) ?? '';
+    const wideMax = Number(await stepper.getAttribute('max'));
 
-  await page.setViewportSize(narrow);
-  await expect
-    .poll(async () => Number(await stepper.getAttribute('max')))
-    .toBeLessThan(wideMax);
-  await expect(previous).toBeVisible();
-  await expect(stepper).toHaveAttribute('aria-valuetext', pinned);
+    await page.setViewportSize(narrow);
+    await expect
+      .poll(async () => Number(await stepper.getAttribute('max')))
+      .toBeLessThan(wideMax);
+    await expect(previous).toBeVisible();
+    await expect(stepper).toHaveAttribute('aria-valuetext', pinned);
 
-  await page.setViewportSize(wide);
-  await expect(stepper).toHaveAttribute('max', String(wideMax));
-  await expect(previous).toBeVisible();
-  await expect(stepper).toHaveAttribute('aria-valuetext', pinned);
+    await page.setViewportSize(wide);
+    await expect(stepper).toHaveAttribute('max', String(wideMax));
+    await expect(previous).toBeVisible();
+    await expect(stepper).toHaveAttribute('aria-valuetext', pinned);
 
-  await stepper.press('Escape');
-  await expect(previous).toBeHidden();
-});
+    await stepper.press('Escape');
+    await expect(previous).toBeHidden();
+  },
+);
 
 // Pointing at a link around a group of squares makes one of them hop, and
 // another one the next time: a project's row in the ledger, and the changes

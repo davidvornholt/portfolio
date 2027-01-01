@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import bugs from '../../../../../public/posts/review-fix-versus-greptile/bugs.json' with {
-  type: 'json',
-};
+import bugs from '../../../../../public/posts/review-fix-versus-greptile/bugs.json' with { type: 'json' };
 import {
   allBugs,
   foundByReview,

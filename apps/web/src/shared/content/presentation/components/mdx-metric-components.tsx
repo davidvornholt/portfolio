@@ -10,7 +10,7 @@ export const MDXStatCard = ({
   subtext: string;
 }>): ReactNode => (
   <div className="border-foreground border-t-2 pt-3 pb-2">
-    <p className="font-bold text-4xl tabular-nums tracking-tight">{value}</p>
+    <p className="text-4xl font-bold tracking-tight tabular-nums">{value}</p>
     <p className="mt-1 font-semibold">{label}</p>
     <p className="text-muted-foreground text-sm">{subtext}</p>
   </div>
@@ -34,8 +34,8 @@ export const MDXFeatureCard = ({
   description: string;
 }>): ReactNode => (
   <div className="border-foreground border-t-2 pt-3">
-    <h3 className="font-bold text-lg tracking-tight">{title}</h3>
-    <p className="mt-1 text-muted-foreground leading-relaxed">{description}</p>
+    <h3 className="text-lg font-bold tracking-tight">{title}</h3>
+    <p className="text-muted-foreground mt-1 leading-relaxed">{description}</p>
   </div>
 );
 

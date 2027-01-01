@@ -17,11 +17,11 @@ export const ReviewRoundsChart = (): ReactNode => (
   <div>
     <ul className="flex gap-6 text-sm">
       <li className="flex items-center gap-2">
-        <span aria-hidden="true" className="size-3 bg-foreground" />
+        <span aria-hidden="true" className="bg-foreground size-3" />
         Serious
       </li>
       <li className="flex items-center gap-2">
-        <span aria-hidden="true" className="size-3 bg-foreground/25" />
+        <span aria-hidden="true" className="bg-foreground/25 size-3" />
         Small
       </li>
     </ul>
@@ -38,7 +38,7 @@ export const ReviewRoundsChart = (): ReactNode => (
                     aria-hidden="true"
                     viewBox={`0 0 1 ${tallest}`}
                     preserveAspectRatio="none"
-                    className="block h-44 w-full border-foreground border-b"
+                    className="border-foreground block h-44 w-full border-b"
                   >
                     <rect
                       y={tallest - serious - small}
@@ -61,7 +61,7 @@ export const ReviewRoundsChart = (): ReactNode => (
                     +{small}
                     <span className="sr-only"> small</span>
                   </p>
-                  <p className="mt-1 text-muted-foreground text-sm">{name}</p>
+                  <p className="text-muted-foreground mt-1 text-sm">{name}</p>
                 </li>
               );
             })}

@@ -57,13 +57,11 @@ const reviewedEdits: ReadonlyArray<Edit> = [
       mintOf(workflow, 'atrium-schule').id = 'changes-token-renamed';
     },
   },
-  ...['gate', 'build', 'release'].map(
-    (job): Edit => ({
-      name: `the ${job} job also runs on the schedule`,
-      reports: `jobs.${job}.if is`,
-      apply: (workflow) => alsoOn(workflow, job, 'schedule'),
-    }),
-  ),
+  ...['gate', 'build', 'release'].map((job): Edit => ({
+    name: `the ${job} job also runs on the schedule`,
+    reports: `jobs.${job}.if is`,
+    apply: (workflow) => alsoOn(workflow, job, 'schedule'),
+  })),
   {
     name: 'the dispatching job is given the key that decrypts the secrets',
     reports: 'jobs.daily-dispatch.steps[0].env.SOPS_AGE_KEY reads a secret',

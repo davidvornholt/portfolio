@@ -7,8 +7,7 @@ import { loadGoogleFont } from './og-fonts';
 import { ogImageSize } from './og-image-size';
 
 const family = 'Sofia Sans';
-const boldWeight = 700 as const;
-const regularWeight = 400 as const;
+const fontWeights = { bold: 700, regular: 400 } as const;
 
 type OgCardProps = Readonly<{
   title: string;
@@ -26,25 +25,25 @@ export const createOgImageResponse = Effect.fn('createOgImageResponse')(
       [
         loadGoogleFont({
           family,
-          weight: boldWeight,
+          weight: fontWeights.bold,
           text: `${title}${footerLeft}`,
         }).pipe(
           Effect.map((data) => ({
             name: family,
             data,
-            weight: boldWeight,
+            weight: fontWeights.bold,
             style: 'normal' as const,
           })),
         ),
         loadGoogleFont({
           family,
-          weight: regularWeight,
+          weight: fontWeights.regular,
           text: `${subtitle ?? ''}${footerRight}`,
         }).pipe(
           Effect.map((data) => ({
             name: family,
             data,
-            weight: regularWeight,
+            weight: fontWeights.regular,
             style: 'normal' as const,
           })),
         ),

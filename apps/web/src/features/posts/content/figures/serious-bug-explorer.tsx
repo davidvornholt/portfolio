@@ -72,7 +72,7 @@ const WithCode = ({ text }: { readonly text: string }): ReactNode =>
     index % 2 === 0 ? (
       part
     ) : (
-      // biome-ignore lint/suspicious/noArrayIndexKey: The parts of one text never change their order.
+      // eslint-disable-next-line react/no-array-index-key -- The parts of one text never change their order.
       <code key={index} className="font-mono text-[0.9em]">
         {part}
       </code>
@@ -97,13 +97,13 @@ const Details = ({
   const partly = waysWith(bug, ways, 'partly');
   return (
     <>
-      <p className="font-bold text-lg leading-snug">
+      <p className="text-lg leading-snug font-bold">
         <WithCode text={bug.title} />
       </p>
       <p className="mt-2 leading-relaxed">
         <WithCode text={bug.whatHappens} />
       </p>
-      <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+      <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
         {bug.pullRequest}. {done} by: {waysWith(bug, ways, 'done') || 'none'}.
         {partly === '' ? null : ` Partly: ${partly}.`}
         {bug.reachedMain
@@ -158,7 +158,7 @@ export const SeriousBugExplorer = ({
               pointAt(event);
             }
           }}
-          className="relative cursor-pointer noscript:cursor-auto touch-pan-y has-focus-visible:outline-3 has-focus-visible:outline-ring has-focus-visible:outline-offset-4"
+          className="has-focus-visible:outline-ring relative cursor-pointer touch-pan-y has-focus-visible:outline-3 has-focus-visible:outline-offset-4 noscript:cursor-auto"
         >
           <Cells bugs={bugs} rows={ways.length} selected={selected} />
           <input
@@ -172,11 +172,11 @@ export const SeriousBugExplorer = ({
               setSelected(event.currentTarget.valueAsNumber - 1)
             }
             // Its thumb is wider than a column, so it would choose a neighbour.
-            className="pointer-events-none absolute inset-0 m-0 noscript:hidden size-full opacity-0"
+            className="pointer-events-none absolute inset-0 m-0 size-full opacity-0 noscript:hidden"
           />
         </div>
       </div>
-      <div className="mt-6 flex noscript:hidden items-center gap-3">
+      <div className="mt-6 flex items-center gap-3 noscript:hidden">
         <button
           type="button"
           disabled={selected === 0}

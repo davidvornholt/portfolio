@@ -70,7 +70,8 @@
     /* Held, while no key is pointed at. */
     section:has([data-legend="p"][aria-pressed="true"]):not(
         :has([data-legend]:is(:hover, :focus-visible))
-      ) .field {
+      )
+      .field {
       --mark-failed: var(--mark-faint);
       --mark-unchecked: var(--mark-faint);
       --mark-caught: var(--mark-faint-inside);

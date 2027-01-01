@@ -97,9 +97,9 @@ const useDetails = (wanted: boolean): Snapshot | undefined => {
     }
     let current = true;
     const load = async (): Promise<void> => {
-      const module = await import('@/features/changes/data/changes.json');
+      const loaded = await import('@/features/changes/data/changes.json');
       if (current) {
-        setDetails(module.default as unknown as Snapshot);
+        setDetails(loaded.default as unknown as Snapshot);
       }
     };
     // Without the details the panel still shows the day, so a failed

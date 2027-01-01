@@ -1,4 +1,4 @@
-import type * as playwright from '@playwright/test';
+import type { APIRequestContext } from '@playwright/test';
 import { expect, test } from './test';
 
 // Link previews and crawlers read the served HTML without running scripts, so
@@ -24,7 +24,7 @@ const headValue = (html: string, pattern: RegExp): string | undefined =>
   pattern.exec(html)?.groups?.value;
 
 const sitemapPaths = async (
-  request: playwright.APIRequestContext,
+  request: APIRequestContext,
 ): Promise<ReadonlyArray<string>> => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   return Array.from(
@@ -36,7 +36,7 @@ const sitemapPaths = async (
 // Every page names two card images, Open Graph's and X's, and the build has
 // already rendered them, so the server answers from its cache.
 const expectPrerenderedCards = async (
-  request: playwright.APIRequestContext,
+  request: APIRequestContext,
   path: string,
 ): Promise<string> => {
   const html = await (await request.get(path)).text();

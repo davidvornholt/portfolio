@@ -2,7 +2,6 @@
   "name": "portfolio",
   "version": "0.0.0",
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
     "turbo": "^2.11.17",
     "typescript": "7.0.2"
   },
@@ -14,10 +13,12 @@
   "private": true,
   "scripts": {
     "standards": "bash .agents/skills/standards-sync/scripts/standards.sh",
-    "check": "bun run standards check && turbo run lint check-types test build test:browser --output-logs=errors-only",
+    "check": "bun run standards check && turbo run lint fmt:check check-types test build test:browser --output-logs=errors-only",
     "check:fix": "bun run standards check && turbo run lint:fix check-types test build test:browser --output-logs=errors-only",
-    "lint": "biome check --error-on-warnings .",
-    "lint:fix": "biome check --write --error-on-warnings .",
+    "lint": "bun lint",
+    "lint:fix": "bun lint --fix && bun fmt",
+    "fmt": "bun fmt --ignore-pattern=apps/web/src/features/changes/data/changes.json",
+    "fmt:check": "bun fmt --check",
     "test:browser": "turbo run test:browser",
     "dev": "turbo run dev --filter=@portfolio/web",
     "build": "turbo run build --filter=@portfolio/web",

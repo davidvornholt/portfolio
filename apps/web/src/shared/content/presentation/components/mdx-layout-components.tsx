@@ -13,7 +13,7 @@ export const MDXCallout = ({
   title?: string;
   children: ReactNode;
 }>): ReactNode => (
-  <div className="my-8 border-foreground border-l-4 py-1 pl-6 text-lg leading-relaxed">
+  <div className="border-foreground my-8 border-l-4 py-1 pl-6 text-lg leading-relaxed">
     {title === undefined ? null : <p className="font-bold">{title}</p>}
     <div className={title === undefined ? 'font-semibold' : 'mt-1'}>
       {children}
@@ -29,8 +29,8 @@ export const MDXCheckItem = ({
   description: string;
 }>): ReactNode => (
   <li className="border-border border-b py-4">
-    <p className="font-bold text-lg">{title}</p>
-    <p className="mt-1 text-lg text-muted-foreground leading-relaxed">
+    <p className="text-lg font-bold">{title}</p>
+    <p className="text-muted-foreground mt-1 text-lg leading-relaxed">
       {description}
     </p>
   </li>
@@ -41,7 +41,7 @@ export const MDXCheckList = ({
 }: {
   readonly children: ReactNode;
 }): ReactNode => (
-  <ul className="mt-6 border-foreground border-t-2">{children}</ul>
+  <ul className="border-foreground mt-6 border-t-2">{children}</ul>
 );
 
 export const MDXCallToAction = ({
@@ -55,10 +55,10 @@ export const MDXCallToAction = ({
   href: string;
   linkText: string;
 }>): ReactNode => (
-  <section className="mt-20 flex max-w-3xl flex-col justify-between gap-6 border-foreground border-t-2 pt-8 sm:flex-row sm:items-center">
+  <section className="border-foreground mt-20 flex max-w-3xl flex-col justify-between gap-6 border-t-2 pt-8 sm:flex-row sm:items-center">
     <div>
-      <p className="font-bold text-xl tracking-tight">{title}</p>
-      <p className="text-lg text-muted-foreground">{description}</p>
+      <p className="text-xl font-bold tracking-tight">{title}</p>
+      <p className="text-muted-foreground text-lg">{description}</p>
     </div>
     <a
       href={href}
@@ -66,7 +66,7 @@ export const MDXCallToAction = ({
       rel="noopener noreferrer"
       data-umami-event="content-cta"
       data-umami-event-title={title}
-      className="keeps-colors inline-flex h-12 shrink-0 items-center justify-center whitespace-nowrap border-2 border-foreground bg-foreground px-6 font-semibold text-background hover:bg-background hover:text-foreground active:translate-y-px"
+      className="keeps-colors border-foreground bg-foreground text-background hover:bg-background hover:text-foreground inline-flex h-12 shrink-0 items-center justify-center border-2 px-6 font-semibold whitespace-nowrap active:translate-y-px"
     >
       {linkText}
     </a>

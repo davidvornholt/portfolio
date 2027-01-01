@@ -9,7 +9,7 @@ export const ChartBarFill = ({
     aria-hidden="true"
     viewBox="0 0 100 1"
     preserveAspectRatio="none"
-    className="block size-full fill-current text-foreground"
+    className="text-foreground block size-full fill-current"
   >
     <rect width={percentage} height="1" />
   </svg>

@@ -126,12 +126,10 @@ export const fetchFailedAttempts = Effect.fn('fetchFailedAttempts')(function* (
           'a private repository',
           filters,
         );
-        return sentBack(runs).map(
-          (run): FailedAttempt => ({
-            startedAt: run.startedAt,
-            source: undefined,
-          }),
-        );
+        return sentBack(runs).map((run): FailedAttempt => ({
+          startedAt: run.startedAt,
+          source: undefined,
+        }));
       }
       const runs = yield* failedRuns(
         decodePublicPage,
@@ -151,17 +149,15 @@ export const fetchFailedAttempts = Effect.fn('fetchFailedAttempts')(function* (
             'A run of a public repository has an address outside that repository, which may have been renamed or made private since it was found.',
         });
       }
-      return sentBack(runs).map(
-        (run): FailedAttempt => ({
-          startedAt: run.startedAt,
-          source: {
-            repository,
-            workflow: run.workflow ?? 'A workflow',
-            title: run.title,
-            url: run.url,
-          },
-        }),
-      );
+      return sentBack(runs).map((run): FailedAttempt => ({
+        startedAt: run.startedAt,
+        source: {
+          repository,
+          workflow: run.workflow ?? 'A workflow',
+          title: run.title,
+          url: run.url,
+        },
+      }));
     }),
     { concurrency: concurrentRepositories },
   );

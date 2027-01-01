@@ -24,7 +24,7 @@ export const SyntaxHighlighter = async ({
   return (
     <div
       className="overflow-x-auto [&_code]:font-mono [&_code]:text-sm [&_code]:leading-relaxed [&_pre]:m-0 [&_pre]:p-4"
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: Shiki output is trusted
+      // eslint-disable-next-line react/no-danger -- Shiki output is trusted
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

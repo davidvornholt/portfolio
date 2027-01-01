@@ -10,7 +10,7 @@ export const Arrow = ({ to }: { readonly to: 'left' | 'right' }): ReactNode => (
     aria-hidden="true"
     viewBox="0 0 16 12"
     data-to={to}
-    className="inline-block h-[0.75em] w-[1em] fill-none stroke-2 stroke-current align-baseline data-[to=left]:-scale-x-100"
+    className="inline-block h-[0.75em] w-[1em] fill-none stroke-current stroke-2 align-baseline data-[to=left]:-scale-x-100"
   >
     <path d="M0 6h14M9 1l5 5-5 5" strokeLinecap="square" />
   </svg>

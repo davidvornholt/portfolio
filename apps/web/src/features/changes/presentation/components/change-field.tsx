@@ -44,7 +44,7 @@ const changeSquares = (day: FieldDay): string =>
 const Stack = ({ html }: { readonly html: string }): ReactNode => (
   <div
     className="field-stack"
-    // biome-ignore lint/security/noDangerouslySetInnerHtml: the markup is generated from counts and verdict codes, with no text from outside.
+    // eslint-disable-next-line react/no-danger -- the markup is generated from counts and verdict codes, with no text from outside.
     dangerouslySetInnerHTML={{ __html: html }}
   />
 );

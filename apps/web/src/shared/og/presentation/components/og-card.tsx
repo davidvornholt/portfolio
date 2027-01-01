@@ -21,7 +21,7 @@ const Skyline = ({
   <div style={{ display: 'flex', alignItems: 'flex-end', gap: squareGap }}>
     {columns.map((height, column) => (
       <div
-        // biome-ignore lint/suspicious/noArrayIndexKey: a column is a week, identified by its place and by nothing else.
+        // eslint-disable-next-line react/no-array-index-key -- a column is a week, identified by its place and by nothing else.
         key={column}
         style={{
           display: 'flex',
@@ -32,7 +32,6 @@ const Skyline = ({
       >
         {Array.from({ length: height }, (_, row) => (
           <div
-            // biome-ignore lint/suspicious/noArrayIndexKey: the squares of a column are identical and never reorder.
             key={row}
             style={{
               width: squareSize,

@@ -67,7 +67,7 @@ const Item = ({
 }>): ReactNode => (
   <>
     {mark}{' '}
-    <strong className="font-semibold text-foreground tabular-nums">
+    <strong className="text-foreground font-semibold tabular-nums">
       <PerWindow model={model} text={(counts) => count(pick(counts))} />
     </strong>{' '}
     {children}
@@ -131,14 +131,14 @@ export const ChangeLegend = ({
   model,
 }: Readonly<{ id: string; model: FieldModel }>): ReactNode => (
   <>
-    <div id={id} className="keeps-colors mt-4 max-w-3xl text-muted-foreground">
+    <div id={id} className="keeps-colors text-muted-foreground mt-4 max-w-3xl">
       <p>
         One square is one change to my software, from the last{' '}
         <PerWindow model={model} text={(_, weeks) => String(weeks)} /> weeks.
       </p>
       <LegendKeys keys={keysOf(model)} />
     </div>
-    <p className="mt-2 max-w-3xl text-muted-foreground text-sm">
+    <p className="text-muted-foreground mt-2 max-w-3xl text-sm">
       Updated{' '}
       <time dateTime={model.updatedOn}>{formatPostDate(model.updatedOn)}</time>.
       Private projects show only changes that passed, without their names.

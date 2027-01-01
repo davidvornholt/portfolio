@@ -21,12 +21,12 @@ const standards = 'https://github.com/davidvornholt/standards';
 const owners = [
   {
     kind: 'Shared',
-    example: 'biome.base.jsonc',
+    example: 'lint-rules/standards.js',
     rule: 'Belongs to the rulebook. A local edit makes the check fail.',
   },
   {
     kind: 'The project’s own',
-    example: 'biome.jsonc',
+    example: 'lint-rules/repository.js',
     rule: 'Belongs to the project. This is where its own rules go.',
   },
   {
@@ -42,7 +42,7 @@ const Owners = (): ReactNode => (
       <div key={owner.kind}>
         <dt className="font-bold">{owner.kind}</dt>
         <dd className="mt-1 font-mono text-sm">{owner.example}</dd>
-        <dd className="mt-2 text-muted-foreground leading-snug">
+        <dd className="text-muted-foreground mt-2 leading-snug">
           {owner.rule}
         </dd>
       </div>

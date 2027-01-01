@@ -111,15 +111,15 @@ const PostPage = async ({ params }: PostPageProps): Promise<ReactNode> => {
       <article className="page-column pt-8 pb-24 md:pt-12">
         <header className="grid gap-x-14 gap-y-8 lg:grid-cols-13 lg:items-start">
           <div className="lg:col-span-8">
-            <h1 className="font-bold text-4xl leading-[1.05] tracking-tight md:text-6xl">
+            <h1 className="text-4xl leading-[1.05] font-bold tracking-tight md:text-6xl">
               {post.meta.title}
             </h1>
             {post.meta.subtitle === undefined ? null : (
-              <p className="mt-4 max-w-2xl font-semibold text-xl leading-snug md:text-2xl">
+              <p className="mt-4 max-w-2xl text-xl leading-snug font-semibold md:text-2xl">
                 {post.meta.subtitle}
               </p>
             )}
-            <p className="mt-6 text-muted-foreground">
+            <p className="text-muted-foreground mt-6">
               <time dateTime={post.meta.date}>
                 {formatPostDate(post.meta.date)}
               </time>

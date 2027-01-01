@@ -45,10 +45,10 @@ export const MDXCodeSnippet = ({
   const code = reindentCode(source);
 
   return (
-    <div className="my-8 bg-muted">
+    <div className="bg-muted my-8">
       {title === undefined ? null : (
-        <div className="flex items-baseline justify-between gap-4 px-4 pt-4 text-muted-foreground text-sm">
-          <span className="wrap-anywhere min-w-0">{title}</span>
+        <div className="text-muted-foreground flex items-baseline justify-between gap-4 px-4 pt-4 text-sm">
+          <span className="min-w-0 wrap-anywhere">{title}</span>
           <span className="shrink-0">
             {languageNames[language] ?? language}
           </span>

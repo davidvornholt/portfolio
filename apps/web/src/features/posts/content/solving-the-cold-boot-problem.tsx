@@ -48,7 +48,7 @@ const Waits = (): ReactNode => (
             {wait.milliseconds.toLocaleString('en-US')} ms
           </span>
         </p>
-        <div className="mt-2 h-4 bg-muted">
+        <div className="bg-muted mt-2 h-4">
           <ChartBarFill
             percentage={(wait.milliseconds / longestWait) * percent}
           />

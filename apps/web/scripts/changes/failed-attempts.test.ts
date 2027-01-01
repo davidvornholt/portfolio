@@ -29,7 +29,6 @@ let lastRunId = 0;
 // A run as GitHub's REST API returns it, with the fields a private
 // repository's response also carries. Each one gets an id of its own.
 const wireRun = (headSha: string, startedAt: string, updatedAt: string) => ({
-  // biome-ignore lint/suspicious/noAssignInExpressions: counting up is the whole point of this fixture.
   id: (lastRunId += 1),
   head_sha: headSha,
   run_started_at: `2026-11-07T${startedAt}Z`,
@@ -186,7 +185,7 @@ describe('fetchFailedAttempts and the address of a run', () => {
       'https://github.com/owner/name-and-more/actions/runs/1',
       'https://example.test/owner/name/actions/runs/1',
     ]) {
-      // biome-ignore lint/performance/noAwaitInLoops: three cases of one check, run one after the other.
+      // eslint-disable-next-line no-await-in-loop -- three cases of one check, run one after the other.
       const { exit } = await run(
         () =>
           wirePage([

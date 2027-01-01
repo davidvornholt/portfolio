@@ -68,11 +68,11 @@ const Picture = ({ work }: { readonly work: WorkSummary }): ReactNode => (
         alt={work.image.alt}
         placeholder="blur"
         sizes={workPictureSizes}
-        className="aspect-[16/10] w-full border border-border object-cover object-top"
+        className="border-border aspect-[16/10] w-full border object-cover object-top"
       />
     </TravellingPicture>
     {work.image.caption === undefined ? null : (
-      <figcaption className="mt-2 text-muted-foreground text-sm">
+      <figcaption className="text-muted-foreground mt-2 text-sm">
         {work.image.caption}
       </figcaption>
     )}
@@ -81,11 +81,11 @@ const Picture = ({ work }: { readonly work: WorkSummary }): ReactNode => (
 
 const Description = ({ work }: { readonly work: WorkSummary }): ReactNode => (
   <>
-    <h3 className="font-bold text-2xl tracking-tight md:text-[1.75rem]">
+    <h3 className="text-2xl font-bold tracking-tight md:text-[1.75rem]">
       {work.title}
     </h3>
-    <p className="mt-1 font-semibold text-lg md:text-xl">{work.subtitle}</p>
-    <p className="mt-3 max-w-xl text-lg text-muted-foreground leading-relaxed">
+    <p className="mt-1 text-lg font-semibold md:text-xl">{work.subtitle}</p>
+    <p className="text-muted-foreground mt-3 max-w-xl text-lg leading-relaxed">
       {work.summary}
     </p>
     <Facts work={work} />

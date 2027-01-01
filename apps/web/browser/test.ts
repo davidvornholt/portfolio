@@ -18,5 +18,4 @@ export const test = base.extend<{ refuseAnalytics: undefined }>({
   ],
 });
 
-// biome-ignore lint/performance/noBarrelFile: The journeys import `expect` next to the extended `test`, as from Playwright itself.
 export { expect } from '@playwright/test';

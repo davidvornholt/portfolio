@@ -28,21 +28,17 @@
       down,
       calc(
         (
-          100cqi -
-          var(--columns) *
-          var(--gap) -
-          (var(--days) - 1) *
-          var(--gap)
-        ) /
-        (2 * var(--columns))
+            100cqi - var(--columns) * var(--gap) - (var(--days) - 1) *
+              var(--gap)
+          ) /
+          (2 * var(--columns))
       ),
       1px
     );
     --row: calc(var(--square) + var(--gap));
     --slot-start: round(nearest, calc(var(--square) * 0.4), 1px);
     --slot-end: calc(
-      var(--slot-start) +
-      max(1px, calc(var(--square) - 2 * var(--slot-start)))
+      var(--slot-start) + max(1px, calc(var(--square) - 2 * var(--slot-start)))
     );
   }
 
@@ -57,11 +53,8 @@
     position: relative;
     flex: none;
     inline-size: calc(
-      var(--day-columns) *
-      2 *
-      var(--square) +
-      (2 * var(--day-columns) - 1) *
-      var(--gap)
+      var(--day-columns) * 2 * var(--square) + (2 * var(--day-columns) - 1) *
+        var(--gap)
     );
   }
 

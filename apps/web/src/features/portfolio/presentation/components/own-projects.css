@@ -29,6 +29,19 @@
     }
   }
 
+  /* A project without a chart: its name and its sentence on one line. */
+  .project-row-plain {
+    grid-template: "name" "about" / minmax(0, 1fr);
+    padding-block: 0.625rem;
+  }
+
+  @media (min-width: 48rem) {
+    .project-row-plain {
+      grid-template: "name about" / 10rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+
   /* The whole row is the link, and pointing at it turns it into a bar. */
   .project-row:is(:hover, :focus-visible) {
     background-color: var(--bar);

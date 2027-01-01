@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Effect, Exit } from 'effect';
 import {
-  type Contexts,
   checks,
+  type Contexts,
   found,
   type Handlers,
   lastPage,

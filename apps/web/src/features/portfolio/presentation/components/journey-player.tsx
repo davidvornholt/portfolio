@@ -141,7 +141,7 @@ const inOrder = async (
     if (signal.aborted) {
       return;
     }
-    // biome-ignore lint/performance/noAwaitInLoops: each step starts where the one before it ended.
+    // eslint-disable-next-line no-await-in-loop -- each step starts where the one before it ended.
     await step();
   }
 };
@@ -374,6 +374,7 @@ export const JourneyPlayer = ({
     return () => {
       observer.disconnect();
       globalThis.removeEventListener('beforeprint', finish);
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- It must stop the playback that runs when the page is left.
       controllerRef.current?.abort();
     };
   }, []);

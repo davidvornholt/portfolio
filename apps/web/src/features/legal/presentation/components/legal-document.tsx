@@ -19,10 +19,10 @@ export const LegalDocument = ({
     <BackNavigation href="/" label="Home" />
     <article className="page-column pt-8 pb-24 md:pt-12">
       <header className="mb-12">
-        <h1 className="font-bold text-4xl leading-[1.05] tracking-tight md:text-6xl">
+        <h1 className="text-4xl leading-[1.05] font-bold tracking-tight md:text-6xl">
           {title}
         </h1>
-        <p className="mt-4 text-muted-foreground">
+        <p className="text-muted-foreground mt-4">
           {eyebrow}, last updated {lastUpdated}
         </p>
       </header>
@@ -39,7 +39,7 @@ export const LegalSection = ({
   children: ReactNode;
 }>): ReactNode => (
   <section className="mb-12">
-    <h2 className="mb-4 font-bold text-2xl tracking-tight">{title}</h2>
+    <h2 className="mb-4 text-2xl font-bold tracking-tight">{title}</h2>
     {children}
   </section>
 );
@@ -49,7 +49,7 @@ export const LegalAddress = ({
 }: Readonly<{
   children: ReactNode;
 }>): ReactNode => (
-  <address className="mb-6 text-lg not-italic leading-relaxed">
+  <address className="mb-6 text-lg leading-relaxed not-italic">
     {children}
   </address>
 );

@@ -18,7 +18,7 @@ export const LightnessRow = ({
           aria-hidden="true"
           viewBox="0 0 1 1"
           preserveAspectRatio="none"
-          className="block h-16 w-full border border-border sm:h-24"
+          className="border-border block h-16 w-full border sm:h-24"
         >
           <rect
             data-slot="color-swatch"
@@ -45,7 +45,7 @@ export const SiteContrasts = (): ReactNode => (
     {siteContrasts.map((pair) => (
       <div key={pair.name} className="flex flex-col-reverse justify-end">
         <dt className="text-muted-foreground">{pair.name}</dt>
-        <dd className="font-bold text-3xl tabular-nums tracking-tight">
+        <dd className="text-3xl font-bold tracking-tight tabular-nums">
           {ratio(pair.value, 1)}
         </dd>
       </div>

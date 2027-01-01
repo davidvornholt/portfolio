@@ -116,7 +116,7 @@ describe('the tokens and owners a run is given', () => {
 
   it('fails on an empty entry instead of dropping it', async () => {
     for (const tokens of ['token-1, ,token-3', 'token-1,token-2,', '']) {
-      // biome-ignore lint/performance/noAwaitInLoops: three cases of one check, run one after the other.
+      // eslint-disable-next-line no-await-in-loop -- three cases of one check, run one after the other.
       const { failure, requested } = await check(tokens);
 
       expect(failure).toContain('TokenCoverageError');

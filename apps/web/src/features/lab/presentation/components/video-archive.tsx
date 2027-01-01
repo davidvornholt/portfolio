@@ -15,10 +15,10 @@ export const VideoArchive = (): ReactNode => (
             className="group grid gap-x-14 gap-y-2 py-6 md:grid-cols-13 md:py-7"
           >
             <span className="md:col-span-7">
-              <strong className="block max-w-xl font-bold text-xl leading-snug tracking-tight underline-offset-4 group-hover:underline group-hover:decoration-2 md:text-2xl">
+              <strong className="block max-w-xl text-xl leading-snug font-bold tracking-tight underline-offset-4 group-hover:underline group-hover:decoration-2 md:text-2xl">
                 {project.title}
               </strong>
-              <span className="mt-1 block text-muted-foreground text-sm">
+              <span className="text-muted-foreground mt-1 block text-sm">
                 {project.type}, {project.language}, {project.date}
               </span>
             </span>

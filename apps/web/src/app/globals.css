@@ -1,6 +1,4 @@
-/* biome-ignore lint/nursery/useLayeredStyles: The imported stylesheet declares its own cascade layers. */
 @import "tailwindcss";
-/* biome-ignore lint/nursery/useLayeredStyles: The imported stylesheet declares its own cascade layers. */
 @import "@portfolio/ui/theme.css";
 
 @layer overrides {
@@ -116,11 +114,8 @@
     *::before,
     *::after {
       /* Reduced-motion must override utility declarations and inline styles. */
-      /* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override transition utility declarations. */
       animation-duration: 0.01ms !important;
-      /* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override transition utility declarations. */
       animation-iteration-count: 1 !important;
-      /* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override transition utility declarations. */
       transition-duration: 0.01ms !important;
     }
   }

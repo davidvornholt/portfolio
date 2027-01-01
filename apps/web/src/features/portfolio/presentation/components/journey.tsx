@@ -57,7 +57,7 @@ const steps = [
 export const Journey = (): ReactNode => (
   <section id="how" className="journey -scroll-mt-16 md:-scroll-mt-24">
     <div className="page-column">
-      <h2 className="max-w-4xl font-bold text-3xl tracking-tight md:text-5xl md:leading-[1.05]">
+      <h2 className="max-w-4xl text-3xl font-bold tracking-tight md:text-5xl md:leading-[1.05]">
         The path of every change
       </h2>
       <p className="mt-4 max-w-2xl text-lg md:text-xl md:leading-snug">
@@ -109,7 +109,7 @@ export const Journey = (): ReactNode => (
           >
             <span
               aria-hidden="true"
-              className="journey-step-number font-bold text-muted-foreground"
+              className="journey-step-number text-muted-foreground font-bold"
             >
               {position + 1}
             </span>
@@ -122,7 +122,7 @@ export const Journey = (): ReactNode => (
       </ol>
     </JourneyPlayer>
 
-    <div className="page-column mt-14 border-foreground border-t-2 pt-6 md:mt-16">
+    <div className="page-column border-foreground mt-14 border-t-2 pt-6 md:mt-16">
       <p className="text-muted-foreground">
         The picture follows a real change to my rulebook’s own tool:{' '}
         <a
@@ -138,15 +138,15 @@ export const Journey = (): ReactNode => (
       </p>
       <div className="journey-example">
         <p>
-          <strong className="block font-bold text-5xl tracking-tight md:text-6xl">
+          <strong className="block text-5xl font-bold tracking-tight md:text-6xl">
             3
           </strong>
-          <span className="mt-2 block text-muted-foreground">
+          <span className="text-muted-foreground mt-2 block">
             blockers in the first review, none in the second
           </span>
         </p>
         <p>
-          <strong className="block font-bold text-xl tracking-tight">
+          <strong className="block text-xl font-bold tracking-tight">
             The most important one
           </strong>
           <span className="mt-2 block text-lg leading-snug">
@@ -165,10 +165,10 @@ export const Journey = (): ReactNode => (
           </span>
         </p>
         <p>
-          <strong className="block whitespace-nowrap font-bold text-5xl tracking-tight md:text-6xl">
+          <strong className="block text-5xl font-bold tracking-tight whitespace-nowrap md:text-6xl">
             25 min
           </strong>
-          <span className="mt-2 block text-muted-foreground">
+          <span className="text-muted-foreground mt-2 block">
             for both reviews and all fixes
           </span>
         </p>

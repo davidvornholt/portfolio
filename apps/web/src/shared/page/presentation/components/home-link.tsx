@@ -53,7 +53,7 @@ export const HomeLink = (): ReactNode => {
     <Link
       href="/"
       onClick={play}
-      className="mark-lifts inline-flex items-center gap-2.5 font-bold text-lg tracking-tight"
+      className="mark-lifts inline-flex items-center gap-2.5 text-lg font-bold tracking-tight"
     >
       <BarMark ref={markRef} className="mark-hops h-3.75 w-4.5" />
       David Vornholt

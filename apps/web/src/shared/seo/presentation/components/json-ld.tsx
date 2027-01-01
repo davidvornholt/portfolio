@@ -9,7 +9,7 @@ export const JsonLd = ({
 }: Readonly<{ data: Readonly<Record<string, unknown>> }>): ReactNode => (
   <script
     type="application/ld+json"
-    // biome-ignore lint/security/noDangerouslySetInnerHtml: a JSON-LD script needs its payload as raw text, and the escaping above keeps it inert.
+    // eslint-disable-next-line react/no-danger -- a JSON-LD script needs its payload as raw text, and the escaping above keeps it inert.
     dangerouslySetInnerHTML={{
       __html: JSON.stringify(data).replaceAll('<', '\\u003c'),
     }}

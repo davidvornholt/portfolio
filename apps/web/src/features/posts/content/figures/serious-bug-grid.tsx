@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react';
-import bugs from '../../../../../public/posts/review-fix-versus-greptile/bugs.json' with {
-  type: 'json',
-};
+import bugs from '../../../../../public/posts/review-fix-versus-greptile/bugs.json' with { type: 'json' };
 import { type SeriousBug, SeriousBugExplorer } from './serious-bug-explorer';
 
 type Bug = (typeof bugs)[number];

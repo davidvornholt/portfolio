@@ -16,7 +16,7 @@ export const Section = ({
     id={id}
     className="page-column -scroll-mt-16 pt-28 md:-scroll-mt-24 md:pt-36"
   >
-    <h2 className="max-w-4xl font-bold text-3xl tracking-tight md:text-5xl md:leading-[1.05]">
+    <h2 className="max-w-4xl text-3xl font-bold tracking-tight md:text-5xl md:leading-[1.05]">
       {heading}
     </h2>
     {lede === undefined ? null : (

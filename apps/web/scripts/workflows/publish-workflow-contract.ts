@@ -22,9 +22,9 @@ import {
   at,
   expression,
   keysOf,
-  type Step,
   same,
   sorted,
+  type Step,
   unless,
 } from './workflow-tree';
 
@@ -211,7 +211,9 @@ const releaseStepViolations = (workflow: unknown): ReadonlyArray<string> => {
 const credentialViolations = (parts: Parts): ReadonlyArray<string> => [
   ...same(
     'the steps that read a SOPS secret',
-    parts.credentials.map((step) => `${step.job}: ${at(step.step, 'id')}`),
+    parts.credentials.map(
+      (step) => `${step.job}: ${String(at(step.step, 'id'))}`,
+    ),
     credentialSteps.map((step) => `build: ${step.id}`),
   ),
   ...parts.credentials.flatMap((step) => [

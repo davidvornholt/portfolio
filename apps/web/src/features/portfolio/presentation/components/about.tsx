@@ -23,7 +23,7 @@ export const About = (): ReactNode => (
           the code, and my work moved from typing it to deciding what gets built
           and what is good enough to go live.
         </p>
-        <p className="mt-5 max-w-xl text-lg text-muted-foreground leading-relaxed">
+        <p className="text-muted-foreground mt-5 max-w-xl text-lg leading-relaxed">
           I speak German and English at a native level and get by in French and
           Spanish.
         </p>
@@ -32,7 +32,7 @@ export const About = (): ReactNode => (
         {timeline.map((entry) => (
           <li
             key={entry.what}
-            className="grid grid-cols-[7.5rem_1fr] border-border border-b py-3.5 leading-snug"
+            className="border-border grid grid-cols-[7.5rem_1fr] border-b py-3.5 leading-snug"
           >
             <span className="font-bold">{entry.when}</span>
             <span>{entry.what}</span>

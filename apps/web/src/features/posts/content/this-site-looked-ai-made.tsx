@@ -34,7 +34,7 @@ const ThisSiteLookedAiMadeBody = (): ReactNode => (
           alt="The old home page: a cream background, the name David Vornholt in a large serif, a quotation in brown italics, a forest green button, and a portrait photo."
           placeholder="blur"
           sizes="(min-width: 48rem) 48rem, 100vw"
-          className="w-full border border-border"
+          className="border-border w-full border"
         />
       </PostFigure>
     </MDXSection>

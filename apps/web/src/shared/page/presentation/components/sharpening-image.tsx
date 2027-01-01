@@ -46,7 +46,7 @@ export const SharpeningImage = ({
       src={src}
       alt={alt}
       sizes={sizes}
-      priority={true}
+      preload={true}
       className="absolute inset-0 size-full"
     />
   </span>

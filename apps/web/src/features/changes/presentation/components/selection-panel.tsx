@@ -35,7 +35,7 @@ export const SelectionPanel = ({
       {description === undefined ? null : ` · ${description.project}`}
     </p>
     {description?.title === undefined ? null : (
-      <p className="mt-0.5 font-bold text-base leading-snug">
+      <p className="mt-0.5 text-base leading-snug font-bold">
         {description.title}
       </p>
     )}

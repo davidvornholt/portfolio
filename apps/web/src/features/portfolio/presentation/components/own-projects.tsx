@@ -208,14 +208,14 @@ export const OwnProjects = ({
   return (
     <>
       <div className="mt-14 flex flex-wrap items-end justify-between gap-x-6 gap-y-1 md:mt-16">
-        <h3 className="font-bold text-2xl tracking-tight">
+        <h3 className="text-2xl font-bold tracking-tight">
           My own projects, open to read
         </h3>
         <p className="text-muted-foreground text-sm">
           Changes merged in the last {weekCount} weeks, one square each
         </p>
       </div>
-      <ul className="keeps-colors mt-5 border-foreground border-t-2">
+      <ul className="keeps-colors border-foreground mt-5 border-t-2">
         {charted.map((row) => (
           <li key={row.name} className="border-border border-b">
             <HoppingLink
@@ -226,12 +226,12 @@ export const OwnProjects = ({
               data-umami-event-project={row.name}
               className="project-row"
             >
-              <strong className="project-name font-bold text-xl tracking-tight">
+              <strong className="project-name text-xl font-bold tracking-tight">
                 {row.name}
               </strong>
               <span className="project-about leading-snug">{row.about}</span>
               <Weeks weeks={sinceFirstChange(row.weeks)} />
-              <span className="project-total font-bold text-xl tabular-nums tracking-tight">
+              <span className="project-total text-xl font-bold tracking-tight tabular-nums">
                 {row.total}
                 <span className="sr-only">
                   {' '}
@@ -244,7 +244,7 @@ export const OwnProjects = ({
       </ul>
       {others.length === 0 ? null : (
         <>
-          <h4 className="mt-8 font-semibold text-muted-foreground text-sm">
+          <h4 className="text-muted-foreground mt-8 text-sm font-semibold">
             Also open to read
           </h4>
           <ul className="mt-3 grid gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-12">
@@ -261,10 +261,10 @@ export const OwnProjects = ({
                   data-umami-event-project={row.name}
                   className="group block"
                 >
-                  <strong className="font-bold underline decoration-2 decoration-transparent underline-offset-4 group-hover:decoration-current">
+                  <strong className="font-bold underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-current">
                     {row.name}
                   </strong>
-                  <span className="mt-0.5 block text-muted-foreground leading-snug">
+                  <span className="text-muted-foreground mt-0.5 block leading-snug">
                     {row.about}
                   </span>
                 </a>

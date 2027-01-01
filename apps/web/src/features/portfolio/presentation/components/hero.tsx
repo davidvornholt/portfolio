@@ -15,7 +15,7 @@ export const Hero = ({
     {field}
 
     <div className="grid gap-y-5 pt-6 md:pt-8 lg:grid-cols-13">
-      <h1 className="font-bold text-[2.125rem] leading-[1.06] tracking-tight sm:text-5xl lg:col-span-10 lg:text-[4rem] lg:leading-[1.03] 2xl:text-[4.5rem]">
+      <h1 className="text-[2.125rem] leading-[1.06] font-bold tracking-tight sm:text-5xl lg:col-span-10 lg:text-[4rem] lg:leading-[1.03] 2xl:text-[4.5rem]">
         <span className="block text-balance">
           I wrote code by&nbsp;hand for six years.
         </span>{' '}
@@ -29,13 +29,13 @@ export const Hero = ({
         <Image
           src={portraitImage}
           alt="David Vornholt"
-          priority={true}
+          preload={true}
           placeholder="blur"
           sizes="(min-width: 64rem) 22vw, 5rem"
           className="aspect-square w-20 object-cover object-[50%_18%] lg:aspect-[4/5] lg:w-full"
         />
         <figcaption className="text-muted-foreground text-sm leading-snug lg:mt-2.5">
-          <strong className="block font-bold text-foreground">
+          <strong className="text-foreground block font-bold">
             David Vornholt
           </strong>
           Co-founder and CTO of ProsaBridge
@@ -52,13 +52,13 @@ export const Hero = ({
         <p className="mt-5 flex flex-wrap gap-3 print:hidden">
           <Link
             href="#work"
-            className="keeps-colors inline-flex h-12 items-center border-2 border-foreground bg-foreground px-6 font-semibold text-background hover:bg-background hover:text-foreground active:translate-y-px"
+            className="keeps-colors border-foreground bg-foreground text-background hover:bg-background hover:text-foreground inline-flex h-12 items-center border-2 px-6 font-semibold active:translate-y-px"
           >
             See what I build
           </Link>
           <Link
             href="#contact"
-            className="inline-flex h-12 items-center border-2 border-foreground px-6 font-semibold hover:bg-foreground hover:text-background active:translate-y-px"
+            className="border-foreground hover:bg-foreground hover:text-background inline-flex h-12 items-center border-2 px-6 font-semibold active:translate-y-px"
           >
             Write to me
           </Link>

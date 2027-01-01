@@ -1,4 +1,3 @@
-// biome-ignore lint/correctness/noUnresolvedImports: React 19.3 exports ViewTransition, and the TypeScript compiler resolves it. Biome 2.5 does not see a constant that the types declare with `export const` inside their namespace.
 import { type ReactNode, ViewTransition } from 'react';
 import './page-transitions.css';
 

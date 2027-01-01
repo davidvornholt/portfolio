@@ -31,7 +31,7 @@ export const Header = (): ReactNode => (
         ))}
         <Link
           href={contactItem.href}
-          className="inline-flex h-11 items-center border-2 border-foreground px-4 hover:bg-foreground hover:text-background active:translate-y-px"
+          className="border-foreground hover:bg-foreground hover:text-background inline-flex h-11 items-center border-2 px-4 active:translate-y-px"
         >
           {contactItem.label}
         </Link>
@@ -40,7 +40,7 @@ export const Header = (): ReactNode => (
 
     <nav
       aria-label="Page sections"
-      className="flex gap-x-6 pb-1 font-medium text-sm md:hidden print:hidden"
+      className="flex gap-x-6 pb-1 text-sm font-medium md:hidden print:hidden"
     >
       {navItems.map((item) => (
         <Link

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-magic-numbers -- The matrices are constants of the OKLab and WCAG definitions. */
 /**
  * The color maths behind the figures in the article on OKLCH: what a screen
  * shows for a color written in HSL or OKLCH, how light OKLCH says it is, and
@@ -23,7 +24,6 @@ const curveExponent = 2.4;
 
 const contrastFlare = 0.05;
 
-// biome-ignore-start lint/style/noMagicNumbers: These are published tables of coefficients. A name for each number would only repeat the name of its table.
 // How much each linear channel adds to luminance (WCAG 2, relative luminance).
 const luminanceWeights: Triple = [0.2126, 0.7152, 0.0722];
 
@@ -46,7 +46,6 @@ const linearToCone: Matrix = [
 const coneToLightness: Triple = [
   0.210_454_255_3, 0.793_617_785, -0.004_072_046_8,
 ];
-// biome-ignore-end lint/style/noMagicNumbers: The tables of coefficients end here.
 
 // A channel this far outside 0 to 1 is rounding, not a color out of reach.
 const gamutTolerance = 0.0005;

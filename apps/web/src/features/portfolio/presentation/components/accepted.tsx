@@ -61,7 +61,7 @@ const Squares = ({ count }: { readonly count: number }): ReactNode => (
         <span
           key={ordinal}
           data-square=""
-          className="size-2.75 bg-foreground"
+          className="bg-foreground size-2.75"
         />
       ),
     )}
@@ -78,13 +78,13 @@ const Featured = ({
     rel="noopener noreferrer"
     data-umami-event="accepted-open"
     data-umami-event-project="super-productivity"
-    className="group grid gap-x-14 gap-y-5 border-foreground border-t-2 py-7 md:grid-cols-2 md:py-9"
+    className="group border-foreground grid gap-x-14 gap-y-5 border-t-2 py-7 md:grid-cols-2 md:py-9"
   >
     <span>
-      <strong className="block font-bold text-2xl tracking-tight underline decoration-2 decoration-transparent underline-offset-4 group-hover:decoration-current">
+      <strong className="block text-2xl font-bold tracking-tight underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-current">
         Super Productivity
       </strong>
-      <span className="mt-2 block max-w-xl text-lg text-muted-foreground leading-relaxed">
+      <span className="text-muted-foreground mt-2 block max-w-xl text-lg leading-relaxed">
         A to-do and time-tracking app with more than 20,000 stars on GitHub. I
         fixed lost tracked time, reminders that fired on the wrong day, and slow
         task lists.
@@ -92,7 +92,7 @@ const Featured = ({
     </span>
     <span className="md:pt-2">
       <Squares count={changes + packaged} />
-      <span className="mt-3 block font-semibold text-sm">
+      <span className="mt-3 block text-sm font-semibold">
         {merged(changes + packaged)}
         {packaged === 0 ? null : `, ${packaged} of them in its Flathub package`}
       </span>
@@ -149,15 +149,15 @@ export const Accepted = ({
                   data-umami-event-project={known?.name ?? project.repository}
                   className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 lg:grid-cols-[10rem_minmax(0,1fr)_9rem] lg:items-center lg:gap-x-10"
                 >
-                  <strong className="wrap-anywhere font-bold text-xl tracking-tight underline decoration-2 decoration-transparent underline-offset-4 group-hover:decoration-current">
+                  <strong className="text-xl font-bold tracking-tight wrap-anywhere underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-current">
                     {known?.name ?? project.repository}
                   </strong>
                   {known === undefined ? null : (
-                    <span className="col-span-full text-balance text-muted-foreground leading-snug lg:col-span-1">
+                    <span className="text-muted-foreground col-span-full leading-snug text-balance lg:col-span-1">
                       {known.about}
                     </span>
                   )}
-                  <span className="col-start-2 row-start-1 text-right font-semibold text-sm tabular-nums lg:col-start-3">
+                  <span className="col-start-2 row-start-1 text-right text-sm font-semibold tabular-nums lg:col-start-3">
                     {merged(project.changes)}
                   </span>
                 </a>

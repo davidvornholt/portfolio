@@ -31,10 +31,10 @@ export const CaseStudyLayout = ({
 }: CaseStudyLayoutProps): ReactNode => (
   <article className="page-column pt-8 pb-24 md:pt-12">
     <header>
-      <h1 className="max-w-4xl font-bold text-4xl leading-[1.05] tracking-tight md:text-6xl">
+      <h1 className="max-w-4xl text-4xl leading-[1.05] font-bold tracking-tight md:text-6xl">
         {title}
       </h1>
-      <p className="mt-4 max-w-2xl font-semibold text-xl leading-snug md:text-2xl">
+      <p className="mt-4 max-w-2xl text-xl leading-snug font-semibold md:text-2xl">
         {subtitle}
       </p>
 
@@ -59,7 +59,7 @@ export const CaseStudyLayout = ({
           rel="noopener noreferrer"
           data-umami-event="live-platform-visit"
           data-umami-event-title={title}
-          className="keeps-colors mt-8 inline-flex h-12 items-center border-2 border-foreground bg-foreground px-6 font-semibold text-background hover:bg-background hover:text-foreground active:translate-y-px"
+          className="keeps-colors border-foreground bg-foreground text-background hover:bg-background hover:text-foreground mt-8 inline-flex h-12 items-center border-2 px-6 font-semibold active:translate-y-px"
         >
           Visit {new URL(liveUrl).host}
         </a>
@@ -73,12 +73,12 @@ export const CaseStudyLayout = ({
             seenSizes={workPictureSizes}
             sizes="(min-width: 102.5rem) 102.5rem, 100vw"
             blurs={true}
-            className="border border-border"
+            className="border-border border"
             imageClassName="h-auto w-full"
           />
         </TravellingPicture>
         {image.caption === undefined ? null : (
-          <figcaption className="mt-2 text-muted-foreground text-sm">
+          <figcaption className="text-muted-foreground mt-2 text-sm">
             {image.caption}
           </figcaption>
         )}

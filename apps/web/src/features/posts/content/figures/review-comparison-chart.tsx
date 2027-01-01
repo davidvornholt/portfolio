@@ -8,8 +8,8 @@ import {
 } from './review-benchmark-data';
 import {
   type Counted,
-  type Geometry,
   geometries,
+  type Geometry,
   lineHeight,
   type Measure,
   measures,
@@ -235,12 +235,12 @@ const Choice = <Value extends string>({
   const groupId = useId();
   return (
     <fieldset>
-      <legend className="mb-2 text-muted-foreground text-sm">{legend}</legend>
+      <legend className="text-muted-foreground mb-2 text-sm">{legend}</legend>
       <div className="flex flex-wrap">
         {options.map((option) => (
           <label
             key={option.value}
-            className="-ml-px flex min-h-11 cursor-pointer items-center border border-foreground px-3 font-semibold text-sm first:ml-0 hover:bg-muted has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-3 has-focus-visible:outline-ring has-focus-visible:outline-offset-3 sm:px-4 sm:text-base"
+            className="border-foreground hover:bg-muted has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-ring -ml-px flex min-h-11 cursor-pointer items-center border px-3 text-sm font-semibold first:ml-0 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 sm:px-4 sm:text-base"
           >
             <input
               type="radio"
@@ -270,9 +270,9 @@ const Fact = ({
 const Details = ({ way }: { readonly way: WayOfReviewing }): ReactNode => (
   <div
     aria-live="polite"
-    className="mt-6 min-h-72 border-border border-t pt-4 sm:min-h-52"
+    className="border-border mt-6 min-h-72 border-t pt-4 sm:min-h-52"
   >
-    <p className="font-bold text-lg leading-snug">{way.name}</p>
+    <p className="text-lg leading-snug font-bold">{way.name}</p>
     <p className="mt-1 leading-relaxed">{way.about}</p>
     <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
       <Fact name="Serious bugs" value={shareOf(way.serious)} />
@@ -377,7 +377,7 @@ export const ReviewComparisonChart = (): ReactNode => {
               pointAt(event, geometry.font * reach);
             }
           }}
-          className="relative cursor-pointer noscript:cursor-auto touch-pan-y has-focus-visible:outline-3 has-focus-visible:outline-ring has-focus-visible:outline-offset-4"
+          className="has-focus-visible:outline-ring relative cursor-pointer touch-pan-y has-focus-visible:outline-3 has-focus-visible:outline-offset-4 noscript:cursor-auto"
         >
           <Drawing
             geometry={geometry}
@@ -399,10 +399,10 @@ export const ReviewComparisonChart = (): ReactNode => {
               }
             }}
             // It would choose by the distance from the left alone.
-            className="pointer-events-none absolute inset-0 m-0 noscript:hidden size-full opacity-0"
+            className="pointer-events-none absolute inset-0 m-0 size-full opacity-0 noscript:hidden"
           />
         </div>
-        <div className="mt-3 min-h-15 text-muted-foreground text-sm leading-snug sm:min-h-10">
+        <div className="text-muted-foreground mt-3 min-h-15 text-sm leading-snug sm:min-h-10">
           <p>{starNote(placed)}</p>
           <p>{missingNote(placed)}</p>
         </div>
@@ -413,7 +413,7 @@ export const ReviewComparisonChart = (): ReactNode => {
 
   return (
     <div className="@container">
-      <div className="mb-6 flex noscript:hidden flex-wrap gap-x-8 gap-y-4">
+      <div className="mb-6 flex flex-wrap gap-x-8 gap-y-4 noscript:hidden">
         <Choice
           legend="From left to right"
           options={(Object.keys(measures) as ReadonlyArray<Measure>).map(

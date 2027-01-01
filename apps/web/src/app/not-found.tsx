@@ -21,17 +21,17 @@ const linkClassName =
  */
 const NotFound = (): ReactNode => (
   <section className="page-column pb-28 md:pb-36">
-    <div className="bleed keeps-colors mt-28 h-20 bg-bar pt-1.5 md:mt-44 md:h-24">
+    <div className="bleed keeps-colors bg-bar mt-28 h-20 pt-1.5 md:mt-44 md:h-24">
       <svg
         aria-hidden="true"
         viewBox="0 0 7 7"
-        className="size-3.5 fill-bar-caught"
+        className="fill-bar-caught size-3.5"
       >
         <path d="M0 0h7v2.5H0zM0 4.5h7V7H0z" />
       </svg>
     </div>
-    <p className="mt-8 font-mono text-muted-foreground">404</p>
-    <h1 className="mt-2 font-bold text-4xl leading-[1.05] tracking-tight md:text-6xl">
+    <p className="text-muted-foreground mt-8 font-mono">404</p>
+    <h1 className="mt-2 text-4xl leading-[1.05] font-bold tracking-tight md:text-6xl">
       Nothing stands at this address.
     </h1>
     <p className="mt-4 max-w-2xl text-lg md:text-xl md:leading-snug">

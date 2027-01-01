@@ -14,7 +14,7 @@ const releaseJobs = ['gate', 'build', 'release'];
 
 // Runs the check the way the runner does, on `ref`. The script is the one
 // the contract requires, so this never runs another step of the workflow.
-const branchCheck = (ref: string): number =>
+const branchCheck = (ref: string): number | null =>
   globalThis.Bun.spawnSync(['bash', '-e', '-c', mainBranchCheck.run], {
     env: {
       ...globalThis.Bun.env,
@@ -59,15 +59,13 @@ const withoutRepository = (workflow: unknown, job: string): void => {
 };
 
 const guardEdits: ReadonlyArray<Edit> = [
-  ...releaseJobs.map(
-    (job): Edit => ({
-      name: `the ${job} job no longer starts with the exact check of the branch`,
-      reports: `jobs.${job}.steps[0] is`,
-      apply: (workflow) => {
-        stepsOf(workflow, job).shift();
-      },
-    }),
-  ),
+  ...releaseJobs.map((job): Edit => ({
+    name: `the ${job} job no longer starts with the exact check of the branch`,
+    reports: `jobs.${job}.steps[0] is`,
+    apply: (workflow) => {
+      stepsOf(workflow, job).shift();
+    },
+  })),
   {
     name: 'the build job checks the branch after it has checked out',
     reports: 'jobs.build.steps[0] is',
@@ -85,13 +83,11 @@ const guardEdits: ReadonlyArray<Edit> = [
       tree(check).run = '[[ "$GITHUB_REF" == refs/heads/[Mm]ain ]]';
     },
   },
-  ...['gate', 'build'].map(
-    (job): Edit => ({
-      name: `the ${job} job no longer requires this repository`,
-      reports: `jobs.${job}.if is`,
-      apply: (workflow) => withoutRepository(workflow, job),
-    }),
-  ),
+  ...['gate', 'build'].map((job): Edit => ({
+    name: `the ${job} job no longer requires this repository`,
+    reports: `jobs.${job}.if is`,
+    apply: (workflow) => withoutRepository(workflow, job),
+  })),
 ];
 
 const releaseStep = (workflow: Tree, name: string): Tree =>

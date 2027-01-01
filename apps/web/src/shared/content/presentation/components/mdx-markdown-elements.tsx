@@ -6,7 +6,7 @@ export const MDXHeadingOne = ({
 }: {
   readonly children: ReactNode;
 }): ReactNode => (
-  <h2 className="font-bold text-2xl tracking-tight md:text-[2rem] md:leading-tight">
+  <h2 className="text-2xl font-bold tracking-tight md:text-[2rem] md:leading-tight">
     {children}
   </h2>
 );

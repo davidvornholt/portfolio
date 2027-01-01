@@ -39,8 +39,8 @@ export const Servers = (): ReactNode => (
     <ol className="servers-track keeps-colors">
       {steps.map((step) => (
         <li key={step.title} className="servers-step" data-kind={step.kind}>
-          <h3 className="font-bold text-xl tracking-tight">{step.title}</h3>
-          <p className="mt-1.5 max-w-xs text-muted-foreground leading-relaxed">
+          <h3 className="text-xl font-bold tracking-tight">{step.title}</h3>
+          <p className="text-muted-foreground mt-1.5 max-w-xs leading-relaxed">
             {step.text}
           </p>
         </li>

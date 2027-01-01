@@ -161,7 +161,8 @@ const Weeks = ({
  * David's public projects. The ones with many changes form a ledger: what
  * each one is, and its own piece of the bar with the changes of the large
  * chart's weeks standing on it. A square is the same size in every row, and
- * every bar ends today. The small and the new ones follow without a chart.
+ * every bar ends today. The small and the new ones follow without a chart, also
+ * one to a row, so that any number of them fills the width evenly.
  */
 export const OwnProjects = ({
   activity,
@@ -226,21 +227,19 @@ export const OwnProjects = ({
           <h4 className="mt-8 font-semibold text-muted-foreground text-sm">
             Also open to read
           </h4>
-          <ul className="mt-3 grid gap-x-10 gap-y-4 md:grid-cols-3">
+          <ul className="mt-3 border-border border-t">
             {others.map((row) => (
-              <li key={row.name}>
+              <li key={row.name} className="border-border border-b">
                 <a
                   href={row.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-umami-event="open-source-open"
                   data-umami-event-project={row.name}
-                  className="group block"
+                  className="project-row project-row-plain"
                 >
-                  <strong className="font-bold underline decoration-2 decoration-transparent underline-offset-4 group-hover:decoration-current">
-                    {row.name}
-                  </strong>
-                  <span className="mt-0.5 block text-muted-foreground leading-snug">
+                  <strong className="project-name font-bold">{row.name}</strong>
+                  <span className="project-about leading-snug">
                     {row.about}
                   </span>
                 </a>

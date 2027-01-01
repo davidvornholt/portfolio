@@ -77,6 +77,30 @@ const bar = 2;
 const weekPitch = squaresAcross * pitch - (pitch - square) + weekGap;
 // An outline is drawn inside its square, so its line stays sharp.
 const outlineInset = 0.5;
+// A project with fewer changes than this gets no chart. A handful of squares
+// on a long bar would read as a project nobody works on, which a small or a
+// new one is not.
+const fewestForAChart = 40;
+
+// The projects without a chart stand side by side, and every row of them fills
+// the whole width, however many there are.
+const mostInARow = 4;
+const spanByRowLength: Readonly<Record<number, string>> = {
+  1: 'lg:col-span-12',
+  2: 'lg:col-span-6',
+  3: 'lg:col-span-4',
+  4: 'lg:col-span-3',
+};
+
+/** The width of each of `count` projects, in rows as equally long as possible. */
+const evenSpans = (count: number): ReadonlyArray<string> => {
+  const rowCount = Math.ceil(count / mostInARow);
+  return Array.from({ length: rowCount }, (_, row) =>
+    Math.ceil((count - row) / rowCount),
+  ).flatMap((length) =>
+    Array.from({ length }, () => spanByRowLength[length] ?? ''),
+  );
+};
 
 const verdictMark = { passed: 'p', failed: 'f', unchecked: 'u' } as const;
 
@@ -154,10 +178,10 @@ const Weeks = ({
 };
 
 /**
- * David's public projects, the busiest first: what each one is, and its own
- * piece of the bar with the changes of the large chart's weeks standing on it.
- * A square is the same size in every row, and every bar ends today. An archived
- * project without changes in these weeks says so in place of a number.
+ * David's public projects. The ones with many changes form a ledger: what
+ * each one is, and its own piece of the bar with the changes of the large
+ * chart's weeks standing on it. A square is the same size in every row, and
+ * every bar ends today. The small and the new ones follow without a chart.
  */
 export const OwnProjects = ({
   activity,
@@ -178,6 +202,9 @@ export const OwnProjects = ({
       };
     })
     .sort((one, other) => other.total - one.total);
+  const charted = rows.filter((row) => row.total >= fewestForAChart);
+  const others = rows.filter((row) => row.total < fewestForAChart);
+  const spans = evenSpans(others.length);
   return (
     <>
       <div className="mt-14 flex flex-wrap items-end justify-between gap-x-6 gap-y-1 md:mt-16">
@@ -189,7 +216,7 @@ export const OwnProjects = ({
         </p>
       </div>
       <ul className="keeps-colors mt-5 border-foreground border-t-2">
-        {rows.map((row) => (
+        {charted.map((row) => (
           <li key={row.name} className="border-border border-b">
             <HoppingLink
               href={row.href}
@@ -203,26 +230,49 @@ export const OwnProjects = ({
                 {row.name}
               </strong>
               <span className="project-about leading-snug">{row.about}</span>
-              {row.total === 0 ? null : (
-                <Weeks weeks={sinceFirstChange(row.weeks)} />
-              )}
-              {row.total === 0 && 'owner' in row ? (
-                <span className="project-archived text-muted-foreground text-sm">
-                  Archived
+              <Weeks weeks={sinceFirstChange(row.weeks)} />
+              <span className="project-total font-bold text-xl tabular-nums tracking-tight">
+                {row.total}
+                <span className="sr-only">
+                  {' '}
+                  changes merged in the last {weekCount} weeks
                 </span>
-              ) : (
-                <span className="project-total font-bold text-xl tabular-nums tracking-tight">
-                  {row.total}
-                  <span className="sr-only">
-                    {' '}
-                    changes merged in the last {weekCount} weeks
-                  </span>
-                </span>
-              )}
+              </span>
             </HoppingLink>
           </li>
         ))}
       </ul>
+      {others.length === 0 ? null : (
+        <>
+          <h4 className="mt-8 font-semibold text-muted-foreground text-sm">
+            Also open to read
+          </h4>
+          <ul className="mt-3 grid gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-12">
+            {others.map((row, index) => (
+              <li
+                key={row.name}
+                className={`md:max-lg:last:odd:col-span-2 ${spans[index]}`}
+              >
+                <a
+                  href={row.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-umami-event="open-source-open"
+                  data-umami-event-project={row.name}
+                  className="group block"
+                >
+                  <strong className="font-bold underline decoration-2 decoration-transparent underline-offset-4 group-hover:decoration-current">
+                    {row.name}
+                  </strong>
+                  <span className="mt-0.5 block text-muted-foreground leading-snug">
+                    {row.about}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <p className="mt-7">
         <a
           href={`https://github.com/${owner}`}

@@ -45,20 +45,13 @@
     transition: color 160ms var(--ease-out);
   }
 
-  .project-row:is(:hover, :focus-visible)
-    :is(.project-about, .project-archived) {
+  .project-row:is(:hover, :focus-visible) .project-about {
     color: var(--bar-muted-foreground);
   }
 
   .project-total {
     grid-area: total;
     text-align: end;
-  }
-
-  /* Ends where the numbers end, and is wider than their column. */
-  .project-archived {
-    grid-area: total;
-    justify-self: end;
   }
 
   .project-weeks {

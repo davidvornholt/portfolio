@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-/** A figure in an article: what it shows, and under it what it was drawn from. */
+/** A figure in an article: what it shows, and under it, where readers need it, what it was drawn from. */
 export const PostFigure = ({
   title,
   caption,
@@ -8,7 +8,7 @@ export const PostFigure = ({
   children,
 }: Readonly<{
   title?: string;
-  caption: ReactNode;
+  caption?: ReactNode;
   /** Stands between sections and may be wider than the text. */
   wide?: boolean;
   children: ReactNode;
@@ -19,9 +19,11 @@ export const PostFigure = ({
   >
     {title === undefined ? null : <p className="mb-6 font-bold">{title}</p>}
     {children}
-    <figcaption className="mt-5 text-muted-foreground text-sm leading-relaxed">
-      {caption}
-    </figcaption>
+    {caption === undefined ? null : (
+      <figcaption className="mt-5 text-muted-foreground text-sm leading-relaxed">
+        {caption}
+      </figcaption>
+    )}
   </figure>
 );
 

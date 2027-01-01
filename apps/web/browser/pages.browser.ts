@@ -44,6 +44,10 @@ const routes: ReadonlyArray<{
     heading: 'My review workflow fixed three times as many bugs as Greptile.',
   },
   {
+    path: '/posts/i-gave-ai-agents-access-to-my-bank-account',
+    heading: 'I gave AI agents access to my bank account.',
+  },
+  {
     path: '/posts/cheap-ai-code-reviews',
     heading: 'Cheaper AI reviews missed the bugs that mattered.',
   },

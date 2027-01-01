@@ -61,6 +61,10 @@ const projects = [
     name: 'familienarchiv',
     about: 'A TV app that shows a family its old photos and films.',
   },
+  {
+    name: 'kickwerk',
+    about: 'A techno groovebox in the browser, played from a Yamaha keyboard.',
+  },
 ] as const;
 
 // The small chart of a project, in pixels: one square per change, a week as

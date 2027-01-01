@@ -29,19 +29,6 @@
     }
   }
 
-  /* A project without a chart: its name and its sentence on one line. */
-  .project-row-plain {
-    grid-template: "name" "about" / minmax(0, 1fr);
-    padding-block: 0.625rem;
-  }
-
-  @media (min-width: 48rem) {
-    .project-row-plain {
-      grid-template: "name about" / 10rem minmax(0, 1fr);
-      align-items: baseline;
-    }
-  }
-
   /* The whole row is the link, and pointing at it turns it into a bar. */
   .project-row:is(:hover, :focus-visible) {
     background-color: var(--bar);
@@ -58,13 +45,20 @@
     transition: color 160ms var(--ease-out);
   }
 
-  .project-row:is(:hover, :focus-visible) .project-about {
+  .project-row:is(:hover, :focus-visible)
+    :is(.project-about, .project-archived) {
     color: var(--bar-muted-foreground);
   }
 
   .project-total {
     grid-area: total;
     text-align: end;
+  }
+
+  /* Ends where the numbers end, and is wider than their column. */
+  .project-archived {
+    grid-area: total;
+    justify-self: end;
   }
 
   .project-weeks {
